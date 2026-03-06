@@ -1,0 +1,1152 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-06T10:51:08.669783"><title>Testing Avanc&eacute; avec BDD (Behat) | Symfony Srack devops</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-pourquoi-le-bdd-change-la-donne","level":0,"title":"Introduction : Pourquoi le BDD change la donne","anchor":"#introduction-pourquoi-le-bdd-change-la-donne"},{"id":"notions-abord-es-et-correspondance-reac","level":0,"title":"Notions abordées et correspondance REAC","anchor":"#notions-abord-es-et-correspondance-reac"},{"id":"2-1-introduction-au-behavior-driven-development","level":0,"title":"2.1 Introduction au Behavior-Driven Development","anchor":"#2-1-introduction-au-behavior-driven-development"},{"id":"2-2-installation-et-configuration-de-behat","level":0,"title":"2.2 Installation et configuration de Behat","anchor":"#2-2-installation-et-configuration-de-behat"},{"id":"2-3-criture-de-features-gherkin","level":0,"title":"2.3 Écriture de Features Gherkin","anchor":"#2-3-criture-de-features-gherkin"},{"id":"2-4-contextes-et-d-finitions-de-steps","level":0,"title":"2.4 Contextes et définitions de steps","anchor":"#2-4-contextes-et-d-finitions-de-steps"},{"id":"2-5-mink-pour-les-tests-web","level":0,"title":"2.5 Mink pour les tests web","anchor":"#2-5-mink-pour-les-tests-web"},{"id":"2-6-fonctionnalit-s-avanc-es","level":0,"title":"2.6 Fonctionnalités avancées","anchor":"#2-6-fonctionnalit-s-avanc-es"},{"id":"2-7-int-gration-continue-et-rapports","level":0,"title":"2.7 Intégration continue et rapports","anchor":"#2-7-int-gration-continue-et-rapports"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"questions-techniques-pour-l-examen-cda","level":0,"title":"Questions techniques pour l\u0027examen CDA","anchor":"#questions-techniques-pour-l-examen-cda"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Testing Avanc&eacute; avec BDD (Behat) | Symfony Srack devops"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Symfony Srack devops Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-02.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Testing Avanc&eacute; avec BDD (Behat) | Symfony Srack devops"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-02.html#webpage",
+    "url": "writerside-documentation/module-02.html",
+    "name": "Testing Avanc&eacute; avec BDD (Behat) | Symfony Srack devops",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Symfony Srack devops Help"
+}</script><!-- End Schema.org --></head><body data-id="module-02" data-main-title="Testing Avancé avec BDD (Behat)" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Symfony Srack devops  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-02" id="module-02.md">Testing Avancé avec BDD (Behat)</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="uf5xdx_15">&Agrave; l'issue de ce module, vous serez capable de :</p><ul class="list _bullet" id="uf5xdx_16"><li class="list__item" id="uf5xdx_17"><p id="uf5xdx_24">Comprendre et appliquer les principes du Behavior-Driven Development (BDD)</p></li><li class="list__item" id="uf5xdx_18"><p id="uf5xdx_25">&Eacute;crire des sc&eacute;narios de test en langage Gherkin compr&eacute;hensibles par tous</p></li><li class="list__item" id="uf5xdx_19"><p id="uf5xdx_26">Installer et configurer Behat dans un projet Symfony</p></li><li class="list__item" id="uf5xdx_20"><p id="uf5xdx_27">Cr&eacute;er des contextes et impl&eacute;menter des steps de test</p></li><li class="list__item" id="uf5xdx_21"><p id="uf5xdx_28">Utiliser Mink pour tester des interfaces web</p></li><li class="list__item" id="uf5xdx_22"><p id="uf5xdx_29">Int&eacute;grer Behat dans un pipeline CI/CD</p></li><li class="list__item" id="uf5xdx_23"><p id="uf5xdx_30">Collaborer efficacement entre &eacute;quipes m&eacute;tier et technique</p></li></ul></section><section class="chapter"><h2 id="introduction-pourquoi-le-bdd-change-la-donne" data-toc="introduction-pourquoi-le-bdd-change-la-donne">Introduction : Pourquoi le BDD change la donne</h2><p id="uf5xdx_31">Imaginez que vous construisez une maison. L'architecte dessine des plans, mais utilise un langage technique que le client ne comprend pas toujours. R&eacute;sultat ? Des malentendus, des modifications tardives, et parfois... une maison qui ne correspond pas aux attentes.</p><p id="uf5xdx_32">Le BDD (Behavior-Driven Development) r&eacute;sout ce probl&egrave;me en cr&eacute;ant un <span class="control" id="uf5xdx_35">langage commun</span> entre tous les acteurs d'un projet : d&eacute;veloppeurs, testeurs, product owners, et m&ecirc;me clients. Au lieu de parler de &quot;tests unitaires&quot; ou de &quot;couverture de code&quot;, on parle de <span class="control" id="uf5xdx_36">comportements attendus</span> de l'application, dans un langage que tout le monde comprend.</p><p id="uf5xdx_33">Behat est l'outil PHP qui permet de mettre en &oelig;uvre cette approche. Il transforme vos sp&eacute;cifications m&eacute;tier en tests automatis&eacute;s, cr&eacute;ant ainsi une documentation vivante de votre application.</p><aside class="prompt" data-type="tip" data-title="" id="uf5xdx_34"><p id="uf5xdx_37"><span class="control" id="uf5xdx_38">En production</span>, le BDD permet de r&eacute;duire drastiquement les bugs en production, d'am&eacute;liorer la collaboration entre &eacute;quipes, et de cr&eacute;er une documentation toujours &agrave; jour.</p></aside></section><section class="chapter"><h2 id="notions-abord-es-et-correspondance-reac" data-toc="notions-abord-es-et-correspondance-reac">Notions abord&eacute;es et correspondance REAC</h2><p id="uf5xdx_39">Ce module couvre les comp&eacute;tences suivantes du r&eacute;f&eacute;rentiel CDA :</p><div class="table-wrapper"><table class="wide" id="uf5xdx_40"><thead><tr class="ijRowHead" id="uf5xdx_42"><th id="uf5xdx_47"><p>Notion</p></th><th id="uf5xdx_48"><p>Comp&eacute;tence REAC</p></th><th id="uf5xdx_49"><p>Description</p></th></tr></thead><tbody><tr id="uf5xdx_43"><td id="uf5xdx_50"><p>BDD et Gherkin</p></td><td id="uf5xdx_51"><p>D&eacute;velopper des composants d'acc&egrave;s aux donn&eacute;es</p></td><td id="uf5xdx_52"><p>Tests d'int&eacute;gration avec la base de donn&eacute;es</p></td></tr><tr id="uf5xdx_44"><td id="uf5xdx_53"><p>Behat avec Symfony</p></td><td id="uf5xdx_54"><p>D&eacute;velopper la partie back-end d'une application web</p></td><td id="uf5xdx_55"><p>Tests fonctionnels de l'API et des services</p></td></tr><tr id="uf5xdx_45"><td id="uf5xdx_56"><p>Mink</p></td><td id="uf5xdx_57"><p>D&eacute;velopper une application web</p></td><td id="uf5xdx_58"><p>Tests end-to-end de l'interface utilisateur</p></td></tr><tr id="uf5xdx_46"><td id="uf5xdx_59"><p>CI/CD</p></td><td id="uf5xdx_60"><p>Pr&eacute;parer le d&eacute;ploiement d'une application web</p></td><td id="uf5xdx_61"><p>Automatisation des tests dans le pipeline</p></td></tr></tbody></table></div></section><section class="chapter"><h2 id="2-1-introduction-au-behavior-driven-development" data-toc="2-1-introduction-au-behavior-driven-development">2.1 Introduction au Behavior-Driven Development</h2><section class="chapter"><h3 id="le-probl-me-que-r-sout-le-bdd" data-toc="le-probl-me-que-r-sout-le-bdd">Le probl&egrave;me que r&eacute;sout le BDD</h3><p id="uf5xdx_66">Avez-vous d&eacute;j&agrave; v&eacute;cu cette situation ? Le d&eacute;veloppement est termin&eacute;, les tests passent au vert, mais lors de la d&eacute;monstration, le product owner dit : &quot;Ce n'est pas du tout ce que je voulais !&quot;</p><p id="uf5xdx_67">Ce sc&eacute;nario classique illustre un probl&egrave;me fondamental : <span class="control" id="uf5xdx_69">la compr&eacute;hension diff&eacute;rente des besoins</span> entre les &eacute;quipes m&eacute;tier et technique.</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="272px" preserveAspectRatio="none" style="width:432px;height:272px;" version="1.1" viewBox="0 0 432 272" width="432px" zoomAndPan="magnify"><defs/><g><!--entity PO--><g id="elem_PO"><rect fill="#90EE90" height="32.9551" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="100" x="160.16" y="9.83"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="80" x="170.16" y="30.4648">Product Owner</text></g><!--entity DEV--><g id="elem_DEV"><rect fill="#ADD8E6" height="32.9551" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="88" x="104.16" y="123.62"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="68" x="114.16" y="144.2548">D&#233;veloppeur</text></g><!--entity QA--><g id="elem_QA"><rect fill="#FFFFE0" height="32.9551" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="61" x="178.66" y="233.57"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacing" textLength="41" x="188.66" y="254.2048">Testeur</text></g><g id="elem_GMN9"><path d="M295.16,6 L295.16,22.31 L260.55,26.31 L295.16,30.31 L295.16,46.6211 A0,0 0 0 0 295.16,46.6211 L425.16,46.6211 A0,0 0 0 0 425.16,46.6211 L425.16,16 L415.16,6 L295.16,6 A0,0 0 0 0 295.16,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M415.16,6 L415.16,16 L425.16,16 L415.16,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="109" x="301.16" y="23.5684">Incompr&#233;hension</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="101" x="301.16" y="38.8789">entre les parties</text></g><!--link PO to DEV--><g id="link_PO_DEV"><path d="M160.01,34.11 C112.14,41.74 45.03,55.85 29.16,76.62 C6,106.94 55.0723,122.8545 97.8223,131.2445 " fill="none" id="PO-to-DEV" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="103.71,132.4,95.6488,126.7416,98.8036,131.4371,94.1081,134.5919,103.71,132.4" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="136" x="30.16" y="90.1884">Je veux pouvoir filtrer</text></g><!--link PO to DEV--><g id="link_PO_DEV"><path d="M201.54,42.85 C189.76,64.09 171.6588,96.7223 159.8188,118.0823 " fill="none" id="PO-to-DEV-1" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="156.91,123.33,164.7718,117.3976,159.334,118.9569,157.7748,113.5192,156.91,123.33" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="none" points="187.02,80.7753,191.02,84.7753,187.02,88.7753,183.02,84.7753" style="stroke:#B38D22;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="23" x="194.02" y="90.1884">Red</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="107" x="78.1545" y="63.1825">Mais ce n'est pas</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="109" x="77.1545" y="78.4931">ce que je voulais!</text></g><!--link DEV to QA--><g id="link_DEV_QA"><path d="M143.2,156.92 C140,170.14 137.69,189.1 145.16,203.57 C152.22,217.26 160.3446,224.6943 172.9946,232.1143 " fill="none" id="DEV-to-QA" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="178.17,235.15,172.4307,227.1462,173.8572,232.6203,168.3831,234.0467,178.17,235.15" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="97" x="146.16" y="200.1384">J'ai fait un filtre</text></g><!--link QA to PO--><g id="link_QA_PO"><path d="M227.64,233.28 C235.57,225.29 243.97,214.89 248.16,203.57 C269.35,146.33 239.08,79.2891 222.08,48.0791 " fill="none" id="QA-to-PO" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="219.21,42.81,220.0024,52.6269,221.6017,47.2009,227.0278,48.8002,219.21,42.81" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="120" x="255.89" y="145.1684">Le filtre fonctionne</text></g><!--SRC=[RP5BJW9148RtVOfYMB1YmTQ52I-91WMHc9YuQNjgXfQcQkm766_4ERYODUDeqBZi-h__aNGdny8ImcewNW_lPlCf6AT3K2fiBLNQwnsyQBCjFIVAn-pOG_IQWaX8yOpoQAAcqk4LKtom7mY3mN_ow4_Qt9QRE789bVfX85jwpfE9i3WG-WnqWEK2kWqxyuXqpavEnpqwhYfCN-Xa-jYoJUuPkiOGlwdxOGizeNDyK4eQ-ltBndq1sGt27jCxL9psR3qKraKlMrIjrvpuQwodBHJQHaZKCfaIgIOaK8WvjdSec4oqJ2J8xx9RRGCO1Eh9GAXqU2PvlIM4Lvd1oOdUoQ2xmbmfueZWw-N0XPGeW6iolAlywRX12j8W9_aTgNGO9Cv7Yq4XvL1xFm40]--></g></svg></div></section><section class="chapter"><h3 id="exemple-concret-la-fonctionnalit-de-panier" data-toc="exemple-concret-la-fonctionnalit-de-panier">Exemple concret : La fonctionnalit&eacute; de panier</h3><p id="uf5xdx_70">Prenons un exemple classique : un panier d'achat e-commerce.</p><p id="uf5xdx_71"><span class="control" id="uf5xdx_76">Approche traditionnelle</span> (sp&eacute;cification technique) :</p><div class="code-block" data-lang="none">
+TestPanier::testAjoutProduit()
+  - Vérifie que la méthode addItem() 
+    incrémente le compteur
+  - Vérifie que le total est recalculé
+</div><p id="uf5xdx_73"><span class="control" id="uf5xdx_77">Approche BDD</span> (comportement m&eacute;tier) :</p><div class="code-block" data-lang="gherkin">
+Fonctionnalité: Gestion du panier
+  En tant que client
+  Je veux ajouter des produits au panier
+  Afin de préparer ma commande
+
+  Scénario: Ajout d'un produit au panier vide
+    Étant donné que mon panier est vide
+    Quand j'ajoute &quot;iPhone 15&quot; au panier
+    Alors mon panier contient 1 produit
+    Et le total est de &quot;999.00 EUR&quot;
+</div><p id="uf5xdx_75">Voyez-vous la diff&eacute;rence ? Le second format est compr&eacute;hensible par <span class="control" id="uf5xdx_78">tous les membres de l'&eacute;quipe</span>, y compris ceux qui ne programment pas.</p></section><section class="chapter"><h3 id="la-th-orie-derri-re-le-bdd" data-toc="la-th-orie-derri-re-le-bdd">La th&eacute;orie derri&egrave;re le BDD</h3><p id="uf5xdx_79">Le BDD a &eacute;t&eacute; formalis&eacute; par Dan North en 2006. Il repose sur trois piliers fondamentaux :</p><section class="chapter"><h4 id="1-les-trois-amigos" data-toc="1-les-trois-amigos">1. Les Trois Amigos</h4><p id="uf5xdx_83">Avant de d&eacute;velopper une fonctionnalit&eacute;, trois r&ocirc;les se r&eacute;unissent :</p><ul class="list _bullet" id="uf5xdx_84"><li class="list__item" id="uf5xdx_86"><p id="uf5xdx_89"><span class="control" id="uf5xdx_90">Product Owner</span>: d&eacute;finit la valeur m&eacute;tier</p></li><li class="list__item" id="uf5xdx_87"><p id="uf5xdx_91"><span class="control" id="uf5xdx_92">D&eacute;veloppeur</span>: &eacute;value la faisabilit&eacute; technique</p></li><li class="list__item" id="uf5xdx_88"><p id="uf5xdx_93"><span class="control" id="uf5xdx_94">Testeur</span>: identifie les cas limites</p></li></ul><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="410px" preserveAspectRatio="none" style="width:354px;height:410px;" version="1.1" viewBox="0 0 354 410" width="354px" zoomAndPan="magnify"><defs/><g><!--entity PO--><g id="elem_PO"><ellipse cx="106.5" cy="14" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M106.5,22 L106.5,49 M93.5,30 L119.5,30 M106.5,49 L93.5,64 M106.5,49 L119.5,64 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="53" x="80" y="79.0352">Product</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="45" x="80" y="95.5234">Owner</text></g><!--entity DEV--><g id="elem_DEV"><ellipse cx="49.5" cy="183.97" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M49.5,191.97 L49.5,218.97 M36.5,199.97 L62.5,199.97 M49.5,218.97 L36.5,233.97 M49.5,218.97 L62.5,233.97 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="87" x="6" y="249.0052">D&#233;veloppeur</text></g><!--entity QA--><g id="elem_QA"><ellipse cx="105.5" cy="337.46" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M105.5,345.46 L105.5,372.46 M92.5,353.46 L118.5,353.46 M105.5,372.46 L92.5,387.46 M105.5,372.46 L118.5,387.46 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="52" x="79.5" y="402.4952">Testeur</text></g><g id="elem_N1"><path d="M168,24.02 L168,79.9516 L347,79.9516 L347,34.02 L337,24.02 L168,24.02 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M337,24.02 L337,34.02 L347,34.02 L337,24.02 " fill="#FEFFDD" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="133" x="174" y="41.5884">Session collaborative</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="96" x="174" y="56.8989">pour d&#233;finir les</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="158" x="174" y="72.2095">comportements attendus</text></g><!--link PO to DEV--><g id="link_PO_DEV"><path d="M79.69,81.09 C68.79,94.38 57.38,111.12 51.5,128.47 C46.48,143.3 45.1635,154.4516 45.5035,169.3916 " fill="none" id="PO-to-DEV" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="45.64,175.39,49.4342,166.3013,45.5262,170.3913,41.4363,166.4833,45.64,175.39" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="83" x="52.5" y="142.0384">Valeur m&#233;tier</text></g><!--link DEV to QA--><g id="link_DEV_QA"><path d="M56.85,252.2 C60.27,267.01 64.84,284.02 70.5,298.96 C74.23,308.81 76.3059,313.7343 81.1659,323.1843 " fill="none" id="DEV-to-QA" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="83.91,328.52,83.351,318.687,81.6233,324.0736,76.2367,322.3458,83.91,328.52" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="64" x="71.5" y="295.5284">Faisabilit&#233;</text></g><!--reverse link PO to QA--><g id="link_PO_QA"><path d="M133.0753,104.1711 C137.1153,113.7811 138.36,118.5 140.5,128.47 C156.41,202.56 158.51,225.36 140.5,298.96 C138.03,309.06 133.75,319.33 129.01,328.7 " fill="none" id="PO-backto-QA" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="130.75,98.64,130.5505,108.4868,132.6877,103.2493,137.9253,105.3865,130.75,98.64" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="70" x="154.23" y="218.7884">Cas limites</text></g><!--SRC=[FP2nRi9038RtUmgNdQ4hGoK4T2IXL4nTd9nRMLpiqvq3pvJdo8lLKGkB9V_Vxz-owvKbOy41EkolFqL7YJjDMi0AIdL4OY6yHFfc8MWF7-Vc2DYRbX3-krLRD8wzVKbp5oehm0fjywJxURfHqfnf_6Fxm-K9FwdQGpzjFRA1TTIxhDyM6spWWiav3FDaJ2KiuiDmsZf_HwxOSMARf-3AUioEF6O3EyzCFB1H3K7KQ5boV0q0PwgLLQ3NbB3JWiOtSZshhuhpvBToWUHpu9uXQp4Q_14Lq8maZZLuXINp5m00]--></g></svg></div></section><section class="chapter"><h4 id="2-la-structure-given-when-then" data-toc="2-la-structure-given-when-then">2. La structure Given-When-Then</h4><p id="uf5xdx_95">Chaque sc&eacute;nario suit cette structure logique :</p><ul class="list _bullet" id="uf5xdx_96"><li class="list__item" id="uf5xdx_98"><p id="uf5xdx_101"><span class="control" id="uf5xdx_102">Given</span> (&Eacute;tant donn&eacute;) : le contexte initial</p></li><li class="list__item" id="uf5xdx_99"><p id="uf5xdx_103"><span class="control" id="uf5xdx_104">When</span> (Quand) : l'action effectu&eacute;e</p></li><li class="list__item" id="uf5xdx_100"><p id="uf5xdx_105"><span class="control" id="uf5xdx_106">Then</span> (Alors) : le r&eacute;sultat attendu</p></li></ul><p id="uf5xdx_97">Cette structure force &agrave; penser en termes de <span class="control" id="uf5xdx_107">cause &rarr; action &rarr; effet</span>.</p></section><section class="chapter"><h4 id="3-outside-in-development" data-toc="3-outside-in-development">3. Outside-In Development</h4><p id="uf5xdx_108">Le BDD encourage &agrave; d&eacute;velopper de l'ext&eacute;rieur vers l'int&eacute;rieur :</p><ol class="list _decimal" id="uf5xdx_109" type="1"><li class="list__item" id="uf5xdx_111"><p id="uf5xdx_116">&Eacute;crire le sc&eacute;nario (comportement visible)</p></li><li class="list__item" id="uf5xdx_112"><p id="uf5xdx_117">Faire &eacute;chouer le test</p></li><li class="list__item" id="uf5xdx_113"><p id="uf5xdx_118">Impl&eacute;menter juste assez de code</p></li><li class="list__item" id="uf5xdx_114"><p id="uf5xdx_119">Faire passer le test</p></li><li class="list__item" id="uf5xdx_115"><p id="uf5xdx_120">Refactorer</p></li></ol><aside class="prompt" data-type="tip" data-title="" id="uf5xdx_110"><p id="uf5xdx_121">Cette approche garantit que vous ne d&eacute;veloppez que ce qui apporte de la valeur m&eacute;tier.</p></aside></section></section><section class="chapter"><h3 id="bdd-vs-tdd-quelle-diff-rence" data-toc="bdd-vs-tdd-quelle-diff-rence">BDD vs TDD : Quelle diff&eacute;rence ?</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="424px" preserveAspectRatio="none" style="width:450px;height:424px;" version="1.1" viewBox="0 0 450 424" width="450px" zoomAndPan="magnify"><defs/><g><!--cluster TDD--><g id="cluster_TDD"><rect fill="none" height="411.09" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="172" x="7" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="32" x="77" y="22.5352">TDD</text></g><!--cluster BDD--><g id="cluster_BDD"><rect fill="none" height="411.09" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="241" x="203" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="31" x="308" y="22.5352">BDD</text></g><!--entity Tests unitaires--><g id="elem_Tests unitaires"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="140" x="23" y="42"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="143" y="47"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="141" y="49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="141" y="53"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="100" x="38" y="75.5352">Tests unitaires</text></g><!--entity Code--><g id="elem_Code"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="76" x="36" y="148.49"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="92" y="153.49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="90" y="155.49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="90" y="159.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="36" x="51" y="182.0252">Code</text></g><!--entity Refactor--><g id="elem_Refactor"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="97" x="44.5" y="254.98"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="121.5" y="259.98"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="119.5" y="261.98"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="119.5" y="265.98"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="57" x="59.5" y="288.5152">Refactor</text></g><g id="elem_GMN9"><path d="M24,361.47 L24,402.0911 A0,0 0 0 0 24,402.0911 L162,402.0911 A0,0 0 0 0 162,402.0911 L162,371.47 L152,361.47 L97,361.47 L93,301.76 L89,361.47 L24,361.47 A0,0 0 0 0 24,361.47 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M152,361.47 L152,371.47 L162,371.47 L152,361.47 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="106" x="30" y="379.0384">Focus: Comment</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="117" x="30" y="394.3489">le code fonctionne</text></g><!--entity Sc?narios m?tier--><g id="elem_Sc&#233;narios m&#233;tier"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="154" x="251" y="42"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="385" y="47"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="383" y="49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="383" y="53"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="114" x="266" y="75.5352">Sc&#233;narios m&#233;tier</text></g><!--entity Tests d'acceptation--><g id="elem_Tests d'acceptation"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="171" x="219.5" y="148.49"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="370.5" y="153.49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="368.5" y="155.49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="368.5" y="159.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="131" x="234.5" y="182.0252">Tests d'acceptation</text></g><!--entity Impl?mentation--><g id="elem_Impl&#233;mentation"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="148" x="249" y="254.98"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="377" y="259.98"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="375" y="261.98"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="375" y="265.98"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108" x="264" y="288.5152">Impl&#233;mentation</text></g><g id="elem_GMN19"><path d="M231,361.47 L231,402.0911 A0,0 0 0 0 231,402.0911 L415,402.0911 A0,0 0 0 0 415,402.0911 L415,371.47 L405,361.47 L327,361.47 L323,301.76 L319,361.47 L231,361.47 A0,0 0 0 0 231,361.47 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M405,361.47 L405,371.47 L415,371.47 L405,361.47 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="101" x="237" y="379.0384">Focus: Pourquoi</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="163" x="237" y="394.3489">et ce que fait l'application</text></g><!--link Tests unitaires to Code--><g id="link_Tests unitaires_Code"><path d="M88.88,88.92 C85.69,106.45 82.3748,124.6871 79.1848,142.2071 " fill="none" id="Tests unitaires-to-Code" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="78.11,148.11,83.6575,139.9721,79.0057,143.1909,75.7869,138.539,78.11,148.11" style="stroke:#181818;stroke-width:1.0;"/></g><!--link Code to Refactor--><g id="link_Code_Refactor"><path d="M78.12,195.41 C81.31,212.94 84.6252,231.1771 87.8152,248.6971 " fill="none" id="Code-to-Refactor" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="88.89,254.6,91.2131,245.029,87.9943,249.6809,83.3425,246.4621,88.89,254.6" style="stroke:#181818;stroke-width:1.0;"/></g><!--link Refactor to Tests unitaires--><g id="link_Refactor_Tests unitaires"><path d="M106.26,254.72 C114.92,238.68 125.43,216.26 130,194.98 C134.33,174.78 134.33,168.69 130,148.49 C125.43,127.21 117.7691,110.0804 109.1091,94.0304 " fill="none" id="Refactor-to-Tests unitaires" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="106.26,88.75,107.0134,98.57,108.6343,93.1503,114.0539,94.7712,106.26,88.75" style="stroke:#181818;stroke-width:1.0;"/></g><!--link Sc?narios m?tier to Tests d'acceptation--><g id="link_Sc&#233;narios m&#233;tier_Tests d'acceptation"><path d="M323.01,88.92 C319.15,106.45 315.131,124.7305 311.271,142.2505 " fill="none" id="Sc&#233;narios m&#233;tier-to-Tests d'acceptation" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="309.98,148.11,315.8228,140.1814,311.0558,143.2271,308.0101,138.4602,309.98,148.11" style="stroke:#181818;stroke-width:1.0;"/></g><!--link Tests d'acceptation to Impl?mentation--><g id="link_Tests d'acceptation_Impl&#233;mentation"><path d="M308.91,195.41 C311.92,212.94 315.0608,231.1672 318.0808,248.6872 " fill="none" id="Tests d'acceptation-to-Impl&#233;mentation" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="319.1,254.6,321.513,245.0513,318.2507,249.6727,313.6293,246.4103,319.1,254.6" style="stroke:#181818;stroke-width:1.0;"/></g><!--link Impl?mentation to Sc?narios m?tier--><g id="link_Impl&#233;mentation_Sc&#233;narios m&#233;tier"><path d="M357.37,254.59 C376.16,240.06 397.66,219.37 408,194.98 C416.06,175.96 415.77,167.64 408,148.49 C398.26,124.5 382.4063,107.4906 364.6063,92.7906 " fill="none" id="Impl&#233;mentation-to-Sc&#233;narios m&#233;tier" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="359.98,88.97,364.3724,97.7851,363.8353,92.1538,369.4666,91.6167,359.98,88.97" style="stroke:#181818;stroke-width:1.0;"/></g><!--SRC=[TP0zRiCm38LtduB8aYaNwD2X3WfqAzfiHGT6PW8X5kb8r5JaG3w7BnRz0Ac3E806yIFv-CXmiZoWHmTxDAUZbyXTAxruK8ySKefOcyQJKUHZJx3QRRSh-6i0VdOKD41agsWzXT_CMkceVBxeW4R5vs2f63QRrrbv-LGsx_mFQcvXP7eiIh0NLN4f0dWN4yCBjE9STfzHScxI23W86xN2J0aJTwMtkTnj-7RRyDjC8wEt4i1DerggfggBRet6qA2OzGh_S4C_ZNdcZJrHcM_pgBF4QyV2X0TMAvUjFp_MfqH_Zc8B8mL3S8xfNcWL-ZKEGszDqR-xsnK0]--></g></svg></div><p id="uf5xdx_123"><span class="control" id="uf5xdx_126">TDD</span> se concentre sur la qualit&eacute; technique du code. <br><span class="control" id="uf5xdx_128">BDD</span> se concentre sur la valeur m&eacute;tier et les comportements.</p><aside class="prompt" data-type="tip" data-title="" id="uf5xdx_124"><p id="uf5xdx_129">Ils sont compl&eacute;mentaires ! Utilisez le BDD pour les tests fonctionnels et le TDD pour les tests unitaires.</p></aside></section></section><section class="chapter"><h2 id="2-2-installation-et-configuration-de-behat" data-toc="2-2-installation-et-configuration-de-behat">2.2 Installation et configuration de Behat</h2><section class="chapter"><h3 id="pr-paration-de-l-environnement" data-toc="pr-paration-de-l-environnement">Pr&eacute;paration de l'environnement</h3><p id="uf5xdx_138">Avant de plonger dans Behat, assurez-vous d'avoir un projet Symfony fonctionnel. Imaginez Behat comme un inspecteur qualit&eacute; qui va v&eacute;rifier que votre application se comporte correctement.</p></section><section class="chapter"><h3 id="installation-via-composer" data-toc="installation-via-composer">Installation via Composer</h3><div class="code-block" data-lang="bash">
+# Installation de Behat et ses dépendances
+composer require --dev behat/behat
+
+# Installation de l'extension Symfony pour Behat
+composer require --dev friends-of-behat/symfony-extension
+
+# Installation de Mink pour les tests web
+composer require --dev behat/mink behat/mink-extension
+composer require --dev friends-of-behat/mink-extension
+
+# Driver pour tester sans navigateur
+composer require --dev behat/mink-browserkit-driver
+
+# Driver pour tester avec un vrai navigateur
+composer require --dev behat/mink-selenium2-driver
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5xdx_140"><p id="uf5xdx_141"><span class="control" id="uf5xdx_142">Note</span>: L'installation peut prendre quelques minutes. Behat t&eacute;l&eacute;charge plusieurs d&eacute;pendances pour offrir toutes ses fonctionnalit&eacute;s.</p></aside></section><section class="chapter"><h3 id="initialisation-de-behat" data-toc="initialisation-de-behat">Initialisation de Behat</h3><div class="code-block" data-lang="bash">
+# Création de la structure de base
+vendor/bin/behat --init
+</div><p id="uf5xdx_144">Cette commande cr&eacute;e :</p><div class="code-block" data-lang="none">
+features/
+├── bootstrap/
+│   └── FeatureContext.php
+</div></section><section class="chapter"><h3 id="configuration-initiale-behat-yml" data-toc="configuration-initiale-behat-yml">Configuration initiale (behat.yml)</h3><p id="uf5xdx_146">Cr&eacute;ez le fichier <code class="code" id="uf5xdx_150">behat.yml</code> &agrave; la racine du projet :</p><div class="code-block" data-lang="yaml">
+# behat.yml
+default:
+  suites:
+    default:
+      contexts:
+        - FeatureContext
+        - App\Tests\Behat\UserContext
+      
+  extensions:
+    # Extension Symfony pour accéder aux services
+    FriendsOfBehat\SymfonyExtension:
+      bootstrap: tests/bootstrap.php
+    
+    # Extension Mink pour les tests web
+    Behat\MinkExtension:
+      base_url: 'http://localhost:8000'
+      sessions:
+        symfony:
+          symfony: ~
+        
+        # Session pour tests JavaScript (optionnel)
+        selenium2:
+          selenium2:
+            browser: chrome
+            capabilities:
+              browserName: chrome
+              browser: chrome
+              version: ''
+      
+      # Navigateur par défaut
+      default_session: symfony
+      javascript_session: selenium2
+</div><p id="uf5xdx_148"><span class="control" id="uf5xdx_151">Explication du contexte</span>:</p><ul class="list _bullet" id="uf5xdx_149"><li class="list__item" id="uf5xdx_152"><p id="uf5xdx_157"><code class="code" id="uf5xdx_158">suites</code>: permet d'organiser vos tests (API, frontend, admin...)</p></li><li class="list__item" id="uf5xdx_153"><p id="uf5xdx_159"><code class="code" id="uf5xdx_160">SymfonyExtension</code>: donne acc&egrave;s au container Symfony dans les tests</p></li><li class="list__item" id="uf5xdx_154"><p id="uf5xdx_161"><code class="code" id="uf5xdx_162">MinkExtension</code>: permet d'interagir avec des pages web</p></li><li class="list__item" id="uf5xdx_155"><p id="uf5xdx_163"><code class="code" id="uf5xdx_164">base_url</code>: URL de votre application en dev</p></li><li class="list__item" id="uf5xdx_156"><p id="uf5xdx_165"><code class="code" id="uf5xdx_166">sessions</code>: diff&eacute;rents modes d'ex&eacute;cution (avec/sans JavaScript)</p></li></ul></section><section class="chapter"><h3 id="structure-des-dossiers" data-toc="structure-des-dossiers">Structure des dossiers</h3><p id="uf5xdx_167">Organisez vos tests de mani&egrave;re coh&eacute;rente :</p><div class="code-block" data-lang="none">
+features/
+├── bootstrap/
+│   ├── FeatureContext.php
+│   └── ApiContext.php
+├── user/
+│   ├── registration.feature
+│   └── authentication.feature
+├── product/
+│   ├── catalog.feature
+│   └── cart.feature
+└── admin/
+    └── user_management.feature
+
+tests/
+├── Behat/
+│   ├── UserContext.php
+│   ├── ProductContext.php
+│   └── ApiContext.php
+└── bootstrap.php
+</div></section><section class="chapter"><h3 id="configuration-pour-symfony" data-toc="configuration-pour-symfony">Configuration pour Symfony</h3><p id="uf5xdx_169">Cr&eacute;ez un fichier <code class="code" id="uf5xdx_171">tests/bootstrap.php</code>:</p><div class="code-block" data-lang="php">
+&lt;?php
+// tests/bootstrap.php
+
+use Symfony\Component\Dotenv\Dotenv;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+// Charger les variables d'environnement pour les tests
+if (file_exists(dirname(__DIR__) . '/config/bootstrap.php')) {
+    require dirname(__DIR__) . '/config/bootstrap.php';
+} elseif (method_exists(Dotenv::class, 'bootEnv')) {
+    (new Dotenv())-&gt;bootEnv(dirname(__DIR__) . '/.env');
+}
+
+// Définir l'environnement de test
+$_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = 'test';
+$_SERVER['APP_DEBUG'] = $_ENV['APP_DEBUG'] = '1';
+</div></section><section class="chapter"><h3 id="configuration-avanc-e-pour-diff-rents-environnements" data-toc="configuration-avanc-e-pour-diff-rents-environnements">Configuration avanc&eacute;e pour diff&eacute;rents environnements</h3><div class="code-block" data-lang="yaml">
+# behat.yml
+default:
+  suites:
+    api:
+      paths: ['%paths.base%/features/api']
+      contexts:
+        - App\Tests\Behat\ApiContext
+    
+    frontend:
+      paths: ['%paths.base%/features/frontend']
+      contexts:
+        - App\Tests\Behat\FrontendContext
+      filters:
+        tags: '@frontend'
+  
+  extensions:
+    FriendsOfBehat\SymfonyExtension: ~
+    
+    Behat\MinkExtension:
+      base_url: 'http://localhost:8000'
+      sessions:
+        symfony:
+          symfony: ~
+
+# Profile pour l'intégration continue
+ci:
+  extensions:
+    Behat\MinkExtension:
+      base_url: 'http://web:80'
+      sessions:
+        symfony:
+          symfony: ~
+
+# Profile pour tester avec un vrai navigateur
+javascript:
+  extensions:
+    Behat\MinkExtension:
+      javascript_session: selenium2
+</div><p id="uf5xdx_173"><span class="control" id="uf5xdx_176">Utilisation des profiles</span>:</p><div class="code-block" data-lang="bash">
+# Exécution normale
+vendor/bin/behat
+
+# Exécution en CI
+vendor/bin/behat --profile=ci
+
+# Tests JavaScript
+vendor/bin/behat --profile=javascript
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5xdx_175"><p id="uf5xdx_177"><span class="control" id="uf5xdx_178">Astuce</span>: Cr&eacute;ez des profiles diff&eacute;rents pour le d&eacute;veloppement, la CI, et les tests JavaScript. Cela &eacute;vite de modifier la configuration &agrave; chaque contexte.</p></aside></section><section class="chapter"><h3 id="v-rification-de-l-installation" data-toc="v-rification-de-l-installation">V&eacute;rification de l'installation</h3><div class="code-block" data-lang="bash">
+# Liste toutes les définitions de steps disponibles
+vendor/bin/behat -dl
+
+# Exécute les tests (devrait être vide pour l'instant)
+vendor/bin/behat
+</div></section></section><section class="chapter"><h2 id="2-3-criture-de-features-gherkin" data-toc="2-3-criture-de-features-gherkin">2.3 &Eacute;criture de Features Gherkin</h2><section class="chapter"><h3 id="le-langage-gherkin-parler-humain-aux-machines" data-toc="le-langage-gherkin-parler-humain-aux-machines">Le langage Gherkin : parler humain aux machines</h3><p id="uf5xdx_190">Imaginez que vous racontez une histoire &agrave; un enfant : &quot;Il &eacute;tait une fois un utilisateur qui voulait acheter un produit...&quot; Le langage Gherkin fonctionne exactement comme &ccedil;a : il raconte des histoires que tout le monde comprend, et que Behat sait ex&eacute;cuter.</p></section><section class="chapter"><h3 id="syntaxe-de-base" data-toc="syntaxe-de-base">Syntaxe de base</h3><p id="uf5xdx_191">Cr&eacute;ez votre premi&egrave;re feature :</p><div class="code-block" data-lang="gherkin">
+# features/user/registration.feature
+
+# language: fr
+Fonctionnalité: Inscription utilisateur
+  En tant que visiteur
+  Je veux pouvoir créer un compte
+  Afin d'accéder aux fonctionnalités réservées aux membres
+
+  Contexte:
+    Étant donné que je suis sur la page d'inscription
+
+  Scénario: Inscription avec des données valides
+    Quand je remplis &quot;email&quot; avec &quot;john@example.com&quot;
+    Et je remplis &quot;password&quot; avec &quot;SecureP@ss123&quot;
+    Et je remplis &quot;passwordConfirm&quot; avec &quot;SecureP@ss123&quot;
+    Et je clique sur &quot;S'inscrire&quot;
+    Alors je devrais voir &quot;Compte créé avec succès&quot;
+    Et je devrais être connecté
+
+  Scénario: Inscription avec un email déjà utilisé
+    Étant donné qu'un utilisateur existe avec l'email 
+      &quot;existing@example.com&quot;
+    Quand je remplis &quot;email&quot; avec &quot;existing@example.com&quot;
+    Et je remplis &quot;password&quot; avec &quot;SecureP@ss123&quot;
+    Et je remplis &quot;passwordConfirm&quot; avec &quot;SecureP@ss123&quot;
+    Et je clique sur &quot;S'inscrire&quot;
+    Alors je devrais voir &quot;Cet email est déjà utilisé&quot;
+</div><p id="uf5xdx_193"><span class="control" id="uf5xdx_195">Explication du contexte</span>:</p><ul class="list _bullet" id="uf5xdx_194"><li class="list__item" id="uf5xdx_196"><p id="uf5xdx_201"><code class="code" id="uf5xdx_202"># language: fr</code>: indique &agrave; Behat d'utiliser les mots-cl&eacute;s fran&ccedil;ais</p></li><li class="list__item" id="uf5xdx_197"><p id="uf5xdx_203"><code class="code" id="uf5xdx_204">Fonctionnalit&eacute;</code>: titre et description de la fonctionnalit&eacute;</p></li><li class="list__item" id="uf5xdx_198"><p id="uf5xdx_205"><code class="code" id="uf5xdx_206">En tant que / Je veux / Afin de</code>: pattern User Story</p></li><li class="list__item" id="uf5xdx_199"><p id="uf5xdx_207"><code class="code" id="uf5xdx_208">Contexte</code>: steps ex&eacute;cut&eacute;s avant chaque sc&eacute;nario</p></li><li class="list__item" id="uf5xdx_200"><p id="uf5xdx_209"><code class="code" id="uf5xdx_210">Sc&eacute;nario</code>: un cas de test sp&eacute;cifique</p></li></ul></section><section class="chapter"><h3 id="structure-d-une-feature" data-toc="structure-d-une-feature">Structure d'une Feature</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="350px" preserveAspectRatio="none" style="width:920px;height:350px;" version="1.1" viewBox="0 0 920 350" width="920px" zoomAndPan="magnify"><defs/><g><!--cluster Feature--><g id="cluster_Feature"><rect fill="none" height="337.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="907" x="7" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="53" x="434" y="22.5352">Feature</text></g><!--cluster En-t?te--><g id="cluster_En-t&#234;te"><rect fill="#ADD8E6" height="203.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="257" x="31" y="93"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="54" x="132.5" y="108.5352">En-t&#234;te</text></g><!--cluster Contexte (optionnel)--><g id="cluster_Contexte (optionnel)"><rect fill="#90EE90" height="97.49" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="180" x="312" y="93"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="148" x="328" y="108.5352">Contexte (optionnel)</text></g><!--cluster Sc?narios--><g id="cluster_Sc&#233;narios"><rect fill="#FFFFE0" height="270.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="374" x="516" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="68" x="669" y="65.5352">Sc&#233;narios</text></g><!--cluster Sc?nario 1--><g id="cluster_Sc&#233;nario 1"><rect fill="none" height="203.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="223" x="540" y="93"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="74" x="614.5" y="108.5352">Sc&#233;nario 1</text></g><!--entity Titre--><g id="elem_Titre"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="72" x="47" y="128"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="99" y="133"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="97" y="135"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="97" y="139"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="32" x="62" y="161.5352">Titre</text></g><!--entity Description--><g id="elem_Description"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="118" x="154" y="128"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="252" y="133"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="250" y="135"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="250" y="139"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="169" y="161.5352">Description</text></g><!--entity R?le--><g id="elem_R&#244;le"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="70" x="48" y="234.49"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="98" y="239.49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="96" y="241.49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="96" y="245.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="30" x="63" y="268.0252">R&#244;le</text></g><!--entity Steps communs--><g id="elem_Steps communs"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="148" x="328" y="128"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="456" y="133"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="454" y="135"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="454" y="139"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108" x="343" y="161.5352">Steps communs</text></g><!--entity Given--><g id="elem_Given"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="78" x="556" y="128"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="614" y="133"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="612" y="135"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="612" y="139"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="38" x="571" y="161.5352">Given</text></g><!--entity When--><g id="elem_When"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="78" x="669" y="128"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="727" y="133"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="725" y="135"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="725" y="139"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="38" x="684" y="161.5352">When</text></g><!--entity Then--><g id="elem_Then"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="75" x="557.5" y="234.49"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="612.5" y="239.49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="610.5" y="241.49"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="610.5" y="245.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="35" x="572.5" y="268.0252">Then</text></g><!--entity Sc?nario 2--><g id="elem_Sc&#233;nario 2"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="92" x="782" y="133"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="72" x="792" y="156.5352">Sc&#233;nario 2</text></g><!--SRC=[dOwnRi9038RtF8KL5Zemb4SWRLcO2XAg4CFrQeKJ5ploEHG9vO5WxXlanNfA4nGakZ1Oyk_V_dw7lQFIY2dWqzXzBbpHLyQU1LGCXMWXQP88MZMKUuJq3OrMWYcS4e31_9Kcsbmq6gE5otSwynMsEm2RbLF1xL__Wi6AAzKnTPFtviUtRXth5fenAHuLOSpj1Q5_wWFcWaXzmbAn362vA2eAzrbBsvp9YEFG4pxGU_xk4FSsuJdjt1WnTmViNevglHk8rLNK_xEcZx3gfFu5]--></g></svg></div></section><section class="chapter"><h3 id="les-mots-cl-s-gherkin" data-toc="les-mots-cl-s-gherkin">Les mots-cl&eacute;s Gherkin</h3><div class="table-wrapper"><table class="wide" id="uf5xdx_212"><thead><tr class="ijRowHead" id="uf5xdx_213"><th id="uf5xdx_219"><p>Mot-cl&eacute;</p></th><th id="uf5xdx_220"><p>Usage</p></th><th id="uf5xdx_221"><p>Exemple</p></th></tr></thead><tbody><tr id="uf5xdx_214"><td id="uf5xdx_222"><p><code class="code" id="uf5xdx_225">&Eacute;tant donn&eacute;</code> (Given)</p></td><td id="uf5xdx_223"><p>Contexte initial</p></td><td id="uf5xdx_224"><p>&quot;que je suis connect&eacute;&quot;</p></td></tr><tr id="uf5xdx_215"><td id="uf5xdx_226"><p><code class="code" id="uf5xdx_229">Quand</code> (When)</p></td><td id="uf5xdx_227"><p>Action</p></td><td id="uf5xdx_228"><p>&quot;je clique sur le bouton&quot;</p></td></tr><tr id="uf5xdx_216"><td id="uf5xdx_230"><p><code class="code" id="uf5xdx_233">Alors</code> (Then)</p></td><td id="uf5xdx_231"><p>V&eacute;rification</p></td><td id="uf5xdx_232"><p>&quot;je devrais voir un message&quot;</p></td></tr><tr id="uf5xdx_217"><td id="uf5xdx_234"><p><code class="code" id="uf5xdx_237">Et</code> (And)</p></td><td id="uf5xdx_235"><p>Continuation</p></td><td id="uf5xdx_236"><p>&quot;et je devrais &ecirc;tre redirig&eacute;&quot;</p></td></tr><tr id="uf5xdx_218"><td id="uf5xdx_238"><p><code class="code" id="uf5xdx_241">Mais</code> (But)</p></td><td id="uf5xdx_239"><p>Contraste</p></td><td id="uf5xdx_240"><p>&quot;mais pas de message d'erreur&quot;</p></td></tr></tbody></table></div></section><section class="chapter"><h3 id="sc-narios-avec-tables-de-donn-es" data-toc="sc-narios-avec-tables-de-donn-es">Sc&eacute;narios avec tables de donn&eacute;es</h3><p id="uf5xdx_242">Pour tester plusieurs cas similaires, utilisez des tables :</p><div class="code-block" data-lang="gherkin">
+# features/product/validation.feature
+
+# language: fr
+Fonctionnalité: Validation des produits
+
+  Scénario: Validation du prix
+    Étant donné que je suis sur la page de création de produit
+    Quand je crée un produit avec les données suivantes:
+      | nom          | prix    | stock |
+      | iPhone 15    | 999.00  | 50    |
+      | MacBook Pro  | 2499.00 | 20    |
+      | AirPods Pro  | 279.00  | 100   |
+    Alors tous les produits devraient être créés
+    Et je devrais voir 3 produits dans la liste
+</div></section><section class="chapter"><h3 id="scenario-outline-viter-la-r-p-tition" data-toc="scenario-outline-viter-la-r-p-tition">Scenario Outline : &eacute;viter la r&eacute;p&eacute;tition</h3><p id="uf5xdx_244">Quand vous avez plusieurs variations du m&ecirc;me sc&eacute;nario :</p><div class="code-block" data-lang="gherkin">
+# features/user/authentication.feature
+
+# language: fr
+Fonctionnalité: Authentification
+
+  Plan du scénario: Tentatives de connexion invalides
+    Étant donné que je suis sur la page de connexion
+    Quand je me connecte avec &lt;email&gt; et &lt;password&gt;
+    Alors je devrais voir le message &lt;message&gt;
+    Et je ne devrais pas être connecté
+
+    Exemples:
+      | email              | password    | message                |
+      | &quot;&quot;                 | &quot;password&quot;  | &quot;Email requis&quot;         |
+      | &quot;user@example.com&quot; | &quot;&quot;          | &quot;Mot de passe requis&quot;  |
+      | &quot;invalid&quot;          | &quot;password&quot;  | &quot;Email invalide&quot;       |
+      | &quot;user@example.com&quot; | &quot;wrong&quot;     | &quot;Identifiants incorrects&quot; |
+</div><p id="uf5xdx_246"><span class="control" id="uf5xdx_247">Avantage</span>: Un seul sc&eacute;nario g&eacute;n&egrave;re 4 tests !</p></section><section class="chapter"><h3 id="tags-pour-organiser-et-filtrer" data-toc="tags-pour-organiser-et-filtrer">Tags pour organiser et filtrer</h3><div class="code-block" data-lang="gherkin">
+# features/product/cart.feature
+
+# language: fr
+@cart @critical
+Fonctionnalité: Panier d'achat
+
+  @javascript
+  Scénario: Ajout d'un produit avec AJAX
+    Étant donné que je suis sur la page d'un produit
+    Quand je clique sur &quot;Ajouter au panier&quot;
+    Alors je devrais voir une notification &quot;Produit ajouté&quot;
+    Et le compteur du panier devrait afficher &quot;1&quot;
+
+  @slow
+  Scénario: Ajout de 100 produits
+    Quand j'ajoute 100 produits au panier
+    Alors le panier devrait contenir 100 produits
+</div><p id="uf5xdx_249"><span class="control" id="uf5xdx_251">Ex&eacute;cution s&eacute;lective</span>:</p><div class="code-block" data-lang="bash">
+# Exécuter uniquement les tests critiques
+vendor/bin/behat --tags=critical
+
+# Exclure les tests lents
+vendor/bin/behat --tags='~slow'
+
+# Tests JavaScript uniquement
+vendor/bin/behat --tags=javascript
+</div></section><section class="chapter"><h3 id="background-vs-contexte-global" data-toc="background-vs-contexte-global">Background vs Contexte global</h3><div class="code-block" data-lang="gherkin">
+# features/admin/products.feature
+
+# language: fr
+Fonctionnalité: Gestion des produits (Admin)
+
+  Contexte:
+    Étant donné que je suis connecté en tant qu'administrateur
+    Et que je suis sur le tableau de bord admin
+
+  Scénario: Création d'un produit
+    Quand je vais sur &quot;Nouveau produit&quot;
+    Et je remplis le formulaire produit
+    Et je clique sur &quot;Créer&quot;
+    Alors le produit devrait être créé
+
+  Scénario: Modification d'un produit
+    Étant donné qu'un produit &quot;iPhone&quot; existe
+    Quand je modifie le produit &quot;iPhone&quot;
+    Et je change le prix à &quot;899.00&quot;
+    Et je clique sur &quot;Sauvegarder&quot;
+    Alors le prix devrait être mis à jour
+</div><p id="uf5xdx_253">Le <code class="code" id="uf5xdx_254">Contexte</code> est ex&eacute;cut&eacute; avant chaque sc&eacute;nario de cette feature.</p></section><section class="chapter"><h3 id="bonnes-pratiques-d-criture" data-toc="bonnes-pratiques-d-criture">Bonnes pratiques d'&eacute;criture</h3><section class="chapter"><h4 id="1-soyez-d-claratif-pas-imp-ratif" data-toc="1-soyez-d-claratif-pas-imp-ratif">1. Soyez d&eacute;claratif, pas imp&eacute;ratif</h4><p id="uf5xdx_259"><span class="control" id="uf5xdx_263">Mauvais</span> (trop d&eacute;taill&eacute;) :</p><div class="code-block" data-lang="gherkin">
+Quand je clique sur le menu &quot;Utilisateurs&quot;
+Et je clique sur &quot;Ajouter un utilisateur&quot;
+Et je remplis &quot;nom&quot; avec &quot;Dupont&quot;
+Et je remplis &quot;prenom&quot; avec &quot;Jean&quot;
+Et je clique sur &quot;Enregistrer&quot;
+</div><p id="uf5xdx_261"><span class="control" id="uf5xdx_264">Bon</span> (orient&eacute; m&eacute;tier) :</p><div class="code-block" data-lang="gherkin">
+Quand je crée un utilisateur &quot;Jean Dupont&quot;
+</div></section><section class="chapter"><h4 id="2-un-sc-nario-un-comportement" data-toc="2-un-sc-nario-un-comportement">2. Un sc&eacute;nario = un comportement</h4><p id="uf5xdx_265">Chaque sc&eacute;nario doit tester <span class="control" id="uf5xdx_266">une seule chose</span>.</p></section><section class="chapter"><h4 id="3-utilisez-des-donn-es-r-alistes" data-toc="3-utilisez-des-donn-es-r-alistes">3. Utilisez des donn&eacute;es r&eacute;alistes</h4><div class="code-block" data-lang="gherkin">
+# Bon
+Étant donné qu'un utilisateur &quot;Jean Dupont&quot; 
+  avec l'email &quot;jean.dupont@example.com&quot;
+
+# Moins bon
+Étant donné qu'un utilisateur &quot;test123&quot; avec l'email &quot;test@test.com&quot;
+</div></section><section class="chapter"><h4 id="4-vitez-les-d-pendances-entre-sc-narios" data-toc="4-vitez-les-d-pendances-entre-sc-narios">4. &Eacute;vitez les d&eacute;pendances entre sc&eacute;narios</h4><p id="uf5xdx_268">Chaque sc&eacute;nario doit &ecirc;tre <span class="control" id="uf5xdx_270">ind&eacute;pendant</span> et ex&eacute;cutable seul.</p></section></section></section><section class="chapter"><h2 id="2-4-contextes-et-d-finitions-de-steps" data-toc="2-4-contextes-et-d-finitions-de-steps">2.4 Contextes et d&eacute;finitions de steps</h2><section class="chapter"><h3 id="le-featurecontext-le-chef-d-orchestre" data-toc="le-featurecontext-le-chef-d-orchestre">Le FeatureContext : le chef d'orchestre</h3><p id="uf5xdx_278">Le FeatureContext est la classe PHP qui transforme vos phrases Gherkin en actions concr&egrave;tes. C'est comme un traducteur entre le langage humain et le code.</p></section><section class="chapter"><h3 id="cr-ation-d-un-contexte-basique" data-toc="cr-ation-d-un-contexte-basique">Cr&eacute;ation d'un contexte basique</h3><div class="code-block" data-lang="php">
+&lt;?php
+// features/bootstrap/FeatureContext.php
+
+use Behat\Behat\Context\Context;
+use Behat\Gherkin\Node\TableNode;
+
+/**
+ * Defines application features from the specific context.
+ */
+class FeatureContext implements Context
+{
+    private array $products = [];
+    private ?string $lastResponse = null;
+
+    /**
+     * @Given que je suis sur la page d'accueil
+     */
+    public function queJeSuisSurLaPageDaccueil(): void
+    {
+        // Code pour aller sur la page d'accueil
+        $this-&gt;visit('/');
+    }
+
+    /**
+     * @When j'ajoute un produit {string} au prix de {float}
+     */
+    public function jajouteUnProduit(
+        string $name, 
+        float $price
+    ): void {
+        $this-&gt;products[] = [
+            'name' =&gt; $name,
+            'price' =&gt; $price,
+        ];
+    }
+
+    /**
+     * @Then je devrais avoir {int} produit(s)
+     */
+    public function jeDevraisAvoirProduits(int $count): void
+    {
+        if (count($this-&gt;products) !== $count) {
+            throw new \Exception(
+                sprintf(
+                    'Expected %d products, got %d',
+                    $count,
+                    count($this-&gt;products)
+                )
+            );
+        }
+    }
+}
+</div><p id="uf5xdx_280"><span class="control" id="uf5xdx_282">Explication du contexte</span>:</p><ul class="list _bullet" id="uf5xdx_281"><li class="list__item" id="uf5xdx_283"><p id="uf5xdx_286">Les annotations <code class="code" id="uf5xdx_287">@Given</code>, <code class="code" id="uf5xdx_288">@When</code>, <code class="code" id="uf5xdx_289">@Then</code> lient les phrases Gherkin aux m&eacute;thodes PHP</p></li><li class="list__item" id="uf5xdx_284"><p id="uf5xdx_290">Les param&egrave;tres <code class="code" id="uf5xdx_291">{string}</code>, <code class="code" id="uf5xdx_292">{float}</code>, <code class="code" id="uf5xdx_293">{int}</code> capturent les valeurs</p></li><li class="list__item" id="uf5xdx_285"><p id="uf5xdx_294">Les m&eacute;thodes l&egrave;vent des exceptions en cas d'&eacute;chec</p></li></ul></section><section class="chapter"><h3 id="patterns-de-capture" data-toc="patterns-de-capture">Patterns de capture</h3><div class="code-block" data-lang="php">
+&lt;?php
+
+/**
+ * Capture d'une chaîne entre guillemets
+ * @When je recherche {string}
+ * Usage: Quand je recherche &quot;iPhone&quot;
+ */
+public function jeRecherche(string $term): void
+{
+    // ...
+}
+
+/**
+ * Capture d'un nombre entier
+ * @Then je devrais voir {int} résultat(s)
+ * Usage: Alors je devrais voir 5 résultats
+ */
+public function jeDevraisVoirResultats(int $count): void
+{
+    // ...
+}
+
+/**
+ * Capture d'un nombre décimal
+ * @Then le total devrait être {float} euros
+ * Usage: Alors le total devrait être 99.99 euros
+ */
+public function leTotalDevraitEtre(float $amount): void
+{
+    // ...
+}
+
+/**
+ * Capture avec expression régulière personnalisée
+ * @When je me connecte avec l'email :email
+ * Usage: Quand je me connecte avec l'email john@example.com
+ */
+public function jeMeConnecteAvecEmail(string $email): void
+{
+    // ...
+}
+</div></section><section class="chapter"><h3 id="gestion-de-l-tat-entre-les-steps" data-toc="gestion-de-l-tat-entre-les-steps">Gestion de l'&eacute;tat entre les steps</h3><div class="code-block" data-lang="php">
+&lt;?php
+// tests/Behat/UserContext.php
+
+namespace App\Tests\Behat;
+
+use App\Entity\User;
+use Behat\Behat\Context\Context;
+use Doctrine\ORM\EntityManagerInterface;
+
+class UserContext implements Context
+{
+    private EntityManagerInterface $entityManager;
+    private ?User $currentUser = null;
+    private ?string $lastError = null;
+
+    public function __construct(EntityManagerInterface $entityManager)
+    {
+        // Injection de dépendance grâce à SymfonyExtension
+        $this-&gt;entityManager = $entityManager;
+    }
+
+    /**
+     * @Given qu'un utilisateur {string} existe
+     */
+    public function quunUtilisateurExiste(string $email): void
+    {
+        $user = new User();
+        $user-&gt;setEmail($email);
+        $user-&gt;setPassword('hashed_password');
+        
+        $this-&gt;entityManager-&gt;persist($user);
+        $this-&gt;entityManager-&gt;flush();
+        
+        // Sauvegarder pour utilisation ultérieure
+        $this-&gt;currentUser = $user;
+    }
+
+    /**
+     * @When je supprime cet utilisateur
+     */
+    public function jeSupprimeCetUtilisateur(): void
+    {
+        if (!$this-&gt;currentUser) {
+            throw new \Exception('No current user to delete');
+        }
+        
+        $this-&gt;entityManager-&gt;remove($this-&gt;currentUser);
+        $this-&gt;entityManager-&gt;flush();
+    }
+
+    /**
+     * @Then l'utilisateur ne devrait plus exister
+     */
+    public function lutilisateurNeDevraitPlusExister(): void
+    {
+        $user = $this-&gt;entityManager
+            -&gt;getRepository(User::class)
+            -&gt;find($this-&gt;currentUser-&gt;getId());
+        
+        if ($user !== null) {
+            throw new \Exception('User still exists');
+        }
+    }
+}
+</div></section><section class="chapter"><h3 id="tables-de-donn-es" data-toc="tables-de-donn-es">Tables de donn&eacute;es</h3><div class="code-block" data-lang="php">
+&lt;?php
+
+/**
+ * @When je crée les produits suivants:
+ */
+public function jeCreeLesProduitssuivants(TableNode $table): void
+{
+    // $table-&gt;getHash() retourne un tableau associatif
+    foreach ($table-&gt;getHash() as $row) {
+        $product = new Product();
+        $product-&gt;setName($row['nom']);
+        $product-&gt;setPrice((float) $row['prix']);
+        $product-&gt;setStock((int) $row['stock']);
+        
+        $this-&gt;entityManager-&gt;persist($product);
+    }
+    
+    $this-&gt;entityManager-&gt;flush();
+}
+</div><p id="uf5xdx_298"><span class="control" id="uf5xdx_300">Usage</span>:</p><div class="code-block" data-lang="gherkin">
+Quand je crée les produits suivants:
+  | nom         | prix    | stock |
+  | iPhone 15   | 999.00  | 50    |
+  | MacBook Pro | 2499.00 | 20    |
+</div></section><section class="chapter"><h3 id="contextes-partag-s-et-composition" data-toc="contextes-partag-s-et-composition">Contextes partag&eacute;s et composition</h3><div class="code-block" data-lang="php">
+&lt;?php
+// tests/Behat/ApiContext.php
+
+namespace App\Tests\Behat;
+
+use Behat\Behat\Context\Context;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\KernelInterface;
+
+class ApiContext implements Context
+{
+    private KernelInterface $kernel;
+    private ?Response $response = null;
+
+    public function __construct(KernelInterface $kernel)
+    {
+        $this-&gt;kernel = $kernel;
+    }
+
+    /**
+     * @When j'envoie une requête :method à :url
+     */
+    public function jenvoieUneRequete(
+        string $method, 
+        string $url
+    ): void {
+        $request = Request::create($url, $method);
+        $this-&gt;response = $this-&gt;kernel-&gt;handle($request);
+    }
+
+    /**
+     * @When j'envoie une requête :method à :url avec:
+     */
+    public function jenvoieUneRequeteAvec(
+        string $method,
+        string $url,
+        TableNode $data
+    ): void {
+        $payload = json_encode($data-&gt;getHash()[0]);
+        
+        $request = Request::create(
+            $url,
+            $method,
+            [],
+            [],
+            [],
+            ['CONTENT_TYPE' =&gt; 'application/json'],
+            $payload
+        );
+        
+        $this-&gt;response = $this-&gt;kernel-&gt;handle($request);
+    }
+
+    /**
+     * @Then le code de réponse devrait être :code
+     */
+    public function leCodeDeReponseDev raitEtre(int $code): void
+    {
+        if ($this-&gt;response-&gt;getStatusCode() !== $code) {
+            throw new \Exception(
+                sprintf(
+                    'Expected status code %d, got %d',
+                    $code,
+                    $this-&gt;response-&gt;getStatusCode()
+                )
+            );
+        }
+    }
+
+    /**
+     * Getter pour partager la réponse avec d'autres contextes
+     */
+    public function getResponse(): ?Response
+    {
+        return $this-&gt;response;
+    }
+}
+</div></section><section class="chapter"><h3 id="configuration-de-plusieurs-contextes" data-toc="configuration-de-plusieurs-contextes">Configuration de plusieurs contextes</h3><div class="code-block" data-lang="yaml">
+# behat.yml
+default:
+  suites:
+    api:
+      paths: ['%paths.base%/features/api']
+      contexts:
+        - App\Tests\Behat\ApiContext
+        - App\Tests\Behat\DatabaseContext
+
+    frontend:
+      paths: ['%paths.base%/features/frontend']
+      contexts:
+        - App\Tests\Behat\FrontendContext
+        - App\Tests\Behat\DatabaseContext
+</div></section></section><section class="chapter"><h2 id="2-5-mink-pour-les-tests-web" data-toc="2-5-mink-pour-les-tests-web">2.5 Mink pour les tests web</h2><section class="chapter"><h3 id="mink-votre-navigateur-automatis" data-toc="mink-votre-navigateur-automatis">Mink : votre navigateur automatis&eacute;</h3><p id="uf5xdx_312">Mink est comme un robot qui utilise votre application web exactement comme le ferait un humain : il clique sur des boutons, remplit des formulaires, et v&eacute;rifie ce qu'il voit &agrave; l'&eacute;cran.</p></section><section class="chapter"><h3 id="installation-des-drivers" data-toc="installation-des-drivers">Installation des drivers</h3><div class="code-block" data-lang="bash">
+# Driver pour tests sans JavaScript
+composer require --dev behat/mink-browserkit-driver
+
+# Driver pour tests JavaScript (Selenium)
+composer require --dev behat/mink-selenium2-driver
+
+# Driver Goutte (deprecated mais encore utilisé)
+composer require --dev behat/mink-goutte-driver
+</div></section><section class="chapter"><h3 id="configuration-dans-behat-yml" data-toc="configuration-dans-behat-yml">Configuration dans behat.yml</h3><div class="code-block" data-lang="yaml">
+# behat.yml
+default:
+  extensions:
+    Behat\MinkExtension:
+      base_url: 'http://localhost:8000'
+      sessions:
+        # Session Symfony (rapide, sans JS)
+        symfony:
+          symfony: ~
+        
+        # Session Goutte (HTTP pur, sans JS)
+        goutte:
+          goutte: ~
+        
+        # Session Selenium (avec JavaScript)
+        selenium2:
+          selenium2:
+            browser: chrome
+            wd_host: 'http://selenium:4444/wd/hub'
+      
+      default_session: symfony
+      javascript_session: selenium2
+</div></section><section class="chapter"><h3 id="contexte-mink-de-base" data-toc="contexte-mink-de-base">Contexte Mink de base</h3><div class="code-block" data-lang="php">
+&lt;?php
+// tests/Behat/FrontendContext.php
+
+namespace App\Tests\Behat;
+
+use Behat\MinkExtension\Context\MinkContext;
+
+/**
+ * MinkContext fournit des steps prédéfinis
+ * pour la navigation web
+ */
+class FrontendContext extends MinkContext
+{
+    /**
+     * @When je vais sur la page de connexion
+     */
+    public function jeVaisSurLaPageDeConnexion(): void
+    {
+        $this-&gt;visitPath('/login');
+    }
+
+    /**
+     * @When je me connecte avec :email et :password
+     */
+    public function jeMeConnecteAvec(
+        string $email,
+        string $password
+    ): void {
+        $this-&gt;fillField('email', $email);
+        $this-&gt;fillField('password', $password);
+        $this-&gt;pressButton('Se connecter');
+    }
+
+    /**
+     * @Then je devrais voir mon tableau de bord
+     */
+    public function jeDevraisVoirMonTableauDeBord(): void
+    {
+        $this-&gt;assertSession()
+            -&gt;pageTextContains('Tableau de bord');
+        $this-&gt;assertSession()
+            -&gt;addressEquals('/dashboard');
+    }
+}
+</div></section><section class="chapter"><h3 id="navigation-et-interaction" data-toc="navigation-et-interaction">Navigation et interaction</h3><div class="code-block" data-lang="php">
+&lt;?php
+
+// Visiter une URL
+$this-&gt;visit('/products');
+$this-&gt;visitPath('/products'); // Utilise base_url
+
+// Trouver un élément
+$element = $this-&gt;getSession()
+    -&gt;getPage()
+    -&gt;find('css', '.product-card');
+
+// Cliquer sur un élément
+$this-&gt;clickLink('En savoir plus');
+$this-&gt;pressButton('Ajouter au panier');
+
+// Remplir des formulaires
+$this-&gt;fillField('nom', 'Dupont');
+$this-&gt;selectFieldOption('pays', 'France');
+$this-&gt;checkField('cgu');
+$this-&gt;uncheckField('newsletter');
+
+// Attendre (pour AJAX)
+$this-&gt;getSession()-&gt;wait(
+    5000,
+    &quot;$('.notification').is(':visible')&quot;
+);
+</div></section><section class="chapter"><h3 id="assertions-sur-le-dom" data-toc="assertions-sur-le-dom">Assertions sur le DOM</h3><div class="code-block" data-lang="php">
+&lt;?php
+
+// Texte visible
+$this-&gt;assertSession()
+    -&gt;pageTextContains('Produit ajouté');
+$this-&gt;assertSession()
+    -&gt;pageTextNotContains('Erreur');
+
+// Présence d'éléments
+$this-&gt;assertSession()
+    -&gt;elementExists('css', '.alert-success');
+$this-&gt;assertSession()
+    -&gt;elementNotExists('css', '.alert-error');
+
+// Nombre d'éléments
+$this-&gt;assertSession()
+    -&gt;elementsCount('css', '.product-card', 10);
+
+// Valeur de champ
+$this-&gt;assertSession()
+    -&gt;fieldValueEquals('email', 'john@example.com');
+
+// URL et statut
+$this-&gt;assertSession()
+    -&gt;addressEquals('/dashboard');
+$this-&gt;assertSession()
+    -&gt;statusCodeEquals(200);
+</div></section><section class="chapter"><h3 id="tests-javascript-avec-selenium" data-toc="tests-javascript-avec-selenium">Tests JavaScript avec Selenium</h3><div class="code-block" data-lang="gherkin">
+# features/cart/ajax.feature
+
+# language: fr
+@javascript
+Fonctionnalité: Panier AJAX
+
+  Scénario: Ajout au panier sans rechargement
+    Étant donné que je suis sur la page d'un produit
+    Quand je clique sur &quot;Ajouter au panier&quot;
+    Alors je devrais voir une notification &quot;Produit ajouté&quot;
+    Et le compteur du panier devrait afficher &quot;1&quot;
+    Mais la page ne devrait pas être rechargée
+</div><div class="code-block" data-lang="php">
+&lt;?php
+
+/**
+ * @Then le compteur du panier devrait afficher {string}
+ */
+public function leCompteurDuPanierDevraitAfficher(
+    string $count
+): void {
+    $this-&gt;getSession()-&gt;wait(
+        3000,
+        &quot;$('#cart-count').text() === '$count'&quot;
+    );
+    
+    $counter = $this-&gt;getSession()
+        -&gt;getPage()
+        -&gt;find('css', '#cart-count');
+    
+    if ($counter-&gt;getText() !== $count) {
+        throw new \Exception(
+            sprintf(
+                'Expected cart count %s, got %s',
+                $count,
+                $counter-&gt;getText()
+            )
+        );
+    }
+}
+
+/**
+ * @Then la page ne devrait pas être rechargée
+ */
+public function laPageNeDevraitPasEtreRechargee(): void
+{
+    // Vérifier qu'un élément injecté en JS est toujours présent
+    $this-&gt;assertSession()
+        -&gt;elementExists('css', '.ajax-loaded-element');
+}
+</div></section><section class="chapter"><h3 id="captures-d-cran-pour-le-debugging" data-toc="captures-d-cran-pour-le-debugging">Captures d'&eacute;cran pour le debugging</h3><div class="code-block" data-lang="php">
+&lt;?php
+
+/**
+ * @AfterStep
+ */
+public function takeScreenshotAfterFailedStep($event): void
+{
+    if (!$event-&gt;getTestResult()-&gt;isPassed()) {
+        $driver = $this-&gt;getSession()-&gt;getDriver();
+        
+        if ($driver instanceof Selenium2Driver) {
+            $screenshot = $driver-&gt;getScreenshot();
+            $filename = sprintf(
+                'failure_%s_%s.png',
+                time(),
+                uniqid()
+            );
+            
+            file_put_contents(
+                '/tmp/behat/' . $filename,
+                $screenshot
+            );
+            
+            echo &quot;Screenshot saved: $filename\n&quot;;
+        }
+    }
+}
+</div></section></section><section class="chapter"><h2 id="2-6-fonctionnalit-s-avanc-es" data-toc="2-6-fonctionnalit-s-avanc-es">2.6 Fonctionnalit&eacute;s avanc&eacute;es</h2><section class="chapter"><h3 id="hooks-contr-ler-le-cycle-de-vie" data-toc="hooks-contr-ler-le-cycle-de-vie">Hooks : contr&ocirc;ler le cycle de vie</h3><p id="uf5xdx_326">Les hooks permettent d'ex&eacute;cuter du code &agrave; des moments pr&eacute;cis du cycle de vie des tests.</p><div class="code-block" data-lang="php">
+&lt;?php
+// tests/Behat/DatabaseContext.php
+
+namespace App\Tests\Behat;
+
+use Behat\Behat\Context\Context;
+use Behat\Behat\Hook\Scope\BeforeScenarioScope;
+use Behat\Behat\Hook\Scope\AfterScenarioScope;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Tools\SchemaTool;
+
+class DatabaseContext implements Context
+{
+    private EntityManagerInterface $entityManager;
+
+    public function __construct(EntityManagerInterface $entityManager)
+    {
+        $this-&gt;entityManager = $entityManager;
+    }
+
+    /**
+     * @BeforeScenario
+     */
+    public function resetDatabase(BeforeScenarioScope $scope): void
+    {
+        // Créer un schéma vide
+        $metadata = $this-&gt;entityManager
+            -&gt;getMetadataFactory()
+            -&gt;getAllMetadata();
+        
+        $tool = new SchemaTool($this-&gt;entityManager);
+        $tool-&gt;dropDatabase();
+        $tool-&gt;createSchema($metadata);
+    }
+
+    /**
+     * @AfterScenario
+     */
+    public function clearEntityManager(AfterScenarioScope $scope): void
+    {
+        $this-&gt;entityManager-&gt;clear();
+    }
+
+    /**
+     * @BeforeScenario @fixtures
+     */
+    public function loadFixtures(BeforeScenarioScope $scope): void
+    {
+        // Charger des fixtures pour les scénarios taggés @fixtures
+        // ...
+    }
+}
+</div></section><section class="chapter"><h3 id="transformations-de-param-tres" data-toc="transformations-de-param-tres">Transformations de param&egrave;tres</h3><div class="code-block" data-lang="php">
+&lt;?php
+
+/**
+ * Transforme une date relative en DateTime
+ * 
+ * @Transform :date
+ */
+public function transformDate(string $date): \DateTime
+{
+    return new \DateTime($date);
+}
+
+/**
+ * Usage dans un step
+ * 
+ * @When je crée un événement pour :date
+ */
+public function jeCreUnEvenementPour(\DateTime $date): void
+{
+    // $date est déjà un objet DateTime
+    // ...
+}
+</div><p id="uf5xdx_329"><span class="control" id="uf5xdx_331">Feature</span>:</p><div class="code-block" data-lang="gherkin">
+Quand je crée un événement pour &quot;tomorrow&quot;
+Quand je crée un événement pour &quot;2025-12-31&quot;
+Quand je crée un événement pour &quot;+1 week&quot;
+</div></section><section class="chapter"><h3 id="formatters-personnalis-s" data-toc="formatters-personnalis-s">Formatters personnalis&eacute;s</h3><div class="code-block" data-lang="php">
+&lt;?php
+// tests/Behat/Formatter/CustomFormatter.php
+
+namespace App\Tests\Behat\Formatter;
+
+use Behat\Testwork\Output\Formatter;
+use Behat\Testwork\Output\Printer\OutputPrinter;
+
+class CustomFormatter implements Formatter
+{
+    private OutputPrinter $printer;
+
+    public function __construct(OutputPrinter $printer)
+    {
+        $this-&gt;printer = $printer;
+    }
+
+    public function getName(): string
+    {
+        return 'custom';
+    }
+
+    // Implémentation des autres méthodes...
+}
+</div></section><section class="chapter"><h3 id="tests-d-api-rest-avec-behat" data-toc="tests-d-api-rest-avec-behat">Tests d'API REST avec Behat</h3><div class="code-block" data-lang="gherkin">
+# features/api/products.feature
+
+# language: fr
+@api
+Fonctionnalité: API Produits
+
+  Scénario: Récupérer la liste des produits
+    Quand j'envoie une requête GET à &quot;/api/products&quot;
+    Alors le code de réponse devrait être 200
+    Et la réponse devrait être du JSON
+    Et la réponse devrait contenir 10 produits
+
+  Scénario: Créer un produit
+    Quand j'envoie une requête POST à &quot;/api/products&quot; avec:
+      | nom         | iPhone 15 |
+      | prix        | 999.00    |
+      | description | Nouveau   |
+    Alors le code de réponse devrait être 201
+    Et la réponse devrait contenir &quot;id&quot;
+    Et le produit devrait exister en base
+</div><div class="code-block" data-lang="php">
+&lt;?php
+// tests/Behat/ApiContext.php
+
+/**
+ * @Then la réponse devrait être du JSON
+ */
+public function laReponseDev raitEtreDuJson(): void
+{
+    $contentType = $this-&gt;response
+        -&gt;headers
+        -&gt;get('Content-Type');
+    
+    if (!str_contains($contentType, 'application/json')) {
+        throw new \Exception(
+            &quot;Response is not JSON: $contentType&quot;
+        );
+    }
+}
+
+/**
+ * @Then la réponse devrait contenir {int} produit(s)
+ */
+public function laReponseDevraitContenirProduits(int $count): void
+{
+    $data = json_decode(
+        $this-&gt;response-&gt;getContent(),
+        true
+    );
+    
+    if (count($data) !== $count) {
+        throw new \Exception(
+            sprintf(
+                'Expected %d products, got %d',
+                $count,
+                count($data)
+            )
+        );
+    }
+}
+
+/**
+ * @Then le produit devrait exister en base
+ */
+public function leProduitDevraitExisterEnBase(): void
+{
+    $data = json_decode(
+        $this-&gt;response-&gt;getContent(),
+        true
+    );
+    
+    $product = $this-&gt;entityManager
+        -&gt;getRepository(Product::class)
+        -&gt;find($data['id']);
+    
+    if (!$product) {
+        throw new \Exception('Product not found in database');
+    }
+}
+</div></section></section><section class="chapter"><h2 id="2-7-int-gration-continue-et-rapports" data-toc="2-7-int-gration-continue-et-rapports">2.7 Int&eacute;gration continue et rapports</h2><section class="chapter"><h3 id="ex-cution-dans-docker" data-toc="ex-cution-dans-docker">Ex&eacute;cution dans Docker</h3><p id="uf5xdx_340"><span class="control" id="uf5xdx_344">Dockerfile pour Behat</span>:</p><div class="code-block" data-lang="dockerfile">
+# docker/behat/Dockerfile
+FROM php:8.2-cli
+
+# Installation des extensions PHP nécessaires
+RUN apt-get update &amp;&amp; apt-get install -y \
+    git \
+    unzip \
+    libpq-dev \
+    &amp;&amp; docker-php-ext-install pdo pdo_pgsql
+
+# Installation de Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+
+# Installation de Chrome pour Selenium (optionnel)
+RUN apt-get install -y wget gnupg \
+    &amp;&amp; wget -q -O - \
+       https://dl-ssl.google.com/linux/linux_signing_key.pub \
+       | apt-key add - \
+    &amp;&amp; echo &quot;deb http://dl.google.com/linux/chrome/deb/ \
+       stable main&quot; \
+       &gt;&gt; /etc/apt/sources.list.d/google.list \
+    &amp;&amp; apt-get update \
+    &amp;&amp; apt-get install -y google-chrome-stable
+
+CMD [&quot;vendor/bin/behat&quot;]
+</div><p id="uf5xdx_342"><span class="control" id="uf5xdx_345">docker-compose.yml</span>:</p><div class="code-block" data-lang="yaml">
+# docker-compose.test.yml
+version: '3.8'
+
+services:
+  behat:
+    build:
+      context: .
+      dockerfile: docker/behat/Dockerfile
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+      - selenium
+    environment:
+      DATABASE_URL: postgresql://user:pass@db:5432/test_db
+      APP_ENV: test
+
+  selenium:
+    image: selenium/standalone-chrome:latest
+    ports:
+      - &quot;4444:4444&quot;
+    shm_size: 2gb
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: test_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+</div></section><section class="chapter"><h3 id="github-actions" data-toc="github-actions">GitHub Actions</h3><div class="code-block" data-lang="yaml">
+# .github/workflows/behat.yml
+name: Behat Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  behat:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: test_db
+          POSTGRES_USER: user
+          POSTGRES_PASSWORD: pass
+        options: &gt;-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      selenium:
+        image: selenium/standalone-chrome:latest
+        options: --shm-size=2g
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_pgsql
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: Run database migrations
+        run: php bin/console doctrine:migrations:migrate --no-interaction
+        env:
+          DATABASE_URL: postgresql://user:pass@localhost:5432/test_db
+
+      - name: Run Behat tests
+        run: vendor/bin/behat --format=progress --format=junit --out=test-results
+        env:
+          DATABASE_URL: postgresql://user:pass@localhost:5432/test_db
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: behat-results
+          path: test-results/
+</div></section><section class="chapter"><h3 id="g-n-ration-de-rapports-html" data-toc="g-n-ration-de-rapports-html">G&eacute;n&eacute;ration de rapports HTML</h3><div class="code-block" data-lang="bash">
+# Installation d'un formatter HTML
+composer require --dev emuse/behat-html-formatter
+</div><div class="code-block" data-lang="yaml">
+# behat.yml
+default:
+  formatters:
+    html:
+      output_path: reports/behat
+
+  extensions:
+    emuse\BehatHTMLFormatter\BehatHTMLFormatterExtension:
+      name: html
+      renderer: Twig
+      file_name: index
+      print_args: true
+      print_outp: true
+      loop_break: true
+</div><div class="code-block" data-lang="bash">
+# Exécution avec génération de rapport
+vendor/bin/behat --format=html
+</div></section><section class="chapter"><h3 id="documentation-vivante" data-toc="documentation-vivante">Documentation vivante</h3><div class="code-block" data-lang="yaml">
+# behat.yml pour documentation
+documentation:
+  formatters:
+    pretty: ~
+    html:
+      output_path: docs/features
+</div><p id="uf5xdx_351"><span class="control" id="uf5xdx_354">Script de g&eacute;n&eacute;ration</span>:</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# scripts/generate-docs.sh
+
+# Générer la documentation à partir des features
+vendor/bin/behat --dry-run \
+  --format=html \
+  --out=docs/features \
+  --profile=documentation
+
+# Générer un index
+echo &quot;# Documentation des fonctionnalités&quot; &gt; docs/index.md
+echo &quot;&quot; &gt;&gt; docs/index.md
+
+find features -name &quot;*.feature&quot; | while read feature; do
+  echo &quot;- [$feature]($feature)&quot; &gt;&gt; docs/index.md
+done
+</div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="uf5xdx_355">Vous venez de d&eacute;couvrir comment le BDD et Behat transforment la mani&egrave;re de tester et de documenter vos applications. Le BDD n'est pas qu'un outil technique : c'est une philosophie qui place la <span class="control" id="uf5xdx_357">communication</span> et la <span class="control" id="uf5xdx_358">valeur m&eacute;tier</span> au c&oelig;ur du d&eacute;veloppement.</p><section class="chapter"><h3 id="ce-que-vous-avez-appris" data-toc="ce-que-vous-avez-appris">Ce que vous avez appris</h3><ul class="list _bullet" id="uf5xdx_359"><li class="list__item" id="uf5xdx_363"><p id="uf5xdx_370">Les <span class="control" id="uf5xdx_371">principes du BDD</span> et sa diff&eacute;rence avec le TDD</p></li><li class="list__item" id="uf5xdx_364"><p id="uf5xdx_372">Le <span class="control" id="uf5xdx_373">langage Gherkin</span> pour &eacute;crire des sc&eacute;narios compr&eacute;hensibles par tous</p></li><li class="list__item" id="uf5xdx_365"><p id="uf5xdx_374">L'installation et la configuration de <span class="control" id="uf5xdx_375">Behat</span> avec Symfony</p></li><li class="list__item" id="uf5xdx_366"><p id="uf5xdx_376">La cr&eacute;ation de <span class="control" id="uf5xdx_377">contextes</span> et l'impl&eacute;mentation de steps</p></li><li class="list__item" id="uf5xdx_367"><p id="uf5xdx_378">L'utilisation de <span class="control" id="uf5xdx_379">Mink</span> pour tester des interfaces web</p></li><li class="list__item" id="uf5xdx_368"><p id="uf5xdx_380">Les <span class="control" id="uf5xdx_381">fonctionnalit&eacute;s avanc&eacute;es</span> (hooks, transformations, tests d'API)</p></li><li class="list__item" id="uf5xdx_369"><p id="uf5xdx_382">L' <span class="control" id="uf5xdx_383">int&eacute;gration dans la CI/CD</span> et la g&eacute;n&eacute;ration de rapports</p></li></ul><section class="chapter"><h4 id="lectures-recommand-es" data-toc="lectures-recommand-es">Lectures recommand&eacute;es</h4><ul class="list _bullet" id="uf5xdx_384"><li class="list__item" id="uf5xdx_385"><p id="uf5xdx_388"><span class="control" id="uf5xdx_389">&quot;BDD in Action&quot;</span> de John Ferguson Smart</p></li><li class="list__item" id="uf5xdx_386"><p id="uf5xdx_390">Documentation officielle Behat : https://docs.behat.org</p></li><li class="list__item" id="uf5xdx_387"><p id="uf5xdx_391"><span class="control" id="uf5xdx_392">&quot;The Cucumber Book&quot;</span> (Gherkin est inspir&eacute; de Cucumber)</p></li></ul></section><section class="chapter"><h4 id="pratiques-explorer" data-toc="pratiques-explorer">Pratiques &agrave; explorer</h4><ul class="list _bullet" id="uf5xdx_393"><li class="list__item" id="uf5xdx_394"><p id="uf5xdx_398"><span class="control" id="uf5xdx_399">SpecFlow</span> pour .NET (&eacute;quivalent de Behat)</p></li><li class="list__item" id="uf5xdx_395"><p id="uf5xdx_400"><span class="control" id="uf5xdx_401">Cucumber</span> pour Ruby/JavaScript</p></li><li class="list__item" id="uf5xdx_396"><p id="uf5xdx_402"><span class="control" id="uf5xdx_403">Feature mapping</span> pour organiser vos features</p></li><li class="list__item" id="uf5xdx_397"><p id="uf5xdx_404"><span class="control" id="uf5xdx_405">Example mapping</span> pour affiner vos sc&eacute;narios</p></li></ul></section><section class="chapter"><h4 id="volutions-possibles" data-toc="volutions-possibles">&Eacute;volutions possibles</h4><ul class="list _bullet" id="uf5xdx_406"><li class="list__item" id="uf5xdx_409"><p id="uf5xdx_413">Tests de <span class="control" id="uf5xdx_414">performance</span> avec Behat</p></li><li class="list__item" id="uf5xdx_410"><p id="uf5xdx_415">Tests de <span class="control" id="uf5xdx_416">s&eacute;curit&eacute;</span> automatis&eacute;s</p></li><li class="list__item" id="uf5xdx_411"><p id="uf5xdx_417"><span class="control" id="uf5xdx_418">Contract testing</span> avec Pact</p></li><li class="list__item" id="uf5xdx_412"><p id="uf5xdx_419"><span class="control" id="uf5xdx_420">Visual regression testing</span></p></li></ul><aside class="prompt" data-type="tip" data-title="" id="uf5xdx_407"><p id="uf5xdx_421"><span class="control" id="uf5xdx_422">L'objectif ultime</span> du BDD est de cr&eacute;er une <span class="control" id="uf5xdx_423">documentation vivante</span> de votre application : vos tests racontent l'histoire de ce que fait votre application, dans un langage que tout le monde comprend.</p></aside></section></section></section><section class="chapter"><h2 id="questions-techniques-pour-l-examen-cda" data-toc="questions-techniques-pour-l-examen-cda">Questions techniques pour l'examen CDA</h2><section class="chapter"><h3 id="question-1-diff-rence-bdd-vs-tdd" data-toc="question-1-diff-rence-bdd-vs-tdd">Question 1 : Diff&eacute;rence BDD vs TDD</h3><p id="uf5xdx_439"><span class="control" id="uf5xdx_441">Question</span>: Quelle est la principale diff&eacute;rence entre le BDD et le TDD ?</p><p id="uf5xdx_440"><span class="control" id="uf5xdx_442">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Le TDD (Test-Driven Development) se concentre sur <span class="control" id="uf5xdx_444">comment</span> le code fonctionne techniquement, en &eacute;crivant des tests unitaires avant le code. Le BDD (Behavior-Driven Development) se concentre sur <span class="control" id="uf5xdx_445">pourquoi</span> l'application existe et <span class="control" id="uf5xdx_446">ce qu'elle fait</span>, en d&eacute;crivant les comportements attendus dans un langage compr&eacute;hensible par tous les acteurs du projet (m&eacute;tier et technique). Le BDD inclut les tests fonctionnels et d'acceptation, tandis que le TDD se limite g&eacute;n&eacute;ralement aux tests unitaires.</p></section><section class="chapter"><h3 id="question-2-structure-gherkin" data-toc="question-2-structure-gherkin">Question 2 : Structure Gherkin</h3><p id="uf5xdx_447"><span class="control" id="uf5xdx_451">Question</span>: Expliquez la structure Given-When-Then et son importance.</p><p id="uf5xdx_448"><span class="control" id="uf5xdx_452">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Given-When-Then structure chaque sc&eacute;nario de test :</p><ul class="list _bullet" id="uf5xdx_449"><li class="list__item" id="uf5xdx_454"><p id="uf5xdx_457"><span class="control" id="uf5xdx_458">Given</span> (&Eacute;tant donn&eacute;) : d&eacute;finit le contexte initial et les pr&eacute;conditions</p></li><li class="list__item" id="uf5xdx_455"><p id="uf5xdx_459"><span class="control" id="uf5xdx_460">When</span> (Quand) : d&eacute;crit l'action ou l'&eacute;v&eacute;nement qui se produit</p></li><li class="list__item" id="uf5xdx_456"><p id="uf5xdx_461"><span class="control" id="uf5xdx_462">Then</span> (Alors) : v&eacute;rifie le r&eacute;sultat attendu</p></li></ul><p id="uf5xdx_450">Cette structure force &agrave; penser en termes de <span class="control" id="uf5xdx_463">cause &rarr; action &rarr; effet</span>, ce qui am&eacute;liore la clart&eacute; des tests et assure qu'on teste des comportements m&eacute;tier concrets plut&ocirc;t que des d&eacute;tails d'impl&eacute;mentation.</p></section><section class="chapter"><h3 id="question-3-contexte-vs-background" data-toc="question-3-contexte-vs-background">Question 3 : Contexte vs Background</h3><p id="uf5xdx_464"><span class="control" id="uf5xdx_466">Question</span>: Quelle est la diff&eacute;rence entre un Contexte (Background) et un step Given ?</p><p id="uf5xdx_465"><span class="control" id="uf5xdx_467">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Le <span class="control" id="uf5xdx_469">Background</span> (Contexte) est ex&eacute;cut&eacute; <span class="control" id="uf5xdx_470">avant chaque sc&eacute;nario</span> d'une feature. Il &eacute;vite de r&eacute;p&eacute;ter les m&ecirc;mes steps Given dans tous les sc&eacute;narios. Un <span class="control" id="uf5xdx_471">step Given</span> s'applique &agrave; un sc&eacute;nario sp&eacute;cifique. Utilisez le Background pour les pr&eacute;conditions communes &agrave; tous les sc&eacute;narios d'une fonctionnalit&eacute;.</p></section><section class="chapter"><h3 id="question-4-scenario-outline" data-toc="question-4-scenario-outline">Question 4 : Scenario Outline</h3><p id="uf5xdx_472"><span class="control" id="uf5xdx_474">Question</span>: &Agrave; quoi sert un Scenario Outline et quand l'utiliser ?</p><p id="uf5xdx_473"><span class="control" id="uf5xdx_475">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Un <span class="control" id="uf5xdx_477">Scenario Outline</span> permet de tester plusieurs variations du m&ecirc;me sc&eacute;nario avec diff&eacute;rents jeux de donn&eacute;es, en utilisant des <span class="control" id="uf5xdx_478">Exemples</span> sous forme de table. On l'utilise quand on a le m&ecirc;me comportement &agrave; tester mais avec plusieurs valeurs diff&eacute;rentes (par exemple, tester la validation d'un formulaire avec diff&eacute;rents types d'erreurs). Cela &eacute;vite de dupliquer le sc&eacute;nario et rend les tests plus maintenables.</p></section><section class="chapter"><h3 id="question-5-tags-behat" data-toc="question-5-tags-behat">Question 5 : Tags Behat</h3><p id="uf5xdx_479"><span class="control" id="uf5xdx_483">Question</span>: Comment organisez-vous vos tests avec les tags Behat ?</p><p id="uf5xdx_480"><span class="control" id="uf5xdx_484">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Les <span class="control" id="uf5xdx_486">tags</span> permettent de cat&eacute;goriser et filtrer les tests :</p><ul class="list _bullet" id="uf5xdx_481"><li class="list__item" id="uf5xdx_487"><p id="uf5xdx_491"><code class="code" id="uf5xdx_492">@javascript</code>: tests n&eacute;cessitant JavaScript</p></li><li class="list__item" id="uf5xdx_488"><p id="uf5xdx_493"><code class="code" id="uf5xdx_494">@api</code>: tests d'API</p></li><li class="list__item" id="uf5xdx_489"><p id="uf5xdx_495"><code class="code" id="uf5xdx_496">@critical</code>: tests critiques &agrave; ex&eacute;cuter en priorit&eacute;</p></li><li class="list__item" id="uf5xdx_490"><p id="uf5xdx_497"><code class="code" id="uf5xdx_498">@slow</code>: tests lents &agrave; exclure en d&eacute;veloppement</p></li></ul><p id="uf5xdx_482">On peut ex&eacute;cuter des tests s&eacute;lectifs avec <code class="code" id="uf5xdx_499">--tags=critical</code> ou exclure des tests avec <code class="code" id="uf5xdx_500">--tags='~slow'</code>. Cela optimise le temps d'ex&eacute;cution et permet d'adapter la suite de tests au contexte (dev, CI, production).</p></section><section class="chapter"><h3 id="question-6-featurecontext" data-toc="question-6-featurecontext">Question 6 : FeatureContext</h3><p id="uf5xdx_501"><span class="control" id="uf5xdx_503">Question</span>: Qu'est-ce qu'un FeatureContext et quel est son r&ocirc;le ?</p><p id="uf5xdx_502"><span class="control" id="uf5xdx_504">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Le <span class="control" id="uf5xdx_506">FeatureContext</span> est une classe PHP qui <span class="control" id="uf5xdx_507">traduit</span> les phrases Gherkin en actions concr&egrave;tes. Il contient les m&eacute;thodes annot&eacute;es avec <code class="code" id="uf5xdx_508">@Given</code>, <code class="code" id="uf5xdx_509">@When</code>, <code class="code" id="uf5xdx_510">@Then</code> qui correspondent aux steps des sc&eacute;narios. C'est le pont entre le langage m&eacute;tier (Gherkin) et le code technique (PHP). On peut avoir plusieurs contextes pour organiser les tests (ApiContext, DatabaseContext, etc.).</p></section><section class="chapter"><h3 id="question-7-mink-sessions" data-toc="question-7-mink-sessions">Question 7 : Mink sessions</h3><p id="uf5xdx_511"><span class="control" id="uf5xdx_513">Question</span>: Quelle est la diff&eacute;rence entre les sessions Symfony et Selenium2 dans Mink ?</p><p id="uf5xdx_512"><span class="control" id="uf5xdx_514">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> La session <span class="control" id="uf5xdx_516">Symfony</span> utilise le kernel Symfony directement, sans navigateur r&eacute;el. Elle est <span class="control" id="uf5xdx_517">rapide</span> mais ne supporte pas JavaScript. La session <span class="control" id="uf5xdx_518">Selenium2</span> utilise un vrai navigateur (Chrome, Firefox) pilot&eacute; par Selenium, ce qui permet de tester le <span class="control" id="uf5xdx_519">JavaScript</span> mais est plus lent. On utilise Symfony pour les tests fonctionnels simples et Selenium2 (avec le tag <code class="code" id="uf5xdx_520">@javascript</code>) pour les tests n&eacute;cessitant des interactions AJAX ou du rendu JavaScript.</p></section><section class="chapter"><h3 id="question-8-hooks-behat" data-toc="question-8-hooks-behat">Question 8 : Hooks Behat</h3><p id="uf5xdx_521"><span class="control" id="uf5xdx_525">Question</span>: Qu'est-ce qu'un hook et donnez des exemples d'usage.</p><p id="uf5xdx_522"><span class="control" id="uf5xdx_526">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Un <span class="control" id="uf5xdx_528">hook</span> est une m&eacute;thode qui s'ex&eacute;cute automatiquement &agrave; un moment pr&eacute;cis du cycle de vie des tests :</p><ul class="list _bullet" id="uf5xdx_523"><li class="list__item" id="uf5xdx_529"><p id="uf5xdx_533"><code class="code" id="uf5xdx_534">@BeforeScenario</code>: avant chaque sc&eacute;nario (ex: r&eacute;initialiser la BDD)</p></li><li class="list__item" id="uf5xdx_530"><p id="uf5xdx_535"><code class="code" id="uf5xdx_536">@AfterScenario</code>: apr&egrave;s chaque sc&eacute;nario (ex: nettoyer les donn&eacute;es)</p></li><li class="list__item" id="uf5xdx_531"><p id="uf5xdx_537"><code class="code" id="uf5xdx_538">@BeforeStep</code>/<code class="code" id="uf5xdx_539">@AfterStep</code>: avant/apr&egrave;s chaque step</p></li><li class="list__item" id="uf5xdx_532"><p id="uf5xdx_540"><code class="code" id="uf5xdx_541">@BeforeSuite</code>/<code class="code" id="uf5xdx_542">@AfterSuite</code>: avant/apr&egrave;s toute la suite</p></li></ul><p id="uf5xdx_524">Exemple d'usage : r&eacute;initialiser la base de donn&eacute;es avant chaque sc&eacute;nario pour garantir l'isolation des tests.</p></section><section class="chapter"><h3 id="question-9-table-node" data-toc="question-9-table-node">Question 9 : Table Node</h3><p id="uf5xdx_543"><span class="control" id="uf5xdx_547">Question</span>: Comment utiliser un TableNode dans Behat ?</p><p id="uf5xdx_544"><span class="control" id="uf5xdx_548">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Un <span class="control" id="uf5xdx_550">TableNode</span> permet de passer des donn&eacute;es tabulaires depuis Gherkin vers PHP. Dans le contexte, on utilise <code class="code" id="uf5xdx_551">$table-&gt;getHash()</code> pour obtenir un tableau associatif. Exemple :</p><div class="code-block" data-lang="php">
+public function jeCreeLesUtilisateurs(TableNode $table): void
+{
+    foreach ($table-&gt;getHash() as $row) {
+        $user = new User();
+        $user-&gt;setEmail($row['email']);
+        // ...
+    }
+}
+</div><p id="uf5xdx_546">C'est utile pour cr&eacute;er plusieurs entit&eacute;s en une seule step ou tester plusieurs cas avec des donn&eacute;es structur&eacute;es.</p></section><section class="chapter"><h3 id="question-10-tests-d-api-avec-behat" data-toc="question-10-tests-d-api-avec-behat">Question 10 : Tests d'API avec Behat</h3><p id="uf5xdx_552"><span class="control" id="uf5xdx_556">Question</span>: Comment testez-vous une API REST avec Behat ?</p><p id="uf5xdx_553"><span class="control" id="uf5xdx_557">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> On cr&eacute;e un <span class="control" id="uf5xdx_559">ApiContext</span> qui envoie des requ&ecirc;tes HTTP et v&eacute;rifie les r&eacute;ponses. On utilise le kernel Symfony ou Guzzle pour faire les appels. Les steps typiques sont :</p><ul class="list _bullet" id="uf5xdx_554"><li class="list__item" id="uf5xdx_560"><p id="uf5xdx_564"><code class="code" id="uf5xdx_565">j'envoie une requ&ecirc;te GET/POST &agrave; &quot;/api/products&quot;</code></p></li><li class="list__item" id="uf5xdx_561"><p id="uf5xdx_566"><code class="code" id="uf5xdx_567">le code de r&eacute;ponse devrait &ecirc;tre 200</code></p></li><li class="list__item" id="uf5xdx_562"><p id="uf5xdx_568"><code class="code" id="uf5xdx_569">la r&eacute;ponse devrait &ecirc;tre du JSON</code></p></li><li class="list__item" id="uf5xdx_563"><p id="uf5xdx_570"><code class="code" id="uf5xdx_571">la r&eacute;ponse devrait contenir &quot;id&quot;</code></p></li></ul><p id="uf5xdx_555">On peut &eacute;galement v&eacute;rifier que les donn&eacute;es sont bien en base apr&egrave;s l'appel API, combinant ainsi test d'API et test d'int&eacute;gration.</p></section><section class="chapter"><h3 id="question-11-transformations" data-toc="question-11-transformations">Question 11 : Transformations</h3><p id="uf5xdx_572"><span class="control" id="uf5xdx_574">Question</span>: &Agrave; quoi servent les transformations dans Behat ?</p><p id="uf5xdx_573"><span class="control" id="uf5xdx_575">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Les <span class="control" id="uf5xdx_577">transformations</span> (annot&eacute;es avec <code class="code" id="uf5xdx_578">@Transform</code>) permettent de convertir automatiquement les param&egrave;tres des steps avant qu'ils ne soient pass&eacute;s aux m&eacute;thodes. Par exemple, transformer une cha&icirc;ne de date en objet <code class="code" id="uf5xdx_579">DateTime</code>, ou un nom d'utilisateur en entit&eacute; <code class="code" id="uf5xdx_580">User</code>. Cela &eacute;vite de r&eacute;p&eacute;ter la logique de conversion dans chaque step et rend le code plus propre et maintenable.</p></section><section class="chapter"><h3 id="question-12-int-gration-ci-cd" data-toc="question-12-int-gration-ci-cd">Question 12 : Int&eacute;gration CI/CD</h3><p id="uf5xdx_581"><span class="control" id="uf5xdx_585">Question</span>: Comment int&eacute;grez-vous Behat dans un pipeline CI/CD ?</p><p id="uf5xdx_582"><span class="control" id="uf5xdx_586">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Dans le pipeline CI/CD (GitHub Actions, GitLab CI...), on :</p><ol class="list _decimal" id="uf5xdx_583" type="1"><li class="list__item" id="uf5xdx_588"><p id="uf5xdx_593"><span class="control" id="uf5xdx_594">Configure</span> l'environnement (PHP, d&eacute;pendances, services)</p></li><li class="list__item" id="uf5xdx_589"><p id="uf5xdx_595"><span class="control" id="uf5xdx_596">Initialise</span> la base de donn&eacute;es de test</p></li><li class="list__item" id="uf5xdx_590"><p id="uf5xdx_597"><span class="control" id="uf5xdx_598">Lance</span> Behat avec formatters appropri&eacute;s (progress, junit)</p></li><li class="list__item" id="uf5xdx_591"><p id="uf5xdx_599"><span class="control" id="uf5xdx_600">Collecte</span> les rapports et art&eacute;facts</p></li><li class="list__item" id="uf5xdx_592"><p id="uf5xdx_601"><span class="control" id="uf5xdx_602">Fail</span> le build si des tests &eacute;chouent</p></li></ol><p id="uf5xdx_584">On peut utiliser Docker pour garantir un environnement reproductible et Selenium dans un conteneur pour les tests JavaScript.</p></section><section class="chapter"><h3 id="question-13-feature-vivante" data-toc="question-13-feature-vivante">Question 13 : Feature vivante</h3><p id="uf5xdx_603"><span class="control" id="uf5xdx_607">Question</span>: Qu'est-ce qu'une &quot;documentation vivante&quot; avec Behat ?</p><p id="uf5xdx_604"><span class="control" id="uf5xdx_608">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Une <span class="control" id="uf5xdx_610">documentation vivante</span> signifie que les fichiers <code class="code" id="uf5xdx_611">.feature</code> servent &agrave; la fois de :</p><ul class="list _bullet" id="uf5xdx_605"><li class="list__item" id="uf5xdx_612"><p id="uf5xdx_615"><span class="control" id="uf5xdx_616">Sp&eacute;cifications</span>: d&eacute;finition des besoins m&eacute;tier</p></li><li class="list__item" id="uf5xdx_613"><p id="uf5xdx_617"><span class="control" id="uf5xdx_618">Tests automatis&eacute;s</span>: v&eacute;rification que l'application fonctionne</p></li><li class="list__item" id="uf5xdx_614"><p id="uf5xdx_619"><span class="control" id="uf5xdx_620">Documentation</span>: description &agrave; jour de ce que fait l'application</p></li></ul><p id="uf5xdx_606">Contrairement &agrave; une documentation classique qui devient obsol&egrave;te, les features Behat sont <span class="control" id="uf5xdx_621">ex&eacute;cut&eacute;es r&eacute;guli&egrave;rement</span>, donc si elles passent, c'est que la documentation est &agrave; jour. On peut g&eacute;n&eacute;rer des rapports HTML pour partager cette documentation.</p></section><section class="chapter"><h3 id="question-14-isolation-des-tests" data-toc="question-14-isolation-des-tests">Question 14 : Isolation des tests</h3><p id="uf5xdx_622"><span class="control" id="uf5xdx_626">Question</span>: Comment garantir l'isolation entre les sc&eacute;narios Behat ?</p><p id="uf5xdx_623"><span class="control" id="uf5xdx_627">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> L'isolation garantit qu'un sc&eacute;nario n'impacte pas les autres. On utilise :</p><ul class="list _bullet" id="uf5xdx_624"><li class="list__item" id="uf5xdx_629"><p id="uf5xdx_634"><code class="code" id="uf5xdx_635">@BeforeScenario</code> pour <span class="control" id="uf5xdx_636">r&eacute;initialiser</span> la base de donn&eacute;es</p></li><li class="list__item" id="uf5xdx_630"><p id="uf5xdx_637"><span class="control" id="uf5xdx_638">Transactions</span> (begin/rollback) pour annuler les changements</p></li><li class="list__item" id="uf5xdx_631"><p id="uf5xdx_639"><span class="control" id="uf5xdx_640">Base de donn&eacute;es d&eacute;di&eacute;e</span> pour les tests</p></li><li class="list__item" id="uf5xdx_632"><p id="uf5xdx_641"><code class="code" id="uf5xdx_642">EntityManager::clear()</code> pour vider le cache Doctrine</p></li><li class="list__item" id="uf5xdx_633"><p id="uf5xdx_643">&Eacute;viter les <span class="control" id="uf5xdx_644">donn&eacute;es partag&eacute;es</span> entre sc&eacute;narios</p></li></ul><p id="uf5xdx_625">Chaque sc&eacute;nario doit pouvoir s'ex&eacute;cuter <span class="control" id="uf5xdx_645">ind&eacute;pendamment</span> et dans <span class="control" id="uf5xdx_646">n'importe quel ordre</span>.</p></section><section class="chapter"><h3 id="question-15-performances-behat" data-toc="question-15-performances-behat">Question 15 : Performances Behat</h3><p id="uf5xdx_647"><span class="control" id="uf5xdx_651">Question</span>: Comment optimiser les performances des tests Behat ?</p><p id="uf5xdx_648"><span class="control" id="uf5xdx_652">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <br> Plusieurs strat&eacute;gies :</p><ul class="list _bullet" id="uf5xdx_649"><li class="list__item" id="uf5xdx_654"><p id="uf5xdx_661">Utiliser la <span class="control" id="uf5xdx_662">session Symfony</span> plut&ocirc;t que Selenium quand possible</p></li><li class="list__item" id="uf5xdx_655"><p id="uf5xdx_663"><span class="control" id="uf5xdx_664">Parall&eacute;liser</span> les tests (avec ParaTest ou CI matrix)</p></li><li class="list__item" id="uf5xdx_656"><p id="uf5xdx_665"><span class="control" id="uf5xdx_666">Taguer</span> les tests lents et les ex&eacute;cuter s&eacute;par&eacute;ment</p></li><li class="list__item" id="uf5xdx_657"><p id="uf5xdx_667">Utiliser des <span class="control" id="uf5xdx_668">transactions</span> au lieu de recr&eacute;er le sch&eacute;ma</p></li><li class="list__item" id="uf5xdx_658"><p id="uf5xdx_669"><span class="control" id="uf5xdx_670">Limiter</span> les tests E2E au strict n&eacute;cessaire</p></li><li class="list__item" id="uf5xdx_659"><p id="uf5xdx_671"><span class="control" id="uf5xdx_672">Mutualiser</span> les contextes entre features</p></li><li class="list__item" id="uf5xdx_660"><p id="uf5xdx_673">Utiliser du <span class="control" id="uf5xdx_674">caching</span> (Composer, Docker layers)</p></li></ul><p id="uf5xdx_650">Le but est d'avoir des tests rapides qui s'ex&eacute;cutent fr&eacute;quemment sans ralentir le d&eacute;veloppement.</p></section></section><div class="last-modified">06 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-01.html" class="navigation-links__prev">Tests End-to-End (E2E)</a><a href="module-03.html" class="navigation-links__next">Docker et Docker Compose</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

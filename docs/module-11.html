@@ -1,0 +1,1366 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-06T10:51:08.672683"><title>S&eacute;curit&eacute; des Conteneurs | Symfony Srack devops</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-pourquoi-la-s-curit-des-conteneurs-est-elle-cruciale","level":0,"title":"Introduction : Pourquoi la sécurité des conteneurs est-elle cruciale ?","anchor":"#introduction-pourquoi-la-s-curit-des-conteneurs-est-elle-cruciale"},{"id":"notions-abord-es-et-correspondance-reac","level":0,"title":"Notions abordées et correspondance REAC","anchor":"#notions-abord-es-et-correspondance-reac"},{"id":"11-1-vuln-rabilit-s-dans-les-conteneurs","level":0,"title":"11.1 Vulnérabilités dans les conteneurs","anchor":"#11-1-vuln-rabilit-s-dans-les-conteneurs"},{"id":"11-2-container-scanning-avec-trivy","level":0,"title":"11.2 Container Scanning avec Trivy","anchor":"#11-2-container-scanning-avec-trivy"},{"id":"11-3-bonnes-pratiques-de-construction-d-images","level":0,"title":"11.3 Bonnes pratiques de construction d\u0027images","anchor":"#11-3-bonnes-pratiques-de-construction-d-images"},{"id":"11-4-gestion-des-secrets","level":0,"title":"11.4 Gestion des secrets","anchor":"#11-4-gestion-des-secrets"},{"id":"11-5-runtime-security","level":0,"title":"11.5 Runtime Security","anchor":"#11-5-runtime-security"},{"id":"11-6-int-gration-dans-le-pipeline-ci-cd","level":0,"title":"11.6 Intégration dans le Pipeline CI/CD","anchor":"#11-6-int-gration-dans-le-pipeline-ci-cd"},{"id":"conclusion-la-s-curit-comme-culture","level":0,"title":"Conclusion : La sécurité comme culture","anchor":"#conclusion-la-s-curit-comme-culture"},{"id":"questions-techniques-pour-l-examen-cda","level":0,"title":"Questions techniques pour l\u0027examen CDA","anchor":"#questions-techniques-pour-l-examen-cda"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="S&eacute;curit&eacute; des Conteneurs | Symfony Srack devops"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Symfony Srack devops Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-11.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="S&eacute;curit&eacute; des Conteneurs | Symfony Srack devops"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-11.html#webpage",
+    "url": "writerside-documentation/module-11.html",
+    "name": "S&eacute;curit&eacute; des Conteneurs | Symfony Srack devops",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Symfony Srack devops Help"
+}</script><!-- End Schema.org --></head><body data-id="module-11" data-main-title="Sécurité des Conteneurs" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Symfony Srack devops  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-11" id="module-11.md">Sécurité des Conteneurs</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="ufp2zr_14">A l'issue de ce module, vous serez capable de :</p><ul class="list _bullet" id="ufp2zr_15"><li class="list__item" id="ufp2zr_16"><p id="ufp2zr_24">Identifier et comprendre les vuln&eacute;rabilit&eacute;s sp&eacute;cifiques aux conteneurs</p></li><li class="list__item" id="ufp2zr_17"><p id="ufp2zr_25">Utiliser Trivy pour scanner vos images Docker et d&eacute;tecter les failles</p></li><li class="list__item" id="ufp2zr_18"><p id="ufp2zr_26">Appliquer les bonnes pratiques de construction d'images s&eacute;curis&eacute;es</p></li><li class="list__item" id="ufp2zr_19"><p id="ufp2zr_27">G&eacute;rer les secrets de mani&egrave;re s&eacute;curis&eacute;e dans vos conteneurs</p></li><li class="list__item" id="ufp2zr_20"><p id="ufp2zr_28">Configurer la s&eacute;curit&eacute; runtime avec AppArmor, SELinux et seccomp</p></li><li class="list__item" id="ufp2zr_21"><p id="ufp2zr_29">Impl&eacute;menter l'isolation r&eacute;seau et les principes de moindre privil&egrave;ge</p></li><li class="list__item" id="ufp2zr_22"><p id="ufp2zr_30">Int&eacute;grer les contr&ocirc;les de s&eacute;curit&eacute; dans votre pipeline CI/CD</p></li><li class="list__item" id="ufp2zr_23"><p id="ufp2zr_31">Maintenir vos images &agrave; jour et surveiller les nouvelles vuln&eacute;rabilit&eacute;s</p></li></ul></section><section class="chapter"><h2 id="introduction-pourquoi-la-s-curit-des-conteneurs-est-elle-cruciale" data-toc="introduction-pourquoi-la-s-curit-des-conteneurs-est-elle-cruciale">Introduction : Pourquoi la s&eacute;curit&eacute; des conteneurs est-elle cruciale ?</h2><p id="ufp2zr_32">Imaginez que vous construisez une maison moderne. Vous pourriez penser qu'elle est s&ucirc;re simplement parce qu'elle est neuve. Mais si vous utilisez des mat&eacute;riaux de construction qui contiennent de l'amiante, si vous laissez les cl&eacute;s sous le paillasson, ou si vous ne fermez jamais les fen&ecirc;tres, votre belle maison neuve devient une passoire de s&eacute;curit&eacute;. Les conteneurs Docker, c'est pareil.</p><p id="ufp2zr_33">Beaucoup de d&eacute;veloppeurs pensent que &quot;containeriser&quot; une application la rend automatiquement plus s&ucirc;re. C'est faux. En r&eacute;alit&eacute;, les conteneurs introduisent de nouveaux vecteurs d'attaque et n&eacute;cessitent une vigilance particuli&egrave;re.</p><p id="ufp2zr_34">Pensez-y : quand vous d&eacute;ployez un conteneur en production, vous embarquez avec lui toutes ses d&eacute;pendances, ses biblioth&egrave;ques, son syst&egrave;me d'exploitation de base. Si l'une de ces couches contient une vuln&eacute;rabilit&eacute; connue, vous venez de d&eacute;ployer une faille de s&eacute;curit&eacute; directement en production. Pire encore, cette m&ecirc;me image vuln&eacute;rable peut &ecirc;tre r&eacute;pliqu&eacute;e des dizaines de fois dans votre infrastructure.</p><p id="ufp2zr_35">Les attaques sur les conteneurs sont bien r&eacute;elles et en augmentation. Des attaquants scannent en permanence les registres d'images publics pour y trouver des secrets (cl&eacute;s API, mots de passe) laiss&eacute;s par inadvertance. D'autres exploitent des images de base obsol&egrave;tes avec des CVEs non patch&eacute;es. Certains vont m&ecirc;me jusqu'&agrave; publier des images malveillantes sur Docker Hub, esp&eacute;rant que des d&eacute;veloppeurs peu vigilants les utiliseront.</p><p id="ufp2zr_36">Ce module va vous donner les outils et les connaissances pour s&eacute;curiser vos conteneurs de bout en bout : de la construction &agrave; l'ex&eacute;cution, en passant par le scan automatis&eacute; dans vos pipelines.</p></section><section class="chapter"><h2 id="notions-abord-es-et-correspondance-reac" data-toc="notions-abord-es-et-correspondance-reac">Notions abord&eacute;es et correspondance REAC</h2><p id="ufp2zr_37">Ce module couvre les comp&eacute;tences suivantes du r&eacute;f&eacute;rentiel CDA :</p><p id="ufp2zr_38"><span class="control" id="ufp2zr_47">Comp&eacute;tence 1 : Concevoir et d&eacute;velopper des composants d'interface</span></p><ul class="list _bullet" id="ufp2zr_39"><li class="list__item" id="ufp2zr_48"><p id="ufp2zr_49">S&eacute;curiser l'acc&egrave;s aux ressources et aux donn&eacute;es (secrets, variables)</p></li></ul><p id="ufp2zr_40"><span class="control" id="ufp2zr_50">Comp&eacute;tence 4 : Concevoir et mettre en place une base de donn&eacute;es</span></p><ul class="list _bullet" id="ufp2zr_41"><li class="list__item" id="ufp2zr_51"><p id="ufp2zr_52">Prot&eacute;ger les donn&eacute;es sensibles (chiffrement, isolation)</p></li></ul><p id="ufp2zr_42"><span class="control" id="ufp2zr_53">Comp&eacute;tence 5 : D&eacute;velopper des composants m&eacute;tier</span></p><ul class="list _bullet" id="ufp2zr_43"><li class="list__item" id="ufp2zr_54"><p id="ufp2zr_55">Impl&eacute;menter la s&eacute;curit&eacute; des applications (principe de moindre privil&egrave;ge)</p></li></ul><p id="ufp2zr_44"><span class="control" id="ufp2zr_56">Comp&eacute;tence 6 : Mettre en &oelig;uvre des dispositifs de s&eacute;curit&eacute;</span></p><ul class="list _bullet" id="ufp2zr_45"><li class="list__item" id="ufp2zr_57"><p id="ufp2zr_61">Identifier et corriger les vuln&eacute;rabilit&eacute;s</p></li><li class="list__item" id="ufp2zr_58"><p id="ufp2zr_62">Mettre en place des contr&ocirc;les de s&eacute;curit&eacute; automatis&eacute;s</p></li><li class="list__item" id="ufp2zr_59"><p id="ufp2zr_63">G&eacute;rer les secrets et les donn&eacute;es sensibles</p></li><li class="list__item" id="ufp2zr_60"><p id="ufp2zr_64">Auditer et maintenir la s&eacute;curit&eacute;</p></li></ul><section class="chapter"><h3 id="notions-techniques-abord-es" data-toc="notions-techniques-abord-es">Notions techniques abord&eacute;es</h3><ol class="list _decimal" id="ufp2zr_65" type="1"><li class="list__item" id="ufp2zr_67"><p id="ufp2zr_77">Vuln&eacute;rabilit&eacute;s dans les conteneurs et surface d'attaque</p></li><li class="list__item" id="ufp2zr_68"><p id="ufp2zr_78">Container scanning avec Trivy</p></li><li class="list__item" id="ufp2zr_69"><p id="ufp2zr_79">Analyse de s&eacute;curit&eacute; avec Anchore et Docker Bench</p></li><li class="list__item" id="ufp2zr_70"><p id="ufp2zr_80">Construction d'images s&eacute;curis&eacute;es</p></li><li class="list__item" id="ufp2zr_71"><p id="ufp2zr_81">Gestion des secrets</p></li><li class="list__item" id="ufp2zr_72"><p id="ufp2zr_82">S&eacute;curit&eacute; runtime (AppArmor, SELinux, seccomp)</p></li><li class="list__item" id="ufp2zr_73"><p id="ufp2zr_83">Isolation r&eacute;seau et principe de moindre privil&egrave;ge</p></li><li class="list__item" id="ufp2zr_74"><p id="ufp2zr_84">Compliance et audit</p></li><li class="list__item" id="ufp2zr_75"><p id="ufp2zr_85">Maintenance et mise &agrave; jour</p></li><li class="list__item" id="ufp2zr_76"><p id="ufp2zr_86">Int&eacute;gration dans les pipelines CI/CD</p></li></ol></section></section><section class="chapter"><h2 id="11-1-vuln-rabilit-s-dans-les-conteneurs" data-toc="11-1-vuln-rabilit-s-dans-les-conteneurs">11.1 Vuln&eacute;rabilit&eacute;s dans les conteneurs</h2><section class="chapter"><h3 id="l-histoire-du-trojan-dans-la-biblioth-que" data-toc="l-histoire-du-trojan-dans-la-biblioth-que">L'histoire du Trojan dans la biblioth&egrave;que</h3><p id="ufp2zr_92">Imaginez que vous construisez une maison. Pour aller vite, vous achetez des briques toutes faites chez un fournisseur. Ces briques ont l'air parfaites : elles sont solides, bien form&eacute;es, et surtout gratuites. Mais voil&agrave;, personne ne vous a dit qu'elles contiennent de l'amiante &agrave; l'int&eacute;rieur. Vous construisez toute votre maison avec ces briques, et des ann&eacute;es plus tard, vous d&eacute;couvrez le probl&egrave;me.</p><p id="ufp2zr_93">C'est exactement ce qui se passe avec les images Docker. Quand vous &eacute;crivez <code class="code" id="ufp2zr_94">FROM node:16</code> dans votre Dockerfile, vous r&eacute;cup&eacute;rez une image qui contient bien plus que juste Node.js : un syst&egrave;me d'exploitation complet (souvent Debian), des biblioth&egrave;ques syst&egrave;me, des outils divers. Et potentiellement, des vuln&eacute;rabilit&eacute;s.</p></section><section class="chapter"><h3 id="qu-est-ce-qu-une-surface-d-attaque" data-toc="qu-est-ce-qu-une-surface-d-attaque">Qu'est-ce qu'une surface d'attaque ?</h3><p id="ufp2zr_95">La &quot;surface d'attaque&quot; (attack surface) d'un conteneur, c'est l'ensemble des points par lesquels un attaquant pourrait p&eacute;n&eacute;trer dans votre syst&egrave;me. Pensez &agrave; une forteresse : plus elle a de portes, de fen&ecirc;tres, de passages secrets, plus elle est vuln&eacute;rable.</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="239px" preserveAspectRatio="none" style="width:1348px;height:239px;background:#FFFFFF;" version="1.1" viewBox="0 0 1348 239" width="1348px" zoomAndPan="magnify"><defs/><g><!--cluster Surface d'Attaque d'un Conteneur--><g id="cluster_Surface d'Attaque d'un Conteneur"><path d="M8.5,144.99 L248.5,144.99 A3.75,3.75 0 0 1 251,147.49 L258,167.4783 L1143.5,167.4783 A2.5,2.5 0 0 1 1146,169.9783 L1146,229.98 A2.5,2.5 0 0 1 1143.5,232.48 L8.5,232.48 A2.5,2.5 0 0 1 6,229.98 L6,147.49 A2.5,2.5 0 0 1 8.5,144.99 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="6" x2="258" y1="167.4783" y2="167.4783"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="239" x="10" y="160.5252">Surface d'Attaque d'un Conteneur</text></g><!--entity base--><g id="elem_base"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="119" x="22.5" y="179.99"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="99" x="32.5" y="203.5252">Image de base</text></g><!--entity packages--><g id="elem_packages"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="142" x="177" y="179.99"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="122" x="187" y="203.5252">Packages syst&#232;me</text></g><!--entity deps--><g id="elem_deps"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="142" x="354" y="179.99"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="122" x="364" y="203.5252">D&#233;pendances app</text></g><!--entity ports--><g id="elem_ports"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="116" x="531" y="179.99"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="96" x="541" y="203.5252">Ports expos&#233;s</text></g><!--entity volumes--><g id="elem_volumes"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="134" x="682" y="179.99"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="114" x="692" y="203.5252">Volumes mont&#233;s</text></g><!--entity env--><g id="elem_env"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="123" x="850.5" y="179.99"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="103" x="860.5" y="203.5252">Variables d'env</text></g><!--entity root--><g id="elem_root"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="121" x="1008.5" y="179.99"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="101" x="1018.5" y="203.5252">Processus root</text></g><!--entity attacker--><g id="elem_attacker"><ellipse cx="589" cy="14" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M589,22 L589,49 M576,30 L602,30 M589,49 L576,64 M589,49 L602,64 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="68" x="555" y="79.0352">Attaquant</text></g><g id="elem_GMN18"><path d="M1164.5,170.27 L1164.5,226.2016 L1341.5,226.2016 L1341.5,180.27 L1331.5,170.27 L1164.5,170.27 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M1331.5,170.27 L1331.5,180.27 L1341.5,180.27 L1331.5,170.27 " fill="#FEFFDD" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="156" x="1170.5" y="187.8384">Une image Ubuntu 20.04</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="122" x="1170.5" y="203.1489">peut contenir 100+</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="126" x="1170.5" y="218.4595">packages avec CVEs</text></g><!--link attacker to base--><g id="link_attacker_base"><path d="M554.75,45.83 C460.07,49.42 197.18,63.6 128,111.99 C104.85,128.19 93.9829,154.0897 88.0729,173.9297 " fill="none" id="attacker-to-base" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="86.36,179.68,92.7629,172.1965,87.7874,174.8881,85.0958,169.9126,86.36,179.68" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="96" x="129" y="125.5584">CVEs obsol&#232;tes</text></g><!--link attacker to packages--><g id="link_attacker_packages"><path d="M554.75,46.06 C475.16,49.92 281.48,64.12 242,111.99 C226.42,130.88 231.3528,155.1974 238.2928,174.1074 " fill="none" id="attacker-to-packages" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="240.36,179.74,241.0143,169.9129,238.6373,175.0461,233.5041,172.6692,240.36,179.74" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="143" x="243" y="125.5584">Vuln&#233;rabilit&#233;s connues</text></g><!--link attacker to deps--><g id="link_attacker_deps"><path d="M554.56,45.82 C510.53,49.26 435.83,62.54 401,111.99 C386.57,132.48 396.9825,156.4013 408.8325,174.7313 " fill="none" id="attacker-to-deps" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="412.09,179.77,410.563,170.0402,409.3755,175.571,403.8447,174.3835,412.09,179.77" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="175" x="402" y="125.5584">Failles dans npm/composer</text></g><!--link attacker to ports--><g id="link_attacker_ports"><path d="M587.02,82.44 C586.6,92.07 586.21,102.41 586,111.99 C585.48,135.38 586.3752,156.3811 587.4252,173.6211 " fill="none" id="attacker-to-ports" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="587.79,179.61,591.2355,170.3835,587.486,174.6192,583.2503,170.8698,587.79,179.61" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="123" x="587" y="125.5584">Ports non s&#233;curis&#233;s</text></g><!--link attacker to volumes--><g id="link_attacker_volumes"><path d="M623.44,55.64 C651.46,66.08 690.28,84.37 715,111.99 C732.43,131.46 740.1496,155.1194 744.3996,173.8094 " fill="none" id="attacker-to-volumes" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="745.73,179.66,747.6348,169.9971,744.6213,174.7845,739.834,171.771,745.73,179.66" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="157" x="727.55" y="125.5584">Acc&#232;s au filesystem h&#244;te</text></g><!--link attacker to env--><g id="link_attacker_env"><path d="M623.33,47.69 C694.83,54.54 856.26,73.91 894,111.99 C911.68,129.82 914.1742,154.3725 913.6142,173.6525 " fill="none" id="attacker-to-env" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="913.44,179.65,917.6996,170.7699,913.5852,174.6521,909.703,170.5377,913.44,179.65" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="101" x="905.47" y="125.5584">Secrets expos&#233;s</text></g><!--link attacker to root--><g id="link_attacker_root"><path d="M623.38,46.56 C712.83,51.82 950.39,69.54 1015,111.99 C1039.6,128.15 1052.979,154.2243 1060.769,174.0843 " fill="none" id="attacker-to-root" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="1062.96,179.67,1063.3973,169.8309,1061.1342,175.0153,1055.9498,172.7521,1062.96,179.67" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="138" x="1034.23" y="125.5584">Escalade de privil&#232;ges</text></g><!--link base to GMN18--><g id="link_base_GMN18"><path d="M94.97,179.68 C111.33,158.08 141.69,123.56 177.5,109.49 C275.85,70.85 1027.86,77.29 1128.5,109.49 C1165.66,121.38 1201.2,148.88 1224.72,170.14 " fill="none" id="base-GMN18" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[NPBFJYCn3CRlUGgB2mS45CI9mqg81OaRKaKlQ0-UZ5kYPfoGFnK8yJxjVTzWNcoTP2ensqiz-NvExC-EMyCU0mwWtU0T4wTb-hG4WNH2tbXIogFUueRWP9d36ZL1VtgN4hxd4cM6UyU9c78uWIy5ydjz6WhV4tGOwGzWh47Jdjjj4U9dJED-QFhqHcpCx_7WYNjaBHnwNv6U_2G_kv0Yq8TtSJp4bb-EchfoDW-IDqXPHtdNpYO0Wy7E2jAV4kyg8F_JtS79ep572CwbgfL0VIk5Eha0hNNaL2IK3xsb8E8KmVdvhzejtCBzwY62wwApupx9wpFcsB5mgsnvF0JiZ3MbP9a5S_u_eVGly2CQMsj7Zi1-kAo3YrB3_FhgqIqqhzWnY5Sw1rCicwEJEGBVQJtkfQiCQoDlo81eWBVnRw9vXhWbz99qe1-3c3F5DO4UeaQBVTq67ypEY1TbpefTaYqpcxS4RdtSZnScC7LvNhhCASFruc9n8uAdd8ejicWcmDLYSLOEZnRYZdHrMydMGBbP_GC0]--></g></svg></div></section><section class="chapter"><h3 id="les-types-de-vuln-rabilit-s-courantes" data-toc="les-types-de-vuln-rabilit-s-courantes">Les types de vuln&eacute;rabilit&eacute;s courantes</h3><section class="chapter"><h4 id="cves-common-vulnerabilities-and-exposures" data-toc="cves-common-vulnerabilities-and-exposures">CVEs (Common Vulnerabilities and Exposures)</h4><p id="ufp2zr_99">Les CVEs sont des vuln&eacute;rabilit&eacute;s de s&eacute;curit&eacute; identifi&eacute;es et r&eacute;f&eacute;renc&eacute;es publiquement. Chaque CVE a un identifiant unique (ex : CVE-2023-12345) et une note de criticit&eacute; (CVSS score).</p><p id="ufp2zr_100">Exemple concret : en 2021, la CVE-2021-44228 (Log4Shell) a touch&eacute; des millions de serveurs Java. Si votre image contenait une version vuln&eacute;rable de Log4j, votre conteneur &eacute;tait exploitable.</p><div class="code-block" data-lang="yaml">
+# Exemple de CVE détectée par un scanner
+CVE-2023-4567
+  Severity: CRITICAL (9.8/10)
+  Package: openssl 1.1.1k
+  Fixed in: 1.1.1l
+  Description: Buffer overflow permettant l'exécution de code
+  Attack Vector: Network (exploitable à distance)
+</div></section><section class="chapter"><h4 id="supply-chain-attacks" data-toc="supply-chain-attacks">Supply Chain Attacks</h4><p id="ufp2zr_102">Une &quot;supply chain attack&quot; (attaque de la cha&icirc;ne d'approvisionnement) se produit quand un attaquant compromise un &eacute;l&eacute;ment dont vous d&eacute;pendez.</p><p id="ufp2zr_103">Sc&eacute;nario r&eacute;el : En 2018, un d&eacute;veloppeur m&eacute;content a modifi&eacute; le package npm &quot;event-stream&quot; (17 millions de t&eacute;l&eacute;chargements) pour y injecter du code malveillant visant &agrave; voler des bitcoins. Tous les d&eacute;veloppeurs qui ont mis &agrave; jour ce package ont &eacute;t&eacute; compromis.</p><p id="ufp2zr_104">Dans le monde Docker, cela pourrait &ecirc;tre :</p><ul class="list _bullet" id="ufp2zr_105"><li class="list__item" id="ufp2zr_107"><p id="ufp2zr_110">Une image de base compromise sur Docker Hub</p></li><li class="list__item" id="ufp2zr_108"><p id="ufp2zr_111">Un package npm/composer contenant un malware</p></li><li class="list__item" id="ufp2zr_109"><p id="ufp2zr_112">Un outil de build contenant un backdoor</p></li></ul><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 271.59375 694"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="271.59375" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M135.797,62L135.797,66.167C135.797,70.333,135.797,78.667,135.797,84.917C135.797,91.167,135.797,95.333,135.797,98.833C135.797,102.333,135.797,105.167,135.797,106.583L135.797,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M135.797,166L135.797,170.167C135.797,174.333,135.797,182.667,135.797,188.917C135.797,195.167,135.797,199.333,135.797,202.833C135.797,206.333,135.797,209.167,135.797,210.583L135.797,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M135.797,270L135.797,274.167C135.797,278.333,135.797,286.667,135.797,292.917C135.797,299.167,135.797,303.333,135.797,306.833C135.797,310.333,135.797,313.167,135.797,314.583L135.797,316"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M135.797,374L135.797,378.167C135.797,382.333,135.797,390.667,135.797,396.917C135.797,403.167,135.797,407.333,135.797,410.833C135.797,414.333,135.797,417.167,135.797,418.583L135.797,420"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_4" d="M135.797,478L135.797,482.167C135.797,486.333,135.797,494.667,135.797,500.917C135.797,507.167,135.797,511.333,135.797,514.833C135.797,518.333,135.797,521.167,135.797,522.583L135.797,524"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_G_5" d="M135.797,582L135.797,586.167C135.797,590.333,135.797,598.667,135.797,604.917C135.797,611.167,135.797,615.333,135.797,618.833C135.797,622.333,135.797,625.167,135.797,626.583L135.797,628"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(135.796875, 35)" id="flowchart-A-14623" class="node default"><rect height="54" width="234.703125" y="-27" x="-117.3515625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-87.3515625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="174.703125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Développeur crée image</p></span></div></foreignObject></g></g><g transform="translate(135.796875, 139)" id="flowchart-B-14624" class="node default"><rect height="54" width="161.296875" y="-27" x="-80.6484375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-50.6484375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="101.296875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Base: node:16</p></span></div></foreignObject></g></g><g transform="translate(135.796875, 243)" id="flowchart-C-14626" class="node default"><rect height="54" width="206.921875" y="-27" x="-103.4609375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-73.4609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="146.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Inclut npm packages</p></span></div></foreignObject></g></g><g transform="translate(135.796875, 347)" id="flowchart-D-14628" class="node default"><rect height="54" width="200.796875" y="-27" x="-100.3984375" data-et="node" data-id="abc" style="fill:#f66 !important" class="basic label-container"></rect><g transform="translate(-70.3984375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="140.796875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Package compromis</p></span></div></foreignObject></g></g><g transform="translate(135.796875, 451)" id="flowchart-E-14630" class="node default"><rect height="54" width="229.921875" y="-27" x="-114.9609375" data-et="node" data-id="abc" style="fill:#f66 !important" class="basic label-container"></rect><g transform="translate(-84.9609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="169.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Image finale vulnérable</p></span></div></foreignObject></g></g><g transform="translate(135.796875, 555)" id="flowchart-F-14632" class="node default"><rect height="54" width="231.28125" y="-27" x="-115.640625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-85.640625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="171.28125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Déployée en production</p></span></div></foreignObject></g></g><g transform="translate(135.796875, 659)" id="flowchart-G-14634" class="node default"><rect height="54" width="255.59375" y="-27" x="-127.796875" data-et="node" data-id="abc" style="fill:#f00 !important" class="basic label-container"></rect><g transform="translate(-97.796875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="195.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Attaquant exploite la faille</p></span></div></foreignObject></g></g></g></g></g></svg></section></section><section class="chapter"><h3 id="exemple-concret-analyse-d-une-image-vuln-rable" data-toc="exemple-concret-analyse-d-une-image-vuln-rable">Exemple concret : Analyse d'une image vuln&eacute;rable</h3><p id="ufp2zr_113">Prenons une image Docker typique d'une application Node.js :</p><div class="code-block" data-lang="dockerfile">
+# Dockerfile vulnérable - NE PAS UTILISER
+FROM node:14
+
+# Installation en tant que root (mauvaise pratique)
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+
+# Secrets hardcodés (TRÈS mauvaise pratique)
+ENV DATABASE_PASSWORD=SuperSecretPassword123
+ENV API_KEY=sk_live_abc123xyz789
+
+COPY . .
+
+# Exposition du port
+EXPOSE 3000
+
+# Exécution en tant que root (mauvaise pratique)
+CMD [&quot;node&quot;, &quot;server.js&quot;]
+</div><p id="ufp2zr_115">Quels sont les probl&egrave;mes de s&eacute;curit&eacute; dans cette image ?</p><ol class="list _decimal" id="ufp2zr_116" type="1"><li class="list__item" id="ufp2zr_117"><p id="ufp2zr_122"><span class="control" id="ufp2zr_123">Image de base obsol&egrave;te</span>: <code class="code" id="ufp2zr_124">node:14</code> est une version ancienne qui contient potentiellement des dizaines de CVEs non patch&eacute;es</p></li><li class="list__item" id="ufp2zr_118"><p id="ufp2zr_125"><span class="control" id="ufp2zr_126">Ex&eacute;cution en root</span>: Par d&eacute;faut, les processus tournent en tant que root, ce qui viole le principe de moindre privil&egrave;ge</p></li><li class="list__item" id="ufp2zr_119"><p id="ufp2zr_127"><span class="control" id="ufp2zr_128">Secrets hardcod&eacute;s</span>: Les mots de passe sont directement dans l'image, visibles par quiconque inspecte l'image</p></li><li class="list__item" id="ufp2zr_120"><p id="ufp2zr_129"><span class="control" id="ufp2zr_130">D&eacute;pendances non v&eacute;rifi&eacute;es</span>: <code class="code" id="ufp2zr_131">npm install</code> t&eacute;l&eacute;charge des packages sans v&eacute;rifier leur int&eacute;grit&eacute;</p></li><li class="list__item" id="ufp2zr_121"><p id="ufp2zr_132"><span class="control" id="ufp2zr_133">Image lourde</span>: L'image compl&egrave;te de Node contient beaucoup de packages inutiles qui augmentent la surface d'attaque</p></li></ol></section><section class="chapter"><h3 id="th-orie-le-mod-le-de-menaces-des-conteneurs" data-toc="th-orie-le-mod-le-de-menaces-des-conteneurs">Th&eacute;orie : Le mod&egrave;le de menaces des conteneurs</h3><p id="ufp2zr_134">Pour bien s&eacute;curiser vos conteneurs, vous devez comprendre le <span class="control" id="ufp2zr_140">mod&egrave;le de menaces</span> (threat model). Voici les principaux vecteurs d'attaque :</p><section class="chapter"><h4 id="1-compromission-de-l-image" data-toc="1-compromission-de-l-image">1. Compromission de l'image</h4><p id="ufp2zr_141">L'attaquant injecte du code malveillant dans l'image :</p><ul class="list _bullet" id="ufp2zr_142"><li class="list__item" id="ufp2zr_144"><p id="ufp2zr_147">Par une image de base compromise</p></li><li class="list__item" id="ufp2zr_145"><p id="ufp2zr_148">Par une d&eacute;pendance compromise</p></li><li class="list__item" id="ufp2zr_146"><p id="ufp2zr_149">En publiant une fausse image populaire</p></li></ul><p id="ufp2zr_143"><span class="control" id="ufp2zr_150">D&eacute;fense</span>: Scanner les images, v&eacute;rifier les sources, utiliser des images officielles sign&eacute;es</p></section><section class="chapter"><h4 id="2-escalade-de-privil-ges" data-toc="2-escalade-de-privil-ges">2. Escalade de privil&egrave;ges</h4><p id="ufp2zr_151">L'attaquant exploite une vuln&eacute;rabilit&eacute; pour passer de l'utilisateur du conteneur &agrave; root, puis du conteneur &agrave; l'h&ocirc;te.</p><p id="ufp2zr_152"><span class="control" id="ufp2zr_153">D&eacute;fense</span>: Ne jamais ex&eacute;cuter en root, limiter les capabilities Linux, utiliser AppArmor/SELinux</p></section><section class="chapter"><h4 id="3-exfiltration-de-donn-es" data-toc="3-exfiltration-de-donn-es">3. Exfiltration de donn&eacute;es</h4><p id="ufp2zr_154">L'attaquant r&eacute;cup&egrave;re des donn&eacute;es sensibles :</p><ul class="list _bullet" id="ufp2zr_155"><li class="list__item" id="ufp2zr_157"><p id="ufp2zr_160">Secrets dans les variables d'environnement</p></li><li class="list__item" id="ufp2zr_158"><p id="ufp2zr_161">Donn&eacute;es mont&eacute;es via volumes</p></li><li class="list__item" id="ufp2zr_159"><p id="ufp2zr_162">Secrets hardcod&eacute;s dans les layers</p></li></ul><p id="ufp2zr_156"><span class="control" id="ufp2zr_163">D&eacute;fense</span>: Utiliser des gestionnaires de secrets, chiffrer les donn&eacute;es sensibles, ne jamais commit de secrets</p></section><section class="chapter"><h4 id="4-d-ni-de-service" data-toc="4-d-ni-de-service">4. D&eacute;ni de service</h4><p id="ufp2zr_164">L'attaquant consomme toutes les ressources disponibles (CPU, m&eacute;moire, disque) pour faire planter l'h&ocirc;te.</p><p id="ufp2zr_165"><span class="control" id="ufp2zr_166">D&eacute;fense</span>: D&eacute;finir des resource limits, utiliser les cgroups</p></section><section class="chapter"><h4 id="5-lateral-movement" data-toc="5-lateral-movement">5. Lateral movement</h4><p id="ufp2zr_167">L'attaquant compromet un conteneur et l'utilise comme point d'entr&eacute;e pour attaquer d'autres conteneurs ou services.</p><p id="ufp2zr_168"><span class="control" id="ufp2zr_171">D&eacute;fense</span>: Isolation r&eacute;seau stricte, network policies, principe de moindre privil&egrave;ge</p><aside class="prompt" data-type="note" data-title="" id="ufp2zr_169"><p id="ufp2zr_172"><span class="control" id="ufp2zr_174">&Agrave; RETENIR</span></p><p id="ufp2zr_173">La s&eacute;curit&eacute; des conteneurs ne se limite pas au scan de vuln&eacute;rabilit&eacute;s. C'est une approche en profondeur (defense in depth) qui n&eacute;cessite des contr&ocirc;les &agrave; chaque niveau : build, runtime, r&eacute;seau, donn&eacute;es.</p></aside></section></section></section><section class="chapter"><h2 id="11-2-container-scanning-avec-trivy" data-toc="11-2-container-scanning-avec-trivy">11.2 Container Scanning avec Trivy</h2><section class="chapter"><h3 id="l-analogie-du-contr-le-technique-automobile" data-toc="l-analogie-du-contr-le-technique-automobile">L'analogie du contr&ocirc;le technique automobile</h3><p id="ufp2zr_184">Quand vous achetez une voiture d'occasion, vous faites (normalement) un contr&ocirc;le technique pour v&eacute;rifier qu'il n'y a pas de probl&egrave;mes cach&eacute;s. Le scanner de conteneurs, c'est exactement la m&ecirc;me chose : il &quot;radiographie&quot; votre image Docker pour y d&eacute;tecter tout ce qui ne va pas.</p><p id="ufp2zr_185">Trivy, c'est votre m&eacute;canicien automatique. Il va inspecter chaque composant de votre image : le syst&egrave;me d'exploitation, les biblioth&egrave;ques, les d&eacute;pendances applicatives, et m&ecirc;me les fichiers de configuration.</p></section><section class="chapter"><h3 id="installation-de-trivy" data-toc="installation-de-trivy">Installation de Trivy</h3><p id="ufp2zr_186">Trivy est un scanner de vuln&eacute;rabilit&eacute;s open-source d&eacute;velopp&eacute; par Aqua Security. Il est gratuit, rapide, et incroyablement facile &agrave; utiliser.</p><div class="tabs" id="ufp2zr_187" data-anchors="[ufp2zr_188,ufp2zr_189,ufp2zr_190]"><div class="tabs__content" data-gtm="tab" id="ufp2zr_188" data-title="Linux"><div class="code-block" data-lang="bash" data-title="Bash">
+# Téléchargement du binaire
+wget -qO - https://aquasecurity.github.io/trivy-repo/deb/\
+public.key | sudo apt-key add -
+
+echo &quot;deb https://aquasecurity.github.io/trivy-repo/deb \
+$(lsb_release -sc) main&quot; | \
+sudo tee -a /etc/apt/sources.list.d/trivy.list
+
+# Installation
+sudo apt-get update
+sudo apt-get install trivy
+</div></div><div class="tabs__content" data-gtm="tab" id="ufp2zr_189" data-title="macOS"><div class="code-block" data-lang="bash" data-title="Bash">
+# Via Homebrew
+brew install aquasecurity/trivy/trivy
+</div></div><div class="tabs__content" data-gtm="tab" id="ufp2zr_190" data-title="Docker"><div class="code-block" data-lang="bash" data-title="Bash">
+# Utiliser Trivy comme conteneur
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+  aquasec/trivy:latest image mon-image:latest
+</div></div></div></section><section class="chapter"><h3 id="exemple-pratique-premier-scan" data-toc="exemple-pratique-premier-scan">Exemple pratique : Premier scan</h3><p id="ufp2zr_194">Imaginons que nous avons l'image suivante :</p><div class="code-block" data-lang="dockerfile">
+# Dockerfile de notre application
+FROM php:8.1-apache
+
+# Installation de dépendances
+RUN apt-get update &amp;&amp; apt-get install -y \
+    libpq-dev \
+    &amp;&amp; docker-php-ext-install pdo pdo_pgsql
+
+COPY . /var/www/html/
+
+EXPOSE 80
+</div><p id="ufp2zr_196">Construisons et scannons cette image :</p><div class="code-block" data-lang="bash">
+# Construction de l'image
+docker build -t mon-app-php:1.0 .
+
+# Scan de l'image avec Trivy
+trivy image mon-app-php:1.0
+</div><p id="ufp2zr_198">Le r&eacute;sultat ressemble &agrave; ceci (exemple r&eacute;el) :</p><div class="code-block" data-lang="none">
+mon-app-php:1.0 (debian 11.6)
+
+Total: 187 (UNKNOWN: 0, LOW: 89, MEDIUM: 63, HIGH: 29, CRITICAL: 6)
+
+┌───────────────┬────────────────┬──────────┬────────────┬──────────┐
+│   Library     │ Vulnerability  │ Severity │  Installed │  Fixed   │
+├───────────────┼────────────────┼──────────┼────────────┼──────────┤
+│ libssl1.1     │ CVE-2023-0464  │ CRITICAL │ 1.1.1n     │ 1.1.1t   │
+│ openssl       │ CVE-2023-0465  │ HIGH     │ 1.1.1n     │ 1.1.1t   │
+│ curl          │ CVE-2023-27533 │ HIGH     │ 7.74.0     │ 7.74.0-2 │
+│ postgresql-14 │ CVE-2023-2454  │ MEDIUM   │ 14.5       │ 14.8     │
+└───────────────┴────────────────┴──────────┴────────────┴──────────┘
+</div><p id="ufp2zr_200">A&iuml;e ! Notre image contient 187 vuln&eacute;rabilit&eacute;s dont 6 critiques. C'est beaucoup trop.</p></section><section class="chapter"><h3 id="comprendre-le-rapport-trivy" data-toc="comprendre-le-rapport-trivy">Comprendre le rapport Trivy</h3><p id="ufp2zr_201">Trivy classe les vuln&eacute;rabilit&eacute;s en 5 niveaux de s&eacute;v&eacute;rit&eacute; :</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 532.5625 486"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="532.5625" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M142.813,35L160.475,35C178.138,35,213.464,35,241.277,35C269.091,35,289.393,35,309.029,35C328.664,35,347.633,35,357.117,35L366.602,35"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_1" d="M121.703,139L142.884,139C164.065,139,206.427,139,236.79,139C267.154,139,285.518,139,303.216,139C320.914,139,337.945,139,346.461,139L354.977,139"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_2" d="M133.438,243L152.663,243C171.888,243,210.339,243,238.746,243C267.154,243,285.518,243,303.216,243C320.914,243,337.945,243,346.461,243L354.977,243"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_G_H_3" d="M123.563,347L144.434,347C165.305,347,207.047,347,237.1,347C267.154,347,285.518,347,303.216,347C320.914,347,337.945,347,346.461,347L354.977,347"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_J_4" d="M137.602,451L156.133,451C174.664,451,211.727,451,239.089,451C266.452,451,284.115,451,301.111,451C318.107,451,334.436,451,342.601,451L350.766,451"></path></g><g class="edgeLabels"><g transform="translate(248.7890625, 35)" class="edgeLabel"><g transform="translate(-44.2578125, -12)" class="label"><foreignObject height="24" width="88.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non évaluée</p></span></div></foreignObject></g></g><g transform="translate(248.7890625, 139)" class="edgeLabel"><g transform="translate(-47.8515625, -12)" class="label"><foreignObject height="24" width="95.703125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Impact faible</p></span></div></foreignObject></g></g><g transform="translate(248.7890625, 243)" class="edgeLabel"><g transform="translate(-54.453125, -12)" class="label"><foreignObject height="24" width="108.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Impact modéré</p></span></div></foreignObject></g></g><g transform="translate(248.7890625, 347)" class="edgeLabel"><g transform="translate(-62.96875, -12)" class="label"><foreignObject height="24" width="125.9375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Impact important</p></span></div></foreignObject></g></g><g transform="translate(248.7890625, 451)" class="edgeLabel"><g transform="translate(-80.9765625, -12)" class="label"><foreignObject height="24" width="161.953125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Impact catastrophique</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(75.40625, 35)" id="flowchart-A-14748" class="node default"><rect height="54" width="134.8125" y="-27" x="-67.40625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-37.40625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="74.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>UNKNOWN</p></span></div></foreignObject></g></g><g transform="translate(439.6640625, 35)" id="flowchart-B-14749" class="node default"><rect height="54" width="138.125" y="-27" x="-69.0625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-39.0625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="78.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Score: N/A</p></span></div></foreignObject></g></g><g transform="translate(75.40625, 139)" id="flowchart-C-14750" class="node default"><rect height="54" width="92.59375" y="-27" x="-46.296875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-16.296875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="32.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>LOW</p></span></div></foreignObject></g></g><g transform="translate(439.6640625, 139)" id="flowchart-D-14751" class="node default"><rect height="54" width="161.375" y="-27" x="-80.6875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-50.6875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="101.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Score: 0.1-3.9</p></span></div></foreignObject></g></g><g transform="translate(75.40625, 243)" id="flowchart-E-14752" class="node default"><rect height="54" width="116.0625" y="-27" x="-58.03125" data-et="node" data-id="abc" style="fill:#ff0 !important" class="basic label-container"></rect><g transform="translate(-28.03125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="56.0625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>MEDIUM</p></span></div></foreignObject></g></g><g transform="translate(439.6640625, 243)" id="flowchart-F-14753" class="node default"><rect height="54" width="161.375" y="-27" x="-80.6875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-50.6875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="101.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Score: 4.0-6.9</p></span></div></foreignObject></g></g><g transform="translate(75.40625, 347)" id="flowchart-G-14754" class="node default"><rect height="54" width="96.3125" y="-27" x="-48.15625" data-et="node" data-id="abc" style="fill:#f90 !important" class="basic label-container"></rect><g transform="translate(-18.15625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="36.3125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>HIGH</p></span></div></foreignObject></g></g><g transform="translate(439.6640625, 347)" id="flowchart-H-14755" class="node default"><rect height="54" width="161.375" y="-27" x="-80.6875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-50.6875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="101.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Score: 7.0-8.9</p></span></div></foreignObject></g></g><g transform="translate(75.40625, 451)" id="flowchart-I-14756" class="node default"><rect height="54" width="124.390625" y="-27" x="-62.1953125" data-et="node" data-id="abc" style="fill:#f00 !important" class="basic label-container"></rect><g transform="translate(-32.1953125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="64.390625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>CRITICAL</p></span></div></foreignObject></g></g><g transform="translate(439.6640625, 451)" id="flowchart-J-14757" class="node default"><rect height="54" width="169.796875" y="-27" x="-84.8984375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-54.8984375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="109.796875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Score: 9.0-10.0</p></span></div></foreignObject></g></g></g></g></g></svg><section class="chapter"><h4 id="focus-sur-une-vuln-rabilit-critique" data-toc="focus-sur-une-vuln-rabilit-critique">Focus sur une vuln&eacute;rabilit&eacute; critique</h4><div class="code-block" data-lang="yaml">
+CVE-2023-0464 - OpenSSL Buffer Overflow
+  Severity: CRITICAL (9.8/10)
+  Package: libssl1.1
+  Installed: 1.1.1n
+  Fixed: 1.1.1t
+  
+  Description:
+    Un buffer overflow dans la fonction X509_verify_cert()
+    permet à un attaquant d'exécuter du code arbitraire
+    en fournissant un certificat malformé.
+    
+  Attack Vector: Network (exploitable à distance)
+  Complexity: Low (facile à exploiter)
+  
+  CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+</div><p id="ufp2zr_205">Cette vuln&eacute;rabilit&eacute; est extr&ecirc;mement dangereuse car :</p><ol class="list _decimal" id="ufp2zr_206" type="1"><li class="list__item" id="ufp2zr_207"><p id="ufp2zr_210">Elle est exploitable &agrave; distance (AV:N - Attack Vector Network)</p></li><li class="list__item" id="ufp2zr_208"><p id="ufp2zr_211">Aucune authentification requise (PR:N - Privilege Required None)</p></li><li class="list__item" id="ufp2zr_209"><p id="ufp2zr_212">Impact sur confidentialit&eacute;, int&eacute;grit&eacute; et disponibilit&eacute; (C:H/I:H/A:H)</p></li></ol></section></section><section class="chapter"><h3 id="scan-cibl-et-options-avanc-es" data-toc="scan-cibl-et-options-avanc-es">Scan cibl&eacute; et options avanc&eacute;es</h3><section class="procedure-steps"><h3 id="ufp2zr_213" data-toc="ufp2zr_213">Scanner uniquement les vulnérabilités critiques</h3><ol class="list _decimal"><li class="list__item" id="ufp2zr_214"><p id="ufp2zr_217">Filtrer par s&eacute;v&eacute;rit&eacute; pour se concentrer sur l'essentiel :</p><div class="code-block" data-lang="bash">
+# Afficher uniquement CRITICAL et HIGH
+trivy image --severity CRITICAL,HIGH mon-app-php:1.0
+</div></li><li class="list__item" id="ufp2zr_215"><p id="ufp2zr_219">G&eacute;n&eacute;rer un rapport JSON pour automatisation :</p><div class="code-block" data-lang="bash">
+# Export en JSON pour traitement automatique
+trivy image --format json \
+  --output report.json \
+  mon-app-php:1.0
+</div></li><li class="list__item" id="ufp2zr_216"><p id="ufp2zr_221">Ignorer les CVEs non corrig&eacute;es :</p><div class="code-block" data-lang="bash">
+# Fichier .trivyignore
+# CVE sans correctif disponible pour Debian 11
+CVE-2023-1234
+CVE-2023-5678
+</div><div class="code-block" data-lang="bash">
+# Scan avec fichier d'ignore
+trivy image --ignorefile .trivyignore mon-app-php:1.0
+</div></li></ol></section></section><section class="chapter"><h3 id="scan-des-fichiers-de-configuration" data-toc="scan-des-fichiers-de-configuration">Scan des fichiers de configuration</h3><p id="ufp2zr_224">Trivy ne scanne pas seulement les images Docker. Il peut aussi analyser vos fichiers de configuration pour d&eacute;tecter des mauvaises pratiques :</p><div class="code-block" data-lang="bash">
+# Scan d'un Dockerfile
+trivy config Dockerfile
+
+# Scan d'un docker-compose.yml
+trivy config docker-compose.yml
+
+# Scan de Kubernetes manifests
+trivy config k8s/deployment.yaml
+</div><p id="ufp2zr_226">Exemple de probl&egrave;me d&eacute;tect&eacute; :</p><div class="code-block" data-lang="yaml">
+# docker-compose.yml vulnérable
+version: '3.8'
+services:
+  app:
+    image: mon-app:latest
+    privileged: true  # DANGER: mode privilégié
+    network_mode: host  # DANGER: pas d'isolation réseau
+</div><p id="ufp2zr_228">Trivy va d&eacute;tecter :</p><div class="code-block" data-lang="none">
+docker-compose.yml
+  
+  MEDIUM: Container is running in privileged mode
+    Container has elevated privileges which increases 
+    the attack surface
+    
+  HIGH: Container shares the host network stack
+    No network isolation between container and host
+</div></section><section class="chapter"><h3 id="int-gration-dans-le-pipeline-ci-cd" data-toc="int-gration-dans-le-pipeline-ci-cd">Int&eacute;gration dans le pipeline CI/CD</h3><p id="ufp2zr_230">Voici comment int&eacute;grer Trivy dans GitHub Actions :</p><div class="code-block" data-lang="yaml">
+# .github/workflows/security-scan.yml
+name: Security Scan
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  trivy-scan:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v3
+      
+      - name: Build de l'image Docker
+        run: |
+          docker build -t mon-app:${{ github.sha }} .
+      
+      - name: Scan avec Trivy
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'mon-app:${{ github.sha }}'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH'
+      
+      - name: Upload des résultats
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: 'trivy-results.sarif'
+      
+      - name: Fail si vulnérabilités critiques
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'mon-app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'  # Échoue si vulnérabilités trouvées
+          severity: 'CRITICAL'
+</div><p id="ufp2zr_232">Ce workflow va :</p><ol class="list _decimal" id="ufp2zr_233" type="1"><li class="list__item" id="ufp2zr_234"><p id="ufp2zr_238">Construire l'image</p></li><li class="list__item" id="ufp2zr_235"><p id="ufp2zr_239">La scanner avec Trivy</p></li><li class="list__item" id="ufp2zr_236"><p id="ufp2zr_240">Uploader les r&eacute;sultats dans GitHub Security</p></li><li class="list__item" id="ufp2zr_237"><p id="ufp2zr_241"><span class="control" id="ufp2zr_242">Bloquer</span> le merge si des vuln&eacute;rabilit&eacute;s critiques sont trouv&eacute;es</p></li></ol></section><section class="chapter"><h3 id="th-orie-comment-fonctionne-trivy" data-toc="th-orie-comment-fonctionne-trivy">Th&eacute;orie : Comment fonctionne Trivy ?</h3><p id="ufp2zr_243">Trivy utilise plusieurs bases de donn&eacute;es de vuln&eacute;rabilit&eacute;s :</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="592px" preserveAspectRatio="none" style="width:672px;height:592px;background:#FFFFFF;" version="1.1" viewBox="0 0 672 592" width="672px" zoomAndPan="magnify"><defs/><g><!--cluster CVE Databases--><g id="cluster_CVE Databases"><path d="M103.5,482.95 C103.5,472.95 379.5,472.95 379.5,472.95 C379.5,472.95 655.5,472.95 655.5,482.95 L655.5,565.44 C655.5,575.44 379.5,575.44 379.5,575.44 C379.5,575.44 103.5,575.44 103.5,565.44 L103.5,482.95 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M103.5,482.95 C103.5,492.95 379.5,492.95 379.5,492.95 C379.5,492.95 655.5,492.95 655.5,482.95 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="107" x="326" y="508.4852">CVE Databases</text></g><!--cluster Trivy Scanner--><g id="cluster_Trivy Scanner"><rect fill="none" height="314.46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="198" x="161.5" y="109.49"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="97" x="212" y="125.0252">Trivy Scanner</text></g><!--entity nvd--><g id="elem_nvd"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49" x="120" y="522.95"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="29" x="130" y="546.4852">NVD</text></g><!--entity alpine--><g id="elem_alpine"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="109" x="204" y="522.95"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="89" x="214" y="546.4852">Alpine SecDB</text></g><!--entity debian--><g id="elem_debian"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="126" x="348.5" y="522.95"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="106" x="358.5" y="546.4852">Debian Security</text></g><!--entity redhat--><g id="elem_redhat"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="131" x="509" y="522.95"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="111" x="519" y="546.4852">Red Hat Security</text></g><!--entity analyzer--><g id="elem_analyzer"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="126" x="177.5" y="144.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="106" x="187.5" y="168.0252">Image Analyzer</text></g><!--entity detector--><g id="elem_detector"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="138" x="177.5" y="257.98"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="118" x="187.5" y="281.5152">Package Detector</text></g><!--entity matcher--><g id="elem_matcher"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="165" x="178" y="371.46"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="145" x="188" y="394.9952">Vulnerability Matcher</text></g><!--entity image--><g id="elem_image"><rect fill="#F1F1F1" height="39.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="124" x="178.5" y="7"/><polygon fill="#F1F1F1" points="285.5,12,285.5,26,297.5,26,297.5,18,291.5,12,285.5,12" style="stroke:#181818;stroke-width:0.5;"/><line style="stroke:#181818;stroke-width:0.5;" x1="291.5" x2="291.5" y1="12" y2="18"/><line style="stroke:#181818;stroke-width:0.5;" x1="297.5" x2="291.5" y1="18" y2="18"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="94" x="188.5" y="33.5352">Image Docker</text></g><!--entity Rapport--><g id="elem_Rapport"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="75" x="7" y="522.95"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="55" x="17" y="546.4852">Rapport</text></g><!--link image to analyzer--><g id="link_image_analyzer"><path d="M240.5,46.94 C240.5,72.99 240.5,113.16 240.5,138.27 " fill="none" id="image-to-analyzer" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="240.5,144.27,244.5,135.27,240.5,139.27,236.5,135.27,240.5,144.27" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="131" x="241.5" y="90.0584">Extraction des layers</text></g><!--link analyzer to detector--><g id="link_analyzer_detector"><path d="M241.44,181.15 C242.56,201.97 244.0965,230.6287 245.2265,251.5587 " fill="none" id="analyzer-to-detector" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="245.55,257.55,249.059,248.3474,245.2804,252.5573,241.0706,248.7787,245.55,257.55" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="119" x="244.86" y="224.5484">Liste des packages</text></g><!--link detector to matcher--><g id="link_detector_matcher"><path d="M248.69,294.64 C251.3,315.46 254.9019,344.1568 257.5319,365.0868 " fill="none" id="detector-to-matcher" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="258.28,371.04,261.1267,361.6115,257.6566,366.079,253.1891,362.6089,258.28,371.04" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="125" x="255.34" y="338.0284">Matching avec CVEs</text></g><!--link matcher to nvd--><g id="link_matcher_nvd"><path d="M245.25,408.43 C232.97,422.28 214.93,441.68 197.5,456.95 C192.95,460.94 190.51,460.43 186.5,464.95 C171.01,482.41 161.2437,501.0457 154.0637,517.2257 " fill="none" id="matcher-to-nvd" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="151.63,522.71,158.9367,516.1061,153.6581,518.1398,151.6244,512.8611,151.63,522.71" style="stroke:#181818;stroke-width:1.0;"/></g><!--link matcher to alpine--><g id="link_matcher_alpine"><path d="M260.26,408.44 C259.88,437.21 259.1993,487.7305 258.8193,516.4805 " fill="none" id="matcher-to-alpine" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="258.74,522.48,262.8586,513.5337,258.8061,517.4804,254.8593,513.4279,258.74,522.48" style="stroke:#181818;stroke-width:1.0;"/></g><!--link matcher to debian--><g id="link_matcher_debian"><path d="M278.41,408.44 C307.48,437.21 360.2954,489.5094 389.3454,518.2594 " fill="none" id="matcher-to-debian" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="393.61,522.48,390.0268,513.3061,390.0562,518.9629,384.3994,518.9922,393.61,522.48" style="stroke:#181818;stroke-width:1.0;"/></g><!--link matcher to redhat--><g id="link_matcher_redhat"><path d="M343.3,407.93 C389.27,419.72 446.33,438.14 492.5,464.95 C519.07,480.38 540.2411,501.2148 555.5311,518.1648 " fill="none" id="matcher-to-redhat" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="559.55,522.62,556.4918,513.258,556.2009,518.9073,550.5516,518.6165,559.55,522.62" style="stroke:#181818;stroke-width:1.0;"/></g><!--link matcher to Rapport--><g id="link_matcher_Rapport"><path d="M177.71,398.25 C121.81,405.25 55.13,418.01 37.5,439.95 C18.71,463.35 26.1969,494.952 34.5269,516.852 " fill="none" id="matcher-to-Rapport" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="36.66,522.46,37.199,512.6259,34.8824,517.7866,29.7217,515.47,36.66,522.46" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="150" x="38.5" y="453.5184">Vuln&#233;rabilit&#233;s d&#233;tect&#233;es</text></g><!--SRC=[LP5DJiCm48NtFiMe-rw01HAGIY01GYtgfkfYwWojLSU9x6b5G1mevyZ56FyqQhD9vhrdpvUPS3IkGuyDwBRfMaUELznR0a-QqUqjALKZumu3mUnflO2gL646lmhasRolgorW07Uki_1WE-C8LgIhn-HW4h9PqSwWY-R96-wJNoSj-qkguHdvDk2fFY2hFwKcJ9XzUdFkOQNHEV8JpKk3Uu87XxR_8P_Rbo87Fb0VOwGYbdziVI78HOwiJrQkn9sn0W1loFfGhchoToH1p-OBjO3abbMhZv53KYOAIgKNpEVt4m7SmUARlPmohPEc0Ipsv8EQ0Z5zWP7qgmbCATXbxA0cDqOBZoGJfN5xm3Dfa4q5TJ5ZC2xdkYuhkPRA5gwbClSRRRF4hcizRwLf7DGub4cDWynn72BTE0ZeFm00]--></g></svg></div><p id="ufp2zr_245">Le processus de scan se d&eacute;roule en 4 &eacute;tapes :</p><ol class="list _decimal" id="ufp2zr_246" type="1"><li class="list__item" id="ufp2zr_247"><p id="ufp2zr_251"><span class="control" id="ufp2zr_252">Extraction</span>: Trivy d&eacute;compresse les layers de l'image pour acc&eacute;der au filesystem</p></li><li class="list__item" id="ufp2zr_248"><p id="ufp2zr_253"><span class="control" id="ufp2zr_255">D&eacute;tection</span>: Il identifie tous les packages install&eacute;s :</p><ul class="list _bullet" id="ufp2zr_254"><li class="list__item" id="ufp2zr_256"><p id="ufp2zr_259">Packages OS (dpkg, rpm, apk)</p></li><li class="list__item" id="ufp2zr_257"><p id="ufp2zr_260">Biblioth&egrave;ques de langage (npm, pip, gems, composer)</p></li><li class="list__item" id="ufp2zr_258"><p id="ufp2zr_261">Binaires statiques</p></li></ul></li><li class="list__item" id="ufp2zr_249"><p id="ufp2zr_262"><span class="control" id="ufp2zr_263">Matching</span>: Pour chaque package, il cherche dans les bases de CVEs s'il existe des vuln&eacute;rabilit&eacute;s connues pour cette version</p></li><li class="list__item" id="ufp2zr_250"><p id="ufp2zr_264"><span class="control" id="ufp2zr_265">Scoring</span>: Il calcule le score de s&eacute;v&eacute;rit&eacute; (CVSS) et g&eacute;n&egrave;re le rapport</p></li></ol></section><section class="chapter"><h3 id="bonnes-pratiques-avec-trivy" data-toc="bonnes-pratiques-avec-trivy">Bonnes pratiques avec Trivy</h3><aside class="prompt" data-type="tip" data-title="" id="ufp2zr_266"><p id="ufp2zr_270"><span class="control" id="ufp2zr_273">CONSEIL</span></p><p id="ufp2zr_271">Scannez vos images &agrave; trois moments diff&eacute;rents :</p><ol class="list _decimal" id="ufp2zr_272" type="1"><li class="list__item" id="ufp2zr_274"><p id="ufp2zr_277">En local pendant le d&eacute;veloppement (feedback rapide)</p></li><li class="list__item" id="ufp2zr_275"><p id="ufp2zr_278">Dans la CI/CD avant le merge (gate de qualit&eacute;)</p></li><li class="list__item" id="ufp2zr_276"><p id="ufp2zr_279">R&eacute;guli&egrave;rement en production (nouvelles CVEs d&eacute;couvertes)</p></li></ol></aside><aside class="prompt" data-type="warning" data-title="" id="ufp2zr_267"><p id="ufp2zr_280"><span class="control" id="ufp2zr_282">ATTENTION</span></p><p id="ufp2zr_281">Une image peut &ecirc;tre &quot;propre&quot; aujourd'hui et contenir des CVEs critiques demain. Une nouvelle vuln&eacute;rabilit&eacute; peut &ecirc;tre d&eacute;couverte &agrave; tout moment. C'est pourquoi il faut re-scanner r&eacute;guli&egrave;rement les images d&eacute;ploy&eacute;es en production.</p></aside><div class="code-block" data-lang="bash">
+# Script de scan régulier (à exécuter via cron)
+#!/bin/bash
+
+# Liste des images en production
+IMAGES=(
+    &quot;mon-app-api:v1.5.3&quot;
+    &quot;mon-app-web:v2.1.0&quot;
+    &quot;mon-app-worker:v1.8.2&quot;
+)
+
+for image in &quot;${IMAGES[@]}&quot;; do
+    echo &quot;Scanning $image...&quot;
+    
+    # Scan et sauvegarde du rapport
+    trivy image \
+        --severity CRITICAL,HIGH \
+        --format json \
+        --output &quot;reports/${image//:/v}.json&quot; \
+        &quot;$image&quot;
+    
+    # Alerte si vulnérabilités critiques
+    CRITICAL=$(jq '.Results[].Vulnerabilities[] | 
+                  select(.Severity==&quot;CRITICAL&quot;) | 
+                  .VulnerabilityID' \
+                  &quot;reports/${image//:/v}.json&quot; | wc -l)
+    
+    if [ $CRITICAL -gt 0 ]; then
+        echo &quot;ALERT: $CRITICAL CRITICAL vulnerabilities in $image&quot;
+        # Envoyer notification (Slack, email, etc.)
+    fi
+done
+</div></section></section><section class="chapter"><h2 id="11-3-bonnes-pratiques-de-construction-d-images" data-toc="11-3-bonnes-pratiques-de-construction-d-images">11.3 Bonnes pratiques de construction d'images</h2><section class="chapter"><h3 id="l-analogie-de-la-maison-cologique" data-toc="l-analogie-de-la-maison-cologique">L'analogie de la maison &eacute;cologique</h3><p id="ufp2zr_291">Construire une image Docker s&eacute;curis&eacute;e, c'est comme construire une maison &eacute;cologique et minimaliste. Vous ne voulez que l'essentiel : pas de pi&egrave;ces inutiles, pas de mat&eacute;riaux toxiques, une isolation optimale, et des fondations solides.</p><p id="ufp2zr_292">Une image bloated (boursoufl&eacute;e) avec plein de packages inutiles, c'est comme une maison avec 20 pi&egrave;ces dont vous n'utilisez que 3 : vous payez le chauffage pour rien, vous avez plus de surface &agrave; nettoyer, et chaque pi&egrave;ce vide est un endroit o&ugrave; un cambrioleur pourrait se cacher.</p></section><section class="chapter"><h3 id="principe-1-utilisez-des-images-de-base-minimales" data-toc="principe-1-utilisez-des-images-de-base-minimales">Principe 1 : Utilisez des images de base minimales</h3><p id="ufp2zr_293"><span class="control" id="ufp2zr_298">Le probl&egrave;me</span>: Les images standard comme <code class="code" id="ufp2zr_299">ubuntu:latest</code> ou <code class="code" id="ufp2zr_300">debian:latest</code> contiennent des centaines de packages dont vous n'avez pas besoin. Plus vous avez de packages, plus vous avez de surface d'attaque.</p><p id="ufp2zr_294">Comparaison de tailles :</p><div class="code-block" data-lang="none">
+ubuntu:22.04        → 77 MB   (contient apt, systemd, bash, ...)
+alpine:3.18         → 7 MB    (seulement le strict minimum)
+distroless/python3  → 52 MB   (Python + libc, rien d'autre)
+scratch             → 0 MB    (vide, pour binaires statiques)
+</div><p id="ufp2zr_296"><span class="control" id="ufp2zr_301">Exemple concret</span>: Application Node.js</p><div class="tabs" id="ufp2zr_297" data-anchors="[ufp2zr_302,ufp2zr_303,ufp2zr_304]"><div class="tabs__content" data-gtm="tab" id="ufp2zr_302" data-title="Mauvais (lourde)"><div class="code-block" data-lang="dockerfile" data-title="Docker">
+# Image complète Ubuntu - 1.2 GB !
+FROM ubuntu:22.04
+
+# Installation de Node depuis les sources
+RUN apt-get update &amp;&amp; apt-get install -y \
+    curl \
+    build-essential \
+    python3 \
+    git \
+    vim \
+    nano \
+    wget
+
+RUN curl -sL https://deb.nodesource.com/setup_18.x | bash -
+RUN apt-get install -y nodejs
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+
+CMD [&quot;node&quot;, &quot;server.js&quot;]
+</div><p id="ufp2zr_306">R&eacute;sultat : Image de <span class="control" id="ufp2zr_307">1.2 GB</span> avec des dizaines de packages inutiles (vim, nano, git, build-essential) qui ne servent &agrave; rien en production.</p></div><div class="tabs__content" data-gtm="tab" id="ufp2zr_303" data-title="Bon (l&eacute;g&egrave;re)"><div class="code-block" data-lang="dockerfile" data-title="Docker">
+# Image Alpine - seulement 180 MB
+FROM node:18-alpine
+
+# Création d'un utilisateur non-root
+RUN addgroup -g 1001 -S nodejs &amp;&amp; \
+    adduser -S nodejs -u 1001
+
+WORKDIR /app
+
+# Installation des dépendances en tant que root
+COPY package*.json ./
+RUN npm ci --only=production &amp;&amp; \
+    npm cache clean --force
+
+# Copie de l'application
+COPY --chown=nodejs:nodejs . .
+
+# Bascule vers utilisateur non-root
+USER nodejs
+
+EXPOSE 3000
+CMD [&quot;node&quot;, &quot;server.js&quot;]
+</div><p id="ufp2zr_309">R&eacute;sultat : Image de <span class="control" id="ufp2zr_310">180 MB</span> (7x plus petite), temps de scan divis&eacute; par 3, moins de vuln&eacute;rabilit&eacute;s d&eacute;tect&eacute;es.</p></div><div class="tabs__content" data-gtm="tab" id="ufp2zr_304" data-title="Meilleur (distroless)"><div class="code-block" data-lang="dockerfile" data-title="Docker">
+# Multi-stage build avec distroless
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY . .
+
+# Image finale ultra-légère
+FROM gcr.io/distroless/nodejs18-debian11
+
+WORKDIR /app
+COPY --from=builder /app /app
+
+USER nonroot
+CMD [&quot;server.js&quot;]
+</div><p id="ufp2zr_312">R&eacute;sultat : Image de <span class="control" id="ufp2zr_313">120 MB</span>, pas de shell (impossible d'ex&eacute;cuter des commandes si compromis), s&eacute;curit&eacute; maximale.</p></div></div></section><section class="chapter"><h3 id="principe-2-multi-stage-builds-pour-r-duire-la-surface" data-toc="principe-2-multi-stage-builds-pour-r-duire-la-surface">Principe 2 : Multi-stage builds pour r&eacute;duire la surface</h3><p id="ufp2zr_314">Les <span class="control" id="ufp2zr_321">multi-stage builds</span> permettent de s&eacute;parer l'environnement de build (qui n&eacute;cessite des outils de compilation) de l'environnement de production (qui ne contient que le strict n&eacute;cessaire).</p><p id="ufp2zr_315">Pensez-y comme une usine de fabrication de voitures. Vous avez besoin de machines-outils, de robots, de cha&icirc;nes d'assemblage pour CONSTRUIRE la voiture. Mais le client final n'a pas besoin de tout &ccedil;a : il veut juste la voiture finie.</p><p id="ufp2zr_316"><span class="control" id="ufp2zr_322">Exemple avec une application Go</span>:</p><div class="code-block" data-lang="dockerfile">
+# Stage 1: Build (contient Go compiler, git, make, etc.)
+FROM golang:1.21-alpine AS builder
+
+WORKDIR /build
+
+# Copie des fichiers de dépendances
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copie du code source
+COPY . .
+
+# Compilation en binaire statique
+RUN CGO_ENABLED=0 GOOS=linux go build \
+    -ldflags='-w -s' \
+    -o app .
+
+# Stage 2: Production (seulement le binaire)
+FROM scratch
+
+# Certificats SSL pour les requêtes HTTPS
+COPY --from=builder \
+    /etc/ssl/certs/ca-certificates.crt \
+    /etc/ssl/certs/
+
+# Copie du binaire compilé
+COPY --from=builder /build/app /app
+
+# Utilisateur non-root
+USER 65534:65534
+
+ENTRYPOINT [&quot;/app&quot;]
+</div><p id="ufp2zr_318">R&eacute;sultat final : Une image de <span class="control" id="ufp2zr_323">12 MB</span> contenant uniquement le binaire compil&eacute;. Pas de compilateur Go, pas de code source, pas de git, rien. Juste ce qui est strictement n&eacute;cessaire pour ex&eacute;cuter l'application.</p><p id="ufp2zr_319">Comparaison :</p><ul class="list _bullet" id="ufp2zr_320"><li class="list__item" id="ufp2zr_324"><p id="ufp2zr_327">Image avec Golang &rarr; 1.2 GB (avec compilateur)</p></li><li class="list__item" id="ufp2zr_325"><p id="ufp2zr_328">Image multi-stage &rarr; 12 MB (binaire seul)</p></li><li class="list__item" id="ufp2zr_326"><p id="ufp2zr_329"><span class="control" id="ufp2zr_330">R&eacute;duction de 99%</span>!</p></li></ul></section><section class="chapter"><h3 id="principe-3-ne-jamais-ex-cuter-en-root" data-toc="principe-3-ne-jamais-ex-cuter-en-root">Principe 3 : Ne jamais ex&eacute;cuter en root</h3><p id="ufp2zr_331">Par d&eacute;faut, les processus dans un conteneur Docker s'ex&eacute;cutent en tant que root (UID 0). C'est une tr&egrave;s mauvaise pratique de s&eacute;curit&eacute;.</p><p id="ufp2zr_332">Pourquoi ? Si un attaquant compromet votre application, il obtient imm&eacute;diatement des privil&egrave;ges root DANS le conteneur. Et avec un peu de chance (une kernel vulnerability, une mauvaise configuration), il peut escalader ses privil&egrave;ges vers l'h&ocirc;te.</p><p id="ufp2zr_333"><span class="control" id="ufp2zr_338">La bonne pratique</span>: Cr&eacute;er et utiliser un utilisateur non-root.</p><div class="code-block" data-lang="dockerfile">
+FROM node:18-alpine
+
+# Création d'un utilisateur dédié
+# UID 1001 (non privilégié)
+RUN addgroup -g 1001 -S appgroup &amp;&amp; \
+    adduser -S appuser -u 1001 -G appgroup
+
+WORKDIR /app
+
+# Installation des dépendances (encore en root)
+COPY package*.json ./
+RUN npm ci --only=production &amp;&amp; \
+    chown -R appuser:appgroup /app
+
+# Copie de l'application avec le bon ownership
+COPY --chown=appuser:appgroup . .
+
+# IMPORTANT: Basculer vers utilisateur non-root
+USER appuser
+
+EXPOSE 3000
+CMD [&quot;node&quot;, &quot;server.js&quot;]
+</div><p id="ufp2zr_335">V&eacute;rification :</p><div class="code-block" data-lang="bash">
+# Lancer le conteneur
+docker run -d --name test-user mon-app:latest
+
+# Vérifier quel utilisateur exécute le processus
+docker exec test-user whoami
+# Output: appuser (et non &quot;root&quot; !)
+
+# Vérifier l'UID
+docker exec test-user id
+# Output: uid=1001(appuser) gid=1001(appgroup)
+</div><aside class="prompt" data-type="tip" data-title="" id="ufp2zr_337"><p id="ufp2zr_339"><span class="control" id="ufp2zr_342">ATTENTION</span></p><p id="ufp2zr_340">Si votre application doit &eacute;couter sur un port &lt; 1024 (ex: 80, 443), elle ne pourra PAS le faire en tant que non-root. Solutions :</p><ol class="list _decimal" id="ufp2zr_341" type="1"><li class="list__item" id="ufp2zr_343"><p id="ufp2zr_346">Utiliser un reverse proxy (Nginx) qui tourne en root</p></li><li class="list__item" id="ufp2zr_344"><p id="ufp2zr_347">Exposer un port &gt; 1024 (ex: 3000) et mapper vers 80 via Docker</p></li><li class="list__item" id="ufp2zr_345"><p id="ufp2zr_348">Utiliser la capability <code class="code" id="ufp2zr_349">CAP_NET_BIND_SERVICE</code></p></li></ol></aside></section><section class="chapter"><h3 id="principe-4-ne-jamais-mettre-de-secrets-dans-les-layers" data-toc="principe-4-ne-jamais-mettre-de-secrets-dans-les-layers">Principe 4 : Ne JAMAIS mettre de secrets dans les layers</h3><p id="ufp2zr_350">Chaque instruction dans un Dockerfile cr&eacute;e un &quot;layer&quot; (couche). Ces layers sont persistants et visibles par n'importe qui ayant acc&egrave;s &agrave; l'image.</p><p id="ufp2zr_351"><span class="control" id="ufp2zr_358">Mauvaise pratique (TR&Egrave;S DANGEREUSE)</span>:</p><div class="code-block" data-lang="dockerfile">
+FROM php:8.1-apache
+
+# DANGER: Secret hardcodé dans un layer
+ENV DATABASE_PASSWORD=SuperSecretPassword123
+ENV API_KEY=sk_live_abc123xyz789
+
+# Même si vous supprimez plus tard, c'est trop tard !
+COPY . /var/www/html/
+</div><p id="ufp2zr_353">Le secret reste dans l'historique des layers :</p><div class="code-block" data-lang="bash">
+# N'importe qui peut voir l'historique
+docker history mon-app:latest
+
+IMAGE          CREATED          SIZE      COMMENT
+abc123...      2 minutes ago    5MB       ENV DATABASE_PASSWORD=...
+def456...      3 minutes ago    150MB     /bin/sh -c apt-get update
+</div><div class="code-block" data-lang="bash">
+# Extraction manuelle du layer
+docker save mon-app:latest -o image.tar
+tar -xf image.tar
+# On peut lire tous les layers et trouver les secrets !
+</div><p id="ufp2zr_356"><span class="control" id="ufp2zr_359">Les bonnes pratiques</span>:</p><section class="procedure-steps"><h3 id="ufp2zr_357" data-toc="ufp2zr_357">Gestion sécurisée des secrets</h3><ol class="list _decimal"><li class="list__item" id="ufp2zr_360"><p id="ufp2zr_363">Utiliser des variables d'environnement au runtime :</p><div class="code-block" data-lang="bash">
+# Passer le secret au lancement du conteneur
+docker run -e DATABASE_PASSWORD=&quot;$DB_PASS&quot; mon-app:latest
+</div></li><li class="list__item" id="ufp2zr_361"><p id="ufp2zr_365">Utiliser Docker secrets (Swarm) :</p><div class="code-block" data-lang="yaml">
+# docker-compose.yml avec secrets
+version: '3.8'
+
+services:
+  app:
+    image: mon-app:latest
+    secrets:
+      - db_password
+      - api_key
+
+secrets:
+  db_password:
+    external: true
+  api_key:
+    external: true
+</div><div class="code-block" data-lang="bash">
+# Création des secrets
+echo &quot;MonMotDePasseSecret&quot; | \
+  docker secret create db_password -
+
+# Le secret est monté dans /run/secrets/
+# et n'est PAS dans l'image
+</div></li><li class="list__item" id="ufp2zr_362"><p id="ufp2zr_368">Utiliser un gestionnaire de secrets externe :</p><div class="code-block" data-lang="php">
+&lt;?php
+// Récupération depuis Vault au démarrage
+$vault = new \Vault\Client();
+$secrets = $vault-&gt;read('secret/data/myapp');
+
+$dbPassword = $secrets['password'];
+$apiKey = $secrets['api_key'];
+</div></li></ol></section></section><section class="chapter"><h3 id="principe-5-utiliser-dockerignore" data-toc="principe-5-utiliser-dockerignore">Principe 5 : Utiliser .dockerignore</h3><p id="ufp2zr_370">Le fichier <code class="code" id="ufp2zr_374">.dockerignore</code> fonctionne comme <code class="code" id="ufp2zr_375">.gitignore</code>: il indique &agrave; Docker quels fichiers ne doivent PAS &ecirc;tre copi&eacute;s dans l'image.</p><p id="ufp2zr_371">Pourquoi c'est important ?</p><ol class="list _decimal" id="ufp2zr_372" type="1"><li class="list__item" id="ufp2zr_376"><p id="ufp2zr_379"><span class="control" id="ufp2zr_380">S&eacute;curit&eacute;</span>: &Eacute;viter de copier des secrets accidentellement</p></li><li class="list__item" id="ufp2zr_377"><p id="ufp2zr_381"><span class="control" id="ufp2zr_382">Performance</span>: R&eacute;duire la taille du contexte de build</p></li><li class="list__item" id="ufp2zr_378"><p id="ufp2zr_383"><span class="control" id="ufp2zr_384">Optimisation</span>: Am&eacute;liorer les performances du cache Docker</p></li></ol><div class="code-block" data-lang="none">
+# .dockerignore
+
+# Secrets et configuration locale
+.env
+.env.local
+*.key
+*.pem
+secrets/
+
+# Git et versioning
+.git/
+.gitignore
+
+# IDE et éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Fichiers de build
+node_modules/
+vendor/
+dist/
+build/
+
+# Documentation
+README.md
+docs/
+
+# Tests
+tests/
+*.test.js
+
+# Logs
+*.log
+logs/
+</div></section><section class="chapter"><h3 id="principe-6-signature-et-v-rification-des-images" data-toc="principe-6-signature-et-v-rification-des-images">Principe 6 : Signature et v&eacute;rification des images</h3><p id="ufp2zr_385">Docker Content Trust permet de signer vos images pour garantir leur int&eacute;grit&eacute; et leur provenance.</p><div class="code-block" data-lang="bash">
+# Activation de Docker Content Trust
+export DOCKER_CONTENT_TRUST=1
+
+# Push d'une image (sera automatiquement signée)
+docker push mon-registry.com/mon-app:v1.0.0
+
+# Vous serez invité à créer une clé de signature
+# Cette clé est stockée localement de manière sécurisée
+</div><p id="ufp2zr_387">Quand DCT est activ&eacute;, Docker refuse de pull des images non sign&eacute;es :</p><div class="code-block" data-lang="bash">
+# Tentative de pull d'une image non signée
+docker pull malicious-image:latest
+
+Error: remote trust data does not exist for
+malicious-image: not signed
+</div></section><section class="chapter"><h3 id="template-de-dockerfile-s-curis" data-toc="template-de-dockerfile-s-curis">Template de Dockerfile s&eacute;curis&eacute;</h3><p id="ufp2zr_389">Voici un template que vous pouvez r&eacute;utiliser :</p><div class="code-block" data-lang="dockerfile">
+# ===================================
+# Stage 1: Dependencies
+# ===================================
+FROM node:18-alpine AS deps
+
+WORKDIR /app
+
+# Installation des dépendances
+COPY package.json package-lock.json ./
+RUN npm ci --only=production &amp;&amp; \
+    npm cache clean --force
+
+# ===================================
+# Stage 2: Build
+# ===================================
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+# Copie des dépendances du stage précédent
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+# Build de l'application
+RUN npm run build
+
+# ===================================
+# Stage 3: Production
+# ===================================
+FROM node:18-alpine AS runner
+
+# Mise à jour des packages de sécurité
+RUN apk update &amp;&amp; \
+    apk upgrade &amp;&amp; \
+    apk add --no-cache dumb-init &amp;&amp; \
+    rm -rf /var/cache/apk/*
+
+# Création d'un utilisateur non-root
+RUN addgroup -g 1001 -S nodejs &amp;&amp; \
+    adduser -S nodejs -u 1001
+
+WORKDIR /app
+
+# Copie des fichiers nécessaires
+COPY --from=builder --chown=nodejs:nodejs \
+    /app/dist ./dist
+COPY --from=deps --chown=nodejs:nodejs \
+    /app/node_modules ./node_modules
+COPY --chown=nodejs:nodejs package.json ./
+
+# Bascule vers utilisateur non-root
+USER nodejs
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
+  CMD node healthcheck.js || exit 1
+
+# Exposition du port (&gt; 1024 car non-root)
+EXPOSE 3000
+
+# Utilisation de dumb-init pour gérer les signaux
+ENTRYPOINT [&quot;dumb-init&quot;, &quot;--&quot;]
+CMD [&quot;node&quot;, &quot;dist/server.js&quot;]
+</div><aside class="prompt" data-type="tip" data-title="" id="ufp2zr_391"><p id="ufp2zr_393"><span class="control" id="ufp2zr_395">BONNES PRATIQUES</span></p><ul class="list _bullet" id="ufp2zr_394"><li class="list__item" id="ufp2zr_396"><p id="ufp2zr_404">Utilisez des images minimales (Alpine, Distroless)</p></li><li class="list__item" id="ufp2zr_397"><p id="ufp2zr_405">Multi-stage builds syst&eacute;matiquement</p></li><li class="list__item" id="ufp2zr_398"><p id="ufp2zr_406">Jamais de processus root</p></li><li class="list__item" id="ufp2zr_399"><p id="ufp2zr_407">Pas de secrets dans les layers</p></li><li class="list__item" id="ufp2zr_400"><p id="ufp2zr_408">.dockerignore exhaustif</p></li><li class="list__item" id="ufp2zr_401"><p id="ufp2zr_409">Signez vos images</p></li><li class="list__item" id="ufp2zr_402"><p id="ufp2zr_410">Health checks pour la r&eacute;silience</p></li><li class="list__item" id="ufp2zr_403"><p id="ufp2zr_411">Updates r&eacute;guliers des images de base</p></li></ul></aside></section></section><section class="chapter"><h2 id="11-4-gestion-des-secrets" data-toc="11-4-gestion-des-secrets">11.4 Gestion des secrets</h2><section class="chapter"><h3 id="l-histoire-du-trousseau-de-cl-s" data-toc="l-histoire-du-trousseau-de-cl-s">L'histoire du trousseau de cl&eacute;s</h3><p id="ufp2zr_420">Imaginez que vous g&eacute;rez un immeuble avec 50 appartements. Vous avez besoin de cl&eacute;s pour acc&eacute;der &agrave; chaque appartement en cas d'urgence. Qu'est-ce qui est le plus s&ucirc;r ?</p><p id="ufp2zr_421">A) Graver toutes les cl&eacute;s dans le b&eacute;ton de la porte d'entr&eacute;e B) Les laisser sous le paillasson de chaque porte C) Les mettre dans un coffre-fort s&eacute;curis&eacute; dans votre bureau</p><p id="ufp2zr_422">&Eacute;videmment, la r&eacute;ponse est C. Pourtant, beaucoup de d&eacute;veloppeurs font l'&eacute;quivalent de A ou B avec leurs secrets Docker.</p></section><section class="chapter"><h3 id="les-anti-patterns-viter-absolument" data-toc="les-anti-patterns-viter-absolument">Les anti-patterns &agrave; &eacute;viter absolument</h3><section class="chapter"><h4 id="anti-pattern-1-hardcoder-dans-le-dockerfile" data-toc="anti-pattern-1-hardcoder-dans-le-dockerfile">Anti-pattern 1 : Hardcoder dans le Dockerfile</h4><div class="code-block" data-lang="dockerfile">
+# NE JAMAIS FAIRE ÇA !
+FROM php:8.1-apache
+
+ENV DATABASE_HOST=prod-db.example.com
+ENV DATABASE_USER=admin
+ENV DATABASE_PASSWORD=SuperSecret123!
+ENV API_KEY=sk_live_51H4...abc123
+
+COPY . /var/www/html/
+</div><p id="ufp2zr_427">Probl&egrave;mes :</p><ul class="list _bullet" id="ufp2zr_428"><li class="list__item" id="ufp2zr_429"><p id="ufp2zr_433">Les secrets sont visibles dans <code class="code" id="ufp2zr_434">docker history</code></p></li><li class="list__item" id="ufp2zr_430"><p id="ufp2zr_435">Ils sont stock&eacute;s dans l'image pour toujours</p></li><li class="list__item" id="ufp2zr_431"><p id="ufp2zr_436">Impossible de faire un rotate sans rebuild</p></li><li class="list__item" id="ufp2zr_432"><p id="ufp2zr_437">Si l'image leak, vos secrets leakent</p></li></ul></section><section class="chapter"><h4 id="anti-pattern-2-copier-un-fichier-env" data-toc="anti-pattern-2-copier-un-fichier-env">Anti-pattern 2 : Copier un fichier .env</h4><div class="code-block" data-lang="dockerfile">
+# Toujours aussi mauvais !
+FROM node:18-alpine
+
+WORKDIR /app
+COPY .env .env    # DANGER !
+COPY . .
+
+CMD [&quot;npm&quot;, &quot;start&quot;]
+</div><p id="ufp2zr_439">Le fichier <code class="code" id="ufp2zr_440">.env</code> avec vos secrets est maintenant dans l'image. N'importe qui avec acc&egrave;s &agrave; l'image peut l'extraire.</p></section><section class="chapter"><h4 id="anti-pattern-3-variables-d-environnement-dans-docker-compose-yml" data-toc="anti-pattern-3-variables-d-environnement-dans-docker-compose-yml">Anti-pattern 3 : Variables d'environnement dans docker-compose.yml</h4><div class="code-block" data-lang="yaml">
+# docker-compose.yml commité dans Git
+version: '3.8'
+services:
+  app:
+    image: mon-app:latest
+    environment:
+      DATABASE_PASSWORD: SuperSecret123!  # NON !
+      API_KEY: sk_live_abc123              # NON !
+</div><p id="ufp2zr_442">Si ce fichier est commit&eacute; dans Git, vos secrets sont dans l'historique pour toujours.</p></section></section><section class="chapter"><h3 id="solution-1-variables-d-environnement-au-runtime" data-toc="solution-1-variables-d-environnement-au-runtime">Solution 1 : Variables d'environnement au runtime</h3><p id="ufp2zr_443">La premi&egrave;re &eacute;tape : ne JAMAIS mettre de secrets dans l'image. Les passer au moment de l'ex&eacute;cution.</p><div class="code-block" data-lang="yaml">
+# docker-compose.yml (versionné)
+version: '3.8'
+services:
+  app:
+    image: mon-app:latest
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      # Les secrets viennent de variables d'environnement
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      API_KEY: ${API_KEY}
+</div><div class="code-block" data-lang="bash">
+# .env.local (NON versionné, dans .gitignore)
+DATABASE_PASSWORD=SuperSecret123!
+API_KEY=sk_live_abc123
+</div><div class="code-block" data-lang="bash">
+# Lancement avec les secrets
+docker-compose --env-file .env.local up -d
+</div><p id="ufp2zr_447">Avantages :</p><ul class="list _bullet" id="ufp2zr_448"><li class="list__item" id="ufp2zr_451"><p id="ufp2zr_454">Les secrets ne sont pas dans l'image</p></li><li class="list__item" id="ufp2zr_452"><p id="ufp2zr_455">Faciles &agrave; changer sans rebuild</p></li><li class="list__item" id="ufp2zr_453"><p id="ufp2zr_456">Diff&eacute;rents secrets par environnement</p></li></ul><p id="ufp2zr_449">Inconv&eacute;nients :</p><ul class="list _bullet" id="ufp2zr_450"><li class="list__item" id="ufp2zr_457"><p id="ufp2zr_460">Visibles dans <code class="code" id="ufp2zr_461">docker inspect</code></p></li><li class="list__item" id="ufp2zr_458"><p id="ufp2zr_462">Visibles dans les logs de d&eacute;marrage</p></li><li class="list__item" id="ufp2zr_459"><p id="ufp2zr_463">Accessibles aux processus enfants</p></li></ul></section><section class="chapter"><h3 id="solution-2-docker-secrets-swarm" data-toc="solution-2-docker-secrets-swarm">Solution 2 : Docker Secrets (Swarm)</h3><p id="ufp2zr_464">Docker Swarm offre un syst&egrave;me de gestion de secrets int&eacute;gr&eacute;. Les secrets sont chiffr&eacute;s au repos et en transit, et mont&eacute;s dans un filesystem en m&eacute;moire <code class="code" id="ufp2zr_468">/run/secrets/</code>.</p><section class="procedure-steps"><h3 id="ufp2zr_465" data-toc="ufp2zr_465">Utiliser Docker Secrets</h3><ol class="list _decimal"><li class="list__item" id="ufp2zr_469"><p id="ufp2zr_474">Initialiser un cluster Swarm :</p><div class="code-block" data-lang="bash">
+# Sur le manager node
+docker swarm init
+</div></li><li class="list__item" id="ufp2zr_470"><p id="ufp2zr_476">Cr&eacute;er les secrets :</p><div class="code-block" data-lang="bash">
+# Depuis un fichier
+docker secret create db_password ./db_password.txt
+
+# Depuis stdin
+echo &quot;SuperSecret123!&quot; | \
+  docker secret create db_password -
+
+# Vérifier
+docker secret ls
+</div></li><li class="list__item" id="ufp2zr_471"><p id="ufp2zr_478">Utiliser les secrets dans un service :</p><div class="code-block" data-lang="yaml">
+# docker-stack.yml
+version: '3.8'
+
+services:
+  app:
+    image: mon-app:latest
+    secrets:
+      - db_password
+      - api_key
+    environment:
+      # Chemin vers le secret monté
+      DATABASE_PASSWORD_FILE: /run/secrets/db_password
+      API_KEY_FILE: /run/secrets/api_key
+
+secrets:
+  db_password:
+    external: true
+  api_key:
+    external: true
+</div></li><li class="list__item" id="ufp2zr_472"><p id="ufp2zr_480">D&eacute;ployer la stack :</p><div class="code-block" data-lang="bash">
+docker stack deploy -c docker-stack.yml mon-app
+</div></li><li class="list__item" id="ufp2zr_473"><p id="ufp2zr_482">Lire les secrets dans l'application :</p><div class="code-block" data-lang="php">
+&lt;?php
+// src/Database.php
+
+class Database {
+    private string $password;
+    
+    public function __construct() {
+        // Lecture depuis le fichier de secret
+        $passwordFile = getenv('DATABASE_PASSWORD_FILE');
+        
+        if ($passwordFile &amp;&amp; file_exists($passwordFile)) {
+            // Le secret est dans /run/secrets/
+            $this-&gt;password = trim(
+                file_get_contents($passwordFile)
+            );
+        } else {
+            // Fallback pour dev local
+            $this-&gt;password = getenv('DATABASE_PASSWORD');
+        }
+    }
+}
+</div></li></ol></section><p id="ufp2zr_466">Avantages :</p><ul class="list _bullet" id="ufp2zr_467"><li class="list__item" id="ufp2zr_484"><p id="ufp2zr_489">Chiffrement au repos (dans le Raft store)</p></li><li class="list__item" id="ufp2zr_485"><p id="ufp2zr_490">Chiffrement en transit (TLS mutuel)</p></li><li class="list__item" id="ufp2zr_486"><p id="ufp2zr_491">Mont&eacute; en m&eacute;moire (tmpfs), jamais &eacute;crit sur disque</p></li><li class="list__item" id="ufp2zr_487"><p id="ufp2zr_492">Rotation facile des secrets</p></li><li class="list__item" id="ufp2zr_488"><p id="ufp2zr_493">Logs d'audit</p></li></ul></section><section class="chapter"><h3 id="solution-3-kubernetes-secrets" data-toc="solution-3-kubernetes-secrets">Solution 3 : Kubernetes Secrets</h3><p id="ufp2zr_494">Si vous utilisez Kubernetes au lieu de Swarm :</p><div class="code-block" data-lang="yaml">
+# secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secrets
+type: Opaque
+stringData:
+  database-password: SuperSecret123!
+  api-key: sk_live_abc123
+</div><div class="code-block" data-lang="yaml">
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mon-app
+spec:
+  template:
+    spec:
+      containers:
+      - name: app
+        image: mon-app:latest
+        env:
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: database-password
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: api-key
+</div><p id="ufp2zr_497">Ou monter comme fichier :</p><div class="code-block" data-lang="yaml">
+volumeMounts:
+- name: secrets
+  mountPath: &quot;/etc/secrets&quot;
+  readOnly: true
+
+volumes:
+- name: secrets
+  secret:
+    secretName: app-secrets
+</div></section><section class="chapter"><h3 id="solution-4-gestionnaires-de-secrets-externes" data-toc="solution-4-gestionnaires-de-secrets-externes">Solution 4 : Gestionnaires de secrets externes</h3><p id="ufp2zr_499">Pour une s&eacute;curit&eacute; maximale, utilisez un gestionnaire de secrets d&eacute;di&eacute; comme HashiCorp Vault, AWS Secrets Manager, ou Azure Key Vault.</p><section class="chapter"><h4 id="exemple-avec-hashicorp-vault" data-toc="exemple-avec-hashicorp-vault">Exemple avec HashiCorp Vault</h4><div class="tabs" id="ufp2zr_501" data-anchors="[ufp2zr_502,ufp2zr_503,ufp2zr_504]"><div class="tabs__content" data-gtm="tab" id="ufp2zr_502" data-title="Configuration Vault"><div class="code-block" data-lang="bash" data-title="Bash">
+# Lancer Vault en mode dev (pour tests)
+docker run -d --name=vault \
+  --cap-add=IPC_LOCK \
+  -e 'VAULT_DEV_ROOT_TOKEN_ID=mytoken' \
+  -p 8200:8200 \
+  vault:latest
+
+# Stocker des secrets
+export VAULT_ADDR='http://127.0.0.1:8200'
+export VAULT_TOKEN='mytoken'
+
+vault kv put secret/myapp \
+  database_password=&quot;SuperSecret123!&quot; \
+  api_key=&quot;sk_live_abc123&quot;
+</div></div><div class="tabs__content" data-gtm="tab" id="ufp2zr_503" data-title="Application PHP"><div class="code-block" data-lang="php" data-title="PHP">
+&lt;?php
+// src/VaultClient.php
+
+use GuzzleHttp\Client;
+
+class VaultClient {
+    private Client $http;
+    private string $token;
+    
+    public function __construct(
+        string $vaultAddr,
+        string $vaultToken
+    ) {
+        $this-&gt;http = new Client([
+            'base_uri' =&gt; $vaultAddr
+        ]);
+        $this-&gt;token = $vaultToken;
+    }
+    
+    public function getSecret(string $path): array {
+        $response = $this-&gt;http-&gt;get(
+            &quot;/v1/secret/data/{$path}&quot;,
+            [
+                'headers' =&gt; [
+                    'X-Vault-Token' =&gt; $this-&gt;token
+                ]
+            ]
+        );
+        
+        $data = json_decode(
+            $response-&gt;getBody(),
+            true
+        );
+        
+        return $data['data']['data'];
+    }
+}
+
+// Utilisation
+$vault = new VaultClient(
+    getenv('VAULT_ADDR'),
+    getenv('VAULT_TOKEN')  // Seulement le token, pas les secrets
+);
+
+$secrets = $vault-&gt;getSecret('myapp');
+$dbPassword = $secrets['database_password'];
+</div></div><div class="tabs__content" data-gtm="tab" id="ufp2zr_504" data-title="Sidecar Pattern"><p id="ufp2zr_507">Pour Kubernetes, utilisez le pattern &quot;sidecar&quot; avec Vault Agent :</p><div class="code-block" data-lang="yaml" data-title="yaml">
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mon-app
+spec:
+  template:
+    metadata:
+      annotations:
+        vault.hashicorp.com/agent-inject: &quot;true&quot;
+        vault.hashicorp.com/role: &quot;myapp&quot;
+        vault.hashicorp.com/agent-inject-secret-config: \
+          &quot;secret/data/myapp&quot;
+    spec:
+      containers:
+      - name: app
+        image: mon-app:latest
+        # Les secrets sont automatiquement injectés
+        # dans /vault/secrets/config
+</div><p id="ufp2zr_509">Le Vault Agent injecte automatiquement les secrets et les rafra&icirc;chit r&eacute;guli&egrave;rement.</p></div></div></section></section><section class="chapter"><h3 id="rotation-des-secrets" data-toc="rotation-des-secrets">Rotation des secrets</h3><p id="ufp2zr_510">Les secrets doivent &ecirc;tre chang&eacute;s r&eacute;guli&egrave;rement (rotation). Voici un script pour automatiser la rotation avec Docker Secrets :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# rotate-secret.sh
+
+SECRET_NAME=$1
+NEW_VALUE=$2
+
+if [ -z &quot;$SECRET_NAME&quot; ] || [ -z &quot;$NEW_VALUE&quot; ]; then
+    echo &quot;Usage: $0 &lt;secret_name&gt; &lt;new_value&gt;&quot;
+    exit 1
+fi
+
+# Créer un nouveau secret avec suffixe timestamp
+TIMESTAMP=$(date +%s)
+NEW_SECRET_NAME=&quot;${SECRET_NAME}_${TIMESTAMP}&quot;
+
+echo &quot;$NEW_VALUE&quot; | docker secret create &quot;$NEW_SECRET_NAME&quot; -
+
+# Obtenir la liste des services utilisant l'ancien secret
+SERVICES=$(docker service ls --format &quot;{{.Name}}&quot; | \
+  xargs -I {} docker service inspect {} --format \
+  '{{.Spec.Name}}:{{range .Spec.TaskTemplate.ContainerSpec.Secrets}}{{.SecretName}}{{end}}' | \
+  grep &quot;$SECRET_NAME&quot; | cut -d: -f1)
+
+# Mettre à jour chaque service
+for service in $SERVICES; do
+    echo &quot;Updating $service...&quot;
+    
+    # Retirer l'ancien secret et ajouter le nouveau
+    docker service update \
+        --secret-rm &quot;$SECRET_NAME&quot; \
+        --secret-add &quot;source=${NEW_SECRET_NAME},target=${SECRET_NAME}&quot; \
+        &quot;$service&quot;
+done
+
+echo &quot;Rotation complete. Old secret can be removed in 24h.&quot;
+echo &quot;docker secret rm $SECRET_NAME&quot;
+</div></section><section class="chapter"><h3 id="checklist-de-s-curit-des-secrets" data-toc="checklist-de-s-curit-des-secrets">Checklist de s&eacute;curit&eacute; des secrets</h3><aside class="prompt" data-type="tip" data-title="" id="ufp2zr_512"><p id="ufp2zr_514"><span class="control" id="ufp2zr_516">CHECKLIST</span></p><ul class="list _bullet" id="ufp2zr_515"><li class="list__item" id="ufp2zr_517"><p id="ufp2zr_527">[ ] Jamais de secrets dans le Dockerfile</p></li><li class="list__item" id="ufp2zr_518"><p id="ufp2zr_528">[ ] Jamais de secrets dans l'image</p></li><li class="list__item" id="ufp2zr_519"><p id="ufp2zr_529">[ ] .env dans .gitignore</p></li><li class="list__item" id="ufp2zr_520"><p id="ufp2zr_530">[ ] Utilisation de Docker Secrets ou &eacute;quivalent</p></li><li class="list__item" id="ufp2zr_521"><p id="ufp2zr_531">[ ] Secrets diff&eacute;rents par environnement</p></li><li class="list__item" id="ufp2zr_522"><p id="ufp2zr_532">[ ] Rotation r&eacute;guli&egrave;re des secrets (tous les 90 jours)</p></li><li class="list__item" id="ufp2zr_523"><p id="ufp2zr_533">[ ] Logs d'audit de l'acc&egrave;s aux secrets</p></li><li class="list__item" id="ufp2zr_524"><p id="ufp2zr_534">[ ] Chiffrement des secrets au repos</p></li><li class="list__item" id="ufp2zr_525"><p id="ufp2zr_535">[ ] Acc&egrave;s aux secrets limit&eacute; (principe de moindre privil&egrave;ge)</p></li><li class="list__item" id="ufp2zr_526"><p id="ufp2zr_536">[ ] Backup s&eacute;curis&eacute; des secrets</p></li></ul></aside></section></section><section class="chapter"><h2 id="11-5-runtime-security" data-toc="11-5-runtime-security">11.5 Runtime Security</h2><section class="chapter"><h3 id="l-analogie-de-la-ceinture-de-s-curit" data-toc="l-analogie-de-la-ceinture-de-s-curit">L'analogie de la ceinture de s&eacute;curit&eacute;</h3><p id="ufp2zr_545">Vous avez achet&eacute; une voiture ultra-s&eacute;curis&eacute;e : airbags, ABS, contr&ocirc;le de stabilit&eacute;. Mais si vous ne mettez pas votre ceinture de s&eacute;curit&eacute;, tout &ccedil;a ne sert &agrave; rien en cas d'accident.</p><p id="ufp2zr_546">La runtime security, c'est la ceinture de s&eacute;curit&eacute; de vos conteneurs. M&ecirc;me si votre image est parfaite, il faut ajouter des protections au moment de l'ex&eacute;cution pour limiter les d&eacute;g&acirc;ts en cas de compromission.</p></section><section class="chapter"><h3 id="apparmor-le-garde-du-corps-de-vos-conteneurs" data-toc="apparmor-le-garde-du-corps-de-vos-conteneurs">AppArmor : Le garde du corps de vos conteneurs</h3><p id="ufp2zr_547">AppArmor est un syst&egrave;me de contr&ocirc;le d'acc&egrave;s obligatoire (MAC - Mandatory Access Control) pour Linux. Il d&eacute;finit ce qu'un processus a le DROIT de faire.</p><p id="ufp2zr_548">Pensez &agrave; AppArmor comme un vigile &agrave; l'entr&eacute;e d'une bo&icirc;te de nuit : il a une liste pr&eacute;cise de ce qui est autoris&eacute; et de ce qui ne l'est pas. M&ecirc;me si quelqu'un essaie de forcer, le vigile ne le laissera pas passer.</p><section class="chapter"><h4 id="profil-apparmor-par-d-faut" data-toc="profil-apparmor-par-d-faut">Profil AppArmor par d&eacute;faut</h4><p id="ufp2zr_551">Docker applique automatiquement un profil AppArmor par d&eacute;faut (<code class="code" id="ufp2zr_555">docker-default</code>) qui bloque les actions dangereuses :</p><div class="code-block" data-lang="bash">
+# Vérifier le profil actif
+docker run --rm alpine cat /proc/self/attr/current
+# Output: docker-default (enforce)
+</div><p id="ufp2zr_553">Ce profil bloque notamment :</p><ul class="list _bullet" id="ufp2zr_554"><li class="list__item" id="ufp2zr_556"><p id="ufp2zr_560">Montage de filesystems</p></li><li class="list__item" id="ufp2zr_557"><p id="ufp2zr_561">Acc&egrave;s aux devices raw</p></li><li class="list__item" id="ufp2zr_558"><p id="ufp2zr_562">Modification de la configuration kernel</p></li><li class="list__item" id="ufp2zr_559"><p id="ufp2zr_563">Chargement de modules kernel</p></li></ul></section><section class="chapter"><h4 id="cr-er-un-profil-apparmor-personnalis" data-toc="cr-er-un-profil-apparmor-personnalis">Cr&eacute;er un profil AppArmor personnalis&eacute;</h4><p id="ufp2zr_564">Imaginons qu'on veut bloquer l'acc&egrave;s r&eacute;seau pour un conteneur de traitement de donn&eacute;es qui n'a pas besoin d'Internet :</p><div class="code-block" data-lang="bash">
+# /etc/apparmor.d/docker-no-network
+
+#include &lt;tunables/global&gt;
+
+profile docker-no-network flags=(attach_disconnected,mediate_deleted) {
+  #include &lt;abstractions/base&gt;
+  
+  # Blocage de tout le réseau
+  deny network inet,
+  deny network inet6,
+  
+  # Autoriser seulement les fichiers nécessaires
+  /app/** r,
+  /data/** rw,
+  /tmp/** rw,
+  
+  # Autoriser les libs système
+  /lib/** mr,
+  /usr/lib/** mr,
+  
+  # Blocage de tout le reste
+  /** r,
+}
+</div><p id="ufp2zr_566">Chargement et utilisation :</p><div class="code-block" data-lang="bash">
+# Charger le profil
+sudo apparmor_parser -r -W /etc/apparmor.d/docker-no-network
+
+# Lancer un conteneur avec ce profil
+docker run --rm \
+  --security-opt &quot;apparmor=docker-no-network&quot; \
+  mon-app:latest
+</div><p id="ufp2zr_568">Si l'application essaie de faire une requ&ecirc;te r&eacute;seau :</p><div class="code-block" data-lang="bash">
+# Depuis le conteneur
+curl https://example.com
+
+# Erreur: Permission denied (Blocked by AppArmor)
+</div></section></section><section class="chapter"><h3 id="selinux-l-alternative-apparmor" data-toc="selinux-l-alternative-apparmor">SELinux : L'alternative &agrave; AppArmor</h3><p id="ufp2zr_570">SELinux (Security-Enhanced Linux) est le syst&egrave;me &eacute;quivalent sur Red Hat, CentOS, et Fedora. Il fonctionne avec des &quot;contextes&quot; et des &quot;labels&quot;.</p><div class="code-block" data-lang="bash">
+# Vérifier le contexte SELinux d'un conteneur
+docker run --rm centos:7 cat /proc/self/attr/current
+# Output: system_u:system_r:svirt_lxc_net_t:s0:c123,c456
+</div><p id="ufp2zr_572">Le label <code class="code" id="ufp2zr_573">svirt_lxc_net_t</code> signifie que le conteneur a des permissions limit&eacute;es et ne peut pas acc&eacute;der aux fichiers de l'h&ocirc;te.</p></section><section class="chapter"><h3 id="seccomp-filtrage-des-appels-syst-me" data-toc="seccomp-filtrage-des-appels-syst-me">Seccomp : Filtrage des appels syst&egrave;me</h3><p id="ufp2zr_574">Seccomp (Secure Computing Mode) permet de filtrer les appels syst&egrave;me (syscalls) qu'un processus peut effectuer.</p><p id="ufp2zr_575">Un conteneur n'a g&eacute;n&eacute;ralement pas besoin de faire des appels comme <code class="code" id="ufp2zr_578">reboot()</code>, <code class="code" id="ufp2zr_579">swapon()</code>, ou <code class="code" id="ufp2zr_580">mount()</code>. Seccomp permet de les bloquer.</p><section class="chapter"><h4 id="profil-seccomp-par-d-faut" data-toc="profil-seccomp-par-d-faut">Profil Seccomp par d&eacute;faut</h4><p id="ufp2zr_581">Docker applique un profil seccomp par d&eacute;faut qui bloque environ 50 syscalls dangereux sur les 300+ disponibles.</p><div class="code-block" data-lang="bash">
+# Lancer sans seccomp (DANGEREUX, pour tests seulement)
+docker run --rm --security-opt seccomp=unconfined alpine
+
+# Avec le profil par défaut (recommandé)
+docker run --rm alpine
+</div></section><section class="chapter"><h4 id="cr-er-un-profil-seccomp-personnalis" data-toc="cr-er-un-profil-seccomp-personnalis">Cr&eacute;er un profil Seccomp personnalis&eacute;</h4><div class="code-block" data-lang="json">
+{
+  &quot;defaultAction&quot;: &quot;SCMP_ACT_ERRNO&quot;,
+  &quot;architectures&quot;: [
+    &quot;SCMP_ARCH_X86_64&quot;,
+    &quot;SCMP_ARCH_X86&quot;
+  ],
+  &quot;syscalls&quot;: [
+    {
+      &quot;names&quot;: [
+        &quot;read&quot;,
+        &quot;write&quot;,
+        &quot;open&quot;,
+        &quot;close&quot;,
+        &quot;stat&quot;,
+        &quot;fstat&quot;,
+        &quot;lstat&quot;,
+        &quot;poll&quot;,
+        &quot;lseek&quot;,
+        &quot;mmap&quot;,
+        &quot;mprotect&quot;,
+        &quot;munmap&quot;,
+        &quot;brk&quot;,
+        &quot;rt_sigaction&quot;,
+        &quot;rt_sigprocmask&quot;,
+        &quot;access&quot;,
+        &quot;exit&quot;,
+        &quot;exit_group&quot;
+      ],
+      &quot;action&quot;: &quot;SCMP_ACT_ALLOW&quot;
+    }
+  ]
+}
+</div><p id="ufp2zr_584">Ce profil bloque TOUS les appels syst&egrave;me sauf ceux explicitement autoris&eacute;s (whitelist).</p><p id="ufp2zr_585">Utilisation :</p><div class="code-block" data-lang="bash">
+docker run --rm \
+  --security-opt seccomp=./seccomp-profile.json \
+  mon-app:latest
+</div></section></section><section class="chapter"><h3 id="linux-capabilities-le-juste-n-cessaire" data-toc="linux-capabilities-le-juste-n-cessaire">Linux Capabilities : Le juste n&eacute;cessaire</h3><p id="ufp2zr_587">Les Linux Capabilities permettent de donner des privil&egrave;ges sp&eacute;cifiques sans donner root complet.</p><p id="ufp2zr_588">Par d&eacute;faut, Docker DROP la majorit&eacute; des capabilities dangereuses :</p><div class="code-block" data-lang="yaml">
+# Capabilities droppées par défaut
+CAP_SYS_MODULE      # Charger modules kernel
+CAP_SYS_RAWIO       # Accès raw aux devices
+CAP_SYS_PTRACE      # Debugger autres processus
+CAP_SYS_ADMIN       # Administration système
+CAP_NET_ADMIN       # Administration réseau
+# ... et beaucoup d'autres
+</div><section class="chapter"><h4 id="exemple-application-qui-doit-binder-sur-port-80" data-toc="exemple-application-qui-doit-binder-sur-port-80">Exemple : Application qui doit binder sur port 80</h4><div class="code-block" data-lang="bash">
+# Sans capability: ERREUR (port &lt; 1024 réservé à root)
+docker run --rm -p 80:80 --user 1001:1001 nginx
+# Error: bind() to 0.0.0.0:80 failed: Permission denied
+
+# Avec la capability CAP_NET_BIND_SERVICE: OK
+docker run --rm -p 80:80 \
+  --user 1001:1001 \
+  --cap-add=CAP_NET_BIND_SERVICE \
+  nginx
+</div><aside class="prompt" data-type="warning" data-title="" id="ufp2zr_592"><p id="ufp2zr_593"><span class="control" id="ufp2zr_595">IMPORTANT</span></p><p id="ufp2zr_594">Donnez seulement les capabilities strictement n&eacute;cessaires. Chaque capability est un point d'entr&eacute;e potentiel pour un attaquant.</p></aside></section></section><section class="chapter"><h3 id="read-only-filesystem" data-toc="read-only-filesystem">Read-Only Filesystem</h3><p id="ufp2zr_596">Rendre le filesystem read-only (lecture seule) emp&ecirc;che un attaquant de modifier des fichiers ou d'installer des outils.</p><div class="code-block" data-lang="bash">
+# Conteneur en lecture seule
+docker run --rm \
+  --read-only \
+  --tmpfs /tmp \
+  mon-app:latest
+</div><p id="ufp2zr_598">Si l'application a besoin d'&eacute;crire, utilisez <code class="code" id="ufp2zr_600">tmpfs</code> pour les zones temporaires :</p><div class="code-block" data-lang="yaml">
+# docker-compose.yml
+version: '3.8'
+services:
+  app:
+    image: mon-app:latest
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run
+      - /var/cache
+</div></section><section class="chapter"><h3 id="resource-limits-viter-le-dos" data-toc="resource-limits-viter-le-dos">Resource Limits : &Eacute;viter le DoS</h3><p id="ufp2zr_601">Limitez les ressources pour &eacute;viter qu'un conteneur compromis n'&eacute;puise toutes les ressources de l'h&ocirc;te.</p><div class="code-block" data-lang="yaml">
+# docker-compose.yml
+version: '3.8'
+services:
+  app:
+    image: mon-app:latest
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'        # Max 50% d'un CPU
+          memory: 512M        # Max 512 MB RAM
+        reservations:
+          cpus: '0.25'        # Minimum garanti
+          memory: 256M
+    ulimits:
+      nproc: 65535          # Max processes
+      nofile:               # Max file descriptors
+        soft: 20000
+        hard: 40000
+</div><p id="ufp2zr_603">Test de d&eacute;passement :</p><div class="code-block" data-lang="bash">
+# Fork bomb (DANGEREUX, ne pas faire en prod)
+docker run --rm alpine sh -c ':(){ :|:&amp; };:'
+
+# Avec les limits: le conteneur crash sans affecter l'hôte
+docker run --rm \
+  --ulimit nproc=100 \
+  alpine sh -c ':(){ :|:&amp; };:'
+</div></section><section class="chapter"><h3 id="template-de-s-curit-runtime-compl-te" data-toc="template-de-s-curit-runtime-compl-te">Template de s&eacute;curit&eacute; runtime compl&egrave;te</h3><div class="code-block" data-lang="yaml">
+# docker-compose.prod.yml - Configuration sécurisée
+version: '3.8'
+
+services:
+  app:
+    image: mon-app:latest
+    
+    # Utilisateur non-root
+    user: &quot;1001:1001&quot;
+    
+    # Filesystem read-only avec tmpfs
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+      - /var/cache:mode=0755
+    
+    # Security options
+    security_opt:
+      - no-new-privileges:true     # Pas d'escalade
+      - apparmor=docker-default    # AppArmor actif
+      - seccomp=default            # Seccomp actif
+    
+    # Drop toutes capabilities, add seulement nécessaires
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE  # Si besoin port &lt; 1024
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+          pids: 100
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;curl&quot;, &quot;-f&quot;, &quot;http://localhost/health&quot;]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+</div></section></section><section class="chapter"><h2 id="11-6-int-gration-dans-le-pipeline-ci-cd" data-toc="11-6-int-gration-dans-le-pipeline-ci-cd">11.6 Int&eacute;gration dans le Pipeline CI/CD</h2><section class="chapter"><h3 id="l-analogie-du-contr-le-qualit-en-usine" data-toc="l-analogie-du-contr-le-qualit-en-usine">L'analogie du contr&ocirc;le qualit&eacute; en usine</h3><p id="ufp2zr_612">Dans une usine automobile, il y a des contr&ocirc;les qualit&eacute; &agrave; plusieurs &eacute;tapes :</p><ol class="list _decimal" id="ufp2zr_613" type="1"><li class="list__item" id="ufp2zr_615"><p id="ufp2zr_619">V&eacute;rification des mati&egrave;res premi&egrave;res &agrave; r&eacute;ception</p></li><li class="list__item" id="ufp2zr_616"><p id="ufp2zr_620">Contr&ocirc;le pendant la fabrication</p></li><li class="list__item" id="ufp2zr_617"><p id="ufp2zr_621">Test final avant livraison</p></li><li class="list__item" id="ufp2zr_618"><p id="ufp2zr_622">Rappel si d&eacute;faut d&eacute;couvert apr&egrave;s vente</p></li></ol><p id="ufp2zr_614">Pour vos conteneurs, c'est pareil : la s&eacute;curit&eacute; doit &ecirc;tre v&eacute;rifi&eacute;e &agrave; chaque &eacute;tape du pipeline.</p></section><section class="chapter"><h3 id="architecture-du-pipeline-s-curis" data-toc="architecture-du-pipeline-s-curis">Architecture du pipeline s&eacute;curis&eacute;</h3><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 2450.828125 207"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="2450.828125" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M162.859,88L167.026,88C171.193,88,179.526,88,185.776,88C192.026,88,196.193,88,199.693,88C203.193,88,206.026,88,207.443,88L208.859,88"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M356.875,88L361.042,88C365.208,88,373.542,88,379.792,88C386.042,88,390.208,88,393.708,88C397.208,88,400.042,88,401.458,88L402.875,88"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M550.969,88L555.135,88C559.302,88,567.635,88,573.885,88C580.135,88,584.302,88,587.802,88C591.302,88,594.135,88,595.552,88L596.969,88"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M732.547,107.311L739.184,109.259C745.82,111.208,759.094,115.104,769.049,117.052C779.004,119,785.641,119,791.611,119C797.581,119,802.884,119,805.536,119L808.188,119"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_Z_4" d="M708.691,61L719.304,54.167C729.916,47.333,751.142,33.667,781.339,26.833C811.536,20,850.706,20,889.875,20C929.044,20,968.214,20,1005.861,20C1043.508,20,1079.633,20,1113.288,20C1146.943,20,1178.128,20,1210.594,20C1243.06,20,1276.807,20,1312.737,20C1348.667,20,1386.779,20,1425.884,20C1464.99,20,1505.089,20,1543.005,20C1580.922,20,1616.656,20,1649.181,20C1681.706,20,1711.021,20,1742.806,20C1774.591,20,1808.846,20,1831.893,21.473C1854.94,22.946,1866.779,25.892,1877.97,28.676C1889.162,31.461,1899.707,34.085,1904.979,35.397L1910.251,36.709"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_5" d="M967.563,139.495L974.199,141.246C980.836,142.997,994.109,146.498,1004.064,148.249C1014.02,150,1020.656,150,1026.626,150C1032.596,150,1037.9,150,1040.551,150L1043.203,150"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_Z_6" d="M950.889,92L960.304,87.833C969.72,83.667,988.551,75.333,1016.03,71.167C1043.508,67,1079.633,67,1113.288,67C1146.943,67,1178.128,67,1210.594,67C1243.06,67,1276.807,67,1312.737,67C1348.667,67,1386.779,67,1425.884,67C1464.99,67,1505.089,67,1543.005,67C1580.922,67,1616.656,67,1649.181,67C1681.706,67,1711.021,67,1742.806,67C1774.591,67,1808.846,67,1831.893,66.31C1854.94,65.619,1866.779,64.238,1877.955,62.935C1889.131,61.631,1899.646,60.405,1904.903,59.792L1910.16,59.178"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_G_7" d="M1184.313,150L1188.479,150C1192.646,150,1200.979,150,1207.229,150C1213.479,150,1217.646,150,1221.146,150C1224.646,150,1227.479,150,1228.896,150L1230.313,150"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_G_H_8" d="M1386.797,150L1393.146,150C1399.495,150,1412.193,150,1421.716,150C1431.24,150,1437.589,150,1443.271,150C1448.953,150,1453.969,150,1456.477,150L1458.984,150"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_H_I_9" d="M1627.391,150L1631.557,150C1635.724,150,1644.057,150,1650.307,150C1656.557,150,1660.724,150,1664.224,150C1667.724,150,1670.557,150,1671.974,150L1673.391,150"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_J_10" d="M1803.281,163.475L1809.918,164.896C1816.555,166.317,1829.828,169.158,1839.783,170.579C1849.738,172,1856.375,172,1862.345,172C1868.315,172,1873.618,172,1876.27,172L1878.922,172"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_Z_11" d="M1803.281,127.95L1809.918,125.625C1816.555,123.3,1829.828,118.65,1842.515,113.408C1855.201,108.167,1867.301,102.333,1878.8,96.79C1890.299,91.246,1901.198,85.991,1906.647,83.364L1912.096,80.737"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_J_K_12" d="M2060.484,172L2064.651,172C2068.818,172,2077.151,172,2083.401,172C2089.651,172,2093.818,172,2097.318,172C2100.818,172,2103.651,172,2105.068,172L2106.484,172"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_K_L_13" d="M2256.859,172L2261.026,172C2265.193,172,2273.526,172,2279.776,172C2286.026,172,2290.193,172,2293.693,172C2297.193,172,2300.026,172,2301.443,172L2302.859,172"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(772.3671875, 119)" class="edgeLabel"><g transform="translate(-14.8203125, -12)" class="label"><foreignObject height="24" width="29.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Pass</p></span></div></foreignObject></g></g><g transform="translate(1310.5546875, 20)" class="edgeLabel"><g transform="translate(-13.09375, -12)" class="label"><foreignObject height="24" width="26.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Fail</p></span></div></foreignObject></g></g><g transform="translate(1007.3828125, 150)" class="edgeLabel"><g transform="translate(-14.8203125, -12)" class="label"><foreignObject height="24" width="29.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Pass</p></span></div></foreignObject></g></g><g transform="translate(1424.890625, 67)" class="edgeLabel"><g transform="translate(-13.09375, -12)" class="label"><foreignObject height="24" width="26.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Fail</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(1843.1015625, 172)" class="edgeLabel"><g transform="translate(-14.8203125, -12)" class="label"><foreignObject height="24" width="29.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Pass</p></span></div></foreignObject></g></g><g transform="translate(1843.1015625, 114)" class="edgeLabel"><g transform="translate(-13.09375, -12)" class="label"><foreignObject height="24" width="26.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Fail</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(85.4296875, 88)" id="flowchart-A-14928" class="node default"><rect height="54" width="154.859375" y="-27" x="-77.4296875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-47.4296875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="94.859375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Code commit</p></span></div></foreignObject></g></g><g transform="translate(284.8671875, 88)" id="flowchart-B-14929" class="node default"><rect height="54" width="144.015625" y="-27" x="-72.0078125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-42.0078125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="84.015625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Lint &amp; Tests</p></span></div></foreignObject></g></g><g transform="translate(478.921875, 88)" id="flowchart-C-14931" class="node default"><rect height="54" width="144.09375" y="-27" x="-72.046875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-42.046875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="84.09375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Build image</p></span></div></foreignObject></g></g><g transform="translate(666.7578125, 88)" id="flowchart-D-14933" class="node default"><rect height="54" width="131.578125" y="-27" x="-65.7890625" data-et="node" data-id="abc" style="fill:#f90 !important" class="basic label-container"></rect><g transform="translate(-35.7890625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="71.578125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Scan Trivy</p></span></div></foreignObject></g></g><g transform="translate(889.875, 119)" id="flowchart-E-14935" class="node default"><rect height="54" width="155.375" y="-27" x="-77.6875" data-et="node" data-id="abc" style="fill:#f90 !important" class="basic label-container"></rect><g transform="translate(-47.6875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="95.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Scan Anchore</p></span></div></foreignObject></g></g><g transform="translate(1971.703125, 52)" id="flowchart-Z-14937" class="node default"><rect height="54" width="115.140625" y="-27" x="-57.5703125" data-et="node" data-id="abc" style="fill:#f00 !important" class="basic label-container"></rect><g transform="translate(-27.5703125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="55.140625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Bloquer</p></span></div></foreignObject></g></g><g transform="translate(1115.7578125, 150)" id="flowchart-F-14939" class="node default"><rect height="54" width="137.109375" y="-27" x="-68.5546875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-38.5546875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="77.109375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Sign image</p></span></div></foreignObject></g></g><g transform="translate(1310.5546875, 150)" id="flowchart-G-14943" class="node default"><rect height="54" width="152.484375" y="-27" x="-76.2421875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-46.2421875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="92.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Push registry</p></span></div></foreignObject></g></g><g transform="translate(1545.1875, 150)" id="flowchart-H-14945" class="node default"><rect height="54" width="164.40625" y="-27" x="-82.203125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-52.203125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="104.40625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Deploy staging</p></span></div></foreignObject></g></g><g transform="translate(1740.3359375, 150)" id="flowchart-I-14947" class="node default"><rect height="54" width="125.890625" y="-27" x="-62.9453125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-32.9453125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="65.890625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Tests E2E</p></span></div></foreignObject></g></g><g transform="translate(1971.703125, 172)" id="flowchart-J-14949" class="node default"><rect height="54" width="177.5625" y="-27" x="-88.78125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-58.78125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="117.5625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Manual approval</p></span></div></foreignObject></g></g><g transform="translate(2183.671875, 172)" id="flowchart-K-14953" class="node default"><rect height="54" width="146.375" y="-27" x="-73.1875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-43.1875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="86.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Deploy prod</p></span></div></foreignObject></g></g><g transform="translate(2374.84375, 172)" id="flowchart-L-14955" class="node default"><rect height="54" width="135.96875" y="-27" x="-67.984375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-37.984375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="75.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Monitoring</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h3 id="github-actions-pipeline-complet" data-toc="github-actions-pipeline-complet">GitHub Actions : Pipeline complet</h3><p id="ufp2zr_624">Voici un workflow GitHub Actions qui impl&eacute;mente toutes les bonnes pratiques de s&eacute;curit&eacute; :</p><div class="code-block" data-lang="yaml">
+# .github/workflows/security-pipeline.yml
+name: Security Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  IMAGE_NAME: mon-app
+  REGISTRY: ghcr.io
+
+jobs:
+  # ========================================
+  # Job 1: Lint et analyse statique
+  # ========================================
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Lint du Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
+          failure-threshold: warning
+  
+  # ========================================
+  # Job 2: Build de l'image
+  # ========================================
+  build:
+    needs: lint
+    runs-on: ubuntu-latest
+    outputs:
+      image-digest: ${{ steps.build.outputs.digest }}
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      
+      - name: Login au registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v4
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=sha,prefix={{branch}}-
+      
+      - name: Build et push
+        id: build
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
+
+  # ========================================
+  # Job 3: Scan de vulnérabilités
+  # ========================================
+  security-scan:
+    needs: build
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH'
+      
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: 'trivy-results.sarif'
+      
+      - name: Fail sur vulnérabilités critiques
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL'
+          ignore-unfixed: true
+  
+  # ========================================
+  # Job 4: Scan de configuration
+  # ========================================
+  config-scan:
+    needs: build
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Run Trivy config scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'config'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-config.sarif'
+      
+      - name: Upload config scan results
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: 'trivy-config.sarif'
+  
+  # ========================================
+  # Job 5: Scan des secrets
+  # ========================================
+  secret-scan:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # Full history
+      
+      - name: Gitleaks scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  
+  # ========================================
+  # Job 6: Tests de sécurité runtime
+  # ========================================
+  runtime-tests:
+    needs: [build, security-scan]
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Login au registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Test filesystem read-only
+        run: |
+          IMAGE=&quot;${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}&quot;
+          
+          # Démarrer avec read-only
+          docker run -d --name test \
+            --read-only \
+            --tmpfs /tmp \
+            $IMAGE
+          
+          # Vérifier qu'on ne peut pas écrire
+          if docker exec test touch /test.txt 2&gt;/dev/null; then
+            echo &quot;FAIL: Filesystem should be read-only&quot;
+            exit 1
+          fi
+          
+          echo &quot;PASS: Filesystem is read-only&quot;
+          docker stop test
+      
+      - name: Test user non-root
+        run: |
+          IMAGE=&quot;${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}&quot;
+          
+          # Vérifier que le processus ne tourne pas en root
+          USER_ID=$(docker run --rm $IMAGE id -u)
+          
+          if [ &quot;$USER_ID&quot; = &quot;0&quot; ]; then
+            echo &quot;FAIL: Container running as root&quot;
+            exit 1
+          fi
+          
+          echo &quot;PASS: Container running as user $USER_ID&quot;
+  
+  # ========================================
+  # Job 7: Signature de l'image
+  # ========================================
+  sign:
+    needs: [security-scan, runtime-tests]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      packages: write
+    
+    steps:
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v3
+      
+      - name: Login au registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Sign image
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
+        run: |
+          cosign sign --yes $IMAGE
+  
+  # ========================================
+  # Job 8: Déploiement (seulement si main)
+  # ========================================
+  deploy:
+    needs: sign
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      # ... Étapes de déploiement ...
+</div></section><section class="chapter"><h3 id="monitoring-continu-des-images-en-production" data-toc="monitoring-continu-des-images-en-production">Monitoring continu des images en production</h3><p id="ufp2zr_626">Une fois d&eacute;ploy&eacute;es, les images doivent &ecirc;tre scann&eacute;es r&eacute;guli&egrave;rement car de nouvelles vuln&eacute;rabilit&eacute;s sont d&eacute;couvertes chaque jour.</p><div class="code-block" data-lang="yaml">
+# .github/workflows/continuous-scan.yml
+name: Continuous Security Scan
+
+on:
+  schedule:
+    # Tous les jours à 2h du matin
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  scan-production:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        image:
+          - 'mon-app-api:v1.5.3'
+          - 'mon-app-web:v2.1.0'
+          - 'mon-app-worker:v1.8.2'
+    
+    steps:
+      - name: Scan ${{ matrix.image }}
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'ghcr.io/${{ github.repository }}/${{ matrix.image }}'
+          format: 'json'
+          output: 'scan-${{ matrix.image }}.json'
+          severity: 'CRITICAL,HIGH'
+      
+      - name: Analyse des résultats
+        run: |
+          CRITICAL=$(jq '[.Results[].Vulnerabilities[] | select(.Severity==&quot;CRITICAL&quot;)] | length' scan-${{ matrix.image }}.json)
+          HIGH=$(jq '[.Results[].Vulnerabilities[] | select(.Severity==&quot;HIGH&quot;)] | length' scan-${{ matrix.image }}.json)
+          
+          echo &quot;Image: ${{ matrix.image }}&quot;
+          echo &quot;CRITICAL: $CRITICAL&quot;
+          echo &quot;HIGH: $HIGH&quot;
+          
+          if [ $CRITICAL -gt 0 ]; then
+            echo &quot;::error::$CRITICAL CRITICAL vulnerabilities found in ${{ matrix.image }}&quot;
+          fi
+      
+      - name: Notification Slack
+        if: failure()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          text: 'Vulnerabilités critiques détectées dans ${{ matrix.image }}'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+</div></section><section class="chapter"><h3 id="dashboard-de-s-curit" data-toc="dashboard-de-s-curit">Dashboard de s&eacute;curit&eacute;</h3><p id="ufp2zr_628">Cr&eacute;ez un dashboard qui affiche l'&eacute;tat de s&eacute;curit&eacute; de toutes vos images :</p><div class="code-block" data-lang="bash">
+#!/bin/bash
+# security-dashboard.sh
+
+# Génère un rapport HTML
+
+cat &gt; security-report.html &lt;&lt;'EOF'
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Security Dashboard&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial; margin: 20px; }
+        .critical { background-color: #f00; color: white; }
+        .high { background-color: #f90; }
+        .ok { background-color: #0f0; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Security Dashboard&lt;/h1&gt;
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Image&lt;/th&gt;
+            &lt;th&gt;Critical&lt;/th&gt;
+            &lt;th&gt;High&lt;/th&gt;
+            &lt;th&gt;Medium&lt;/th&gt;
+            &lt;th&gt;Last Scan&lt;/th&gt;
+        &lt;/tr&gt;
+EOF
+
+# Scan de chaque image
+for image in &quot;mon-app-api:v1.5.3&quot; &quot;mon-app-web:v2.1.0&quot;; do
+    trivy image --format json &quot;$image&quot; &gt; /tmp/scan.json
+    
+    CRITICAL=$(jq '[.Results[].Vulnerabilities[] | select(.Severity==&quot;CRITICAL&quot;)] | length' /tmp/scan.json)
+    HIGH=$(jq '[.Results[].Vulnerabilities[] | select(.Severity==&quot;HIGH&quot;)] | length' /tmp/scan.json)
+    MEDIUM=$(jq '[.Results[].Vulnerabilities[] | select(.Severity==&quot;MEDIUM&quot;)] | length' /tmp/scan.json)
+    
+    CLASS=&quot;ok&quot;
+    if [ $CRITICAL -gt 0 ]; then CLASS=&quot;critical&quot;; fi
+    if [ $HIGH -gt 5 ]; then CLASS=&quot;high&quot;; fi
+    
+    cat &gt;&gt; security-report.html &lt;&lt;EOF
+        &lt;tr class=&quot;$CLASS&quot;&gt;
+            &lt;td&gt;$image&lt;/td&gt;
+            &lt;td&gt;$CRITICAL&lt;/td&gt;
+            &lt;td&gt;$HIGH&lt;/td&gt;
+            &lt;td&gt;$MEDIUM&lt;/td&gt;
+            &lt;td&gt;$(date)&lt;/td&gt;
+        &lt;/tr&gt;
+EOF
+done
+
+cat &gt;&gt; security-report.html &lt;&lt;'EOF'
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+EOF
+
+echo &quot;Report generated: security-report.html&quot;
+</div></section></section><section class="chapter"><h2 id="conclusion-la-s-curit-comme-culture" data-toc="conclusion-la-s-curit-comme-culture">Conclusion : La s&eacute;curit&eacute; comme culture</h2><p id="ufp2zr_631">La s&eacute;curit&eacute; des conteneurs n'est pas un produit qu'on ach&egrave;te ou une case qu'on coche. C'est une <span class="control" id="ufp2zr_634">culture</span>, une <span class="control" id="ufp2zr_635">discipline</span>, une <span class="control" id="ufp2zr_636">vigilance de tous les instants</span>.</p><section class="chapter"><h3 id="ce-que-nous-avons-appris" data-toc="ce-que-nous-avons-appris">Ce que nous avons appris</h3><p id="ufp2zr_637">Dans ce module, nous avons couvert :</p><ol class="list _decimal" id="ufp2zr_638" type="1"><li class="list__item" id="ufp2zr_639"><p id="ufp2zr_645"><span class="control" id="ufp2zr_646">Les vuln&eacute;rabilit&eacute;s</span>: Comprendre la surface d'attaque et les vecteurs d'attaque sp&eacute;cifiques aux conteneurs</p></li><li class="list__item" id="ufp2zr_640"><p id="ufp2zr_647"><span class="control" id="ufp2zr_648">Le scanning</span>: Utiliser Trivy pour d&eacute;tecter automatiquement les CVEs dans les images et les configurations</p></li><li class="list__item" id="ufp2zr_641"><p id="ufp2zr_649"><span class="control" id="ufp2zr_650">Les bonnes pratiques</span>: Construire des images minimales, s&eacute;curis&eacute;es, avec multi-stage builds et utilisateurs non-root</p></li><li class="list__item" id="ufp2zr_642"><p id="ufp2zr_651"><span class="control" id="ufp2zr_652">La gestion des secrets</span>: Ne jamais hardcoder, utiliser Docker Secrets ou des gestionnaires externes comme Vault</p></li><li class="list__item" id="ufp2zr_643"><p id="ufp2zr_653"><span class="control" id="ufp2zr_654">La s&eacute;curit&eacute; runtime</span>: AppArmor, SELinux, seccomp, capabilities, read-only filesystems, resource limits</p></li><li class="list__item" id="ufp2zr_644"><p id="ufp2zr_655"><span class="control" id="ufp2zr_656">L'int&eacute;gration CI/CD</span>: Automatiser les scans et bloquer les d&eacute;ploiements d'images vuln&eacute;rables</p></li></ol></section><section class="chapter"><h3 id="les-principes-retenir" data-toc="les-principes-retenir">Les principes &agrave; retenir</h3><aside class="prompt" data-type="tip" data-title="" id="ufp2zr_657"><p id="ufp2zr_660"><span class="control" id="ufp2zr_662">LES 10 COMMANDEMENTS DE LA S&Eacute;CURIT&Eacute; DES CONTENEURS</span></p><ol class="list _decimal" id="ufp2zr_661" type="1"><li class="list__item" id="ufp2zr_663"><p id="ufp2zr_673">Tu utiliseras des images minimales (Alpine, Distroless)</p></li><li class="list__item" id="ufp2zr_664"><p id="ufp2zr_674">Tu ne laisseras jamais de secrets dans l'image</p></li><li class="list__item" id="ufp2zr_665"><p id="ufp2zr_675">Tu n'ex&eacute;cuteras jamais en tant que root</p></li><li class="list__item" id="ufp2zr_666"><p id="ufp2zr_676">Tu scanneras chaque image avant d&eacute;ploiement</p></li><li class="list__item" id="ufp2zr_667"><p id="ufp2zr_677">Tu appliqueras le principe de moindre privil&egrave;ge</p></li><li class="list__item" id="ufp2zr_668"><p id="ufp2zr_678">Tu limiteras les ressources (CPU, RAM, PID)</p></li><li class="list__item" id="ufp2zr_669"><p id="ufp2zr_679">Tu maintiendras tes images &agrave; jour</p></li><li class="list__item" id="ufp2zr_670"><p id="ufp2zr_680">Tu utiliseras des filesystems read-only quand possible</p></li><li class="list__item" id="ufp2zr_671"><p id="ufp2zr_681">Tu isoleras tes conteneurs au niveau r&eacute;seau</p></li><li class="list__item" id="ufp2zr_672"><p id="ufp2zr_682">Tu monitoreras continuellement tes images en production</p></li></ol></aside><p id="ufp2zr_658">La s&eacute;curit&eacute; est un voyage, pas une destination. Chaque jour apporte de nouvelles vuln&eacute;rabilit&eacute;s, de nouvelles techniques d'attaque, mais aussi de nouveaux outils de d&eacute;fense. Restez curieux, restez vigilants, et surtout : partagez vos connaissances avec votre &eacute;quipe.</p></section></section><section class="chapter"><h2 id="questions-techniques-pour-l-examen-cda" data-toc="questions-techniques-pour-l-examen-cda">Questions techniques pour l'examen CDA</h2><section class="chapter"><h3 id="question-1-surface-d-attaque" data-toc="question-1-surface-d-attaque">Question 1 : Surface d'attaque</h3><p id="ufp2zr_698"><span class="control" id="ufp2zr_702">Q</span>: Qu'est-ce que la &quot;surface d'attaque&quot; d'un conteneur et comment la r&eacute;duire ?</p><p id="ufp2zr_699"><span class="control" id="ufp2zr_703">R</span>: La surface d'attaque est l'ensemble des points par lesquels un attaquant pourrait p&eacute;n&eacute;trer dans le syst&egrave;me. Pour un conteneur, cela inclut : l'image de base et ses packages, les d&eacute;pendances applicatives, les ports expos&eacute;s, les volumes mont&eacute;s, les variables d'environnement, et les privil&egrave;ges du processus.</p><p id="ufp2zr_700">Pour la r&eacute;duire :</p><ol class="list _decimal" id="ufp2zr_701" type="1"><li class="list__item" id="ufp2zr_704"><p id="ufp2zr_711">Utiliser des images minimales (Alpine au lieu d'Ubuntu)</p></li><li class="list__item" id="ufp2zr_705"><p id="ufp2zr_712">Multi-stage builds pour exclure les outils de d&eacute;veloppement</p></li><li class="list__item" id="ufp2zr_706"><p id="ufp2zr_713">Supprimer les packages inutiles</p></li><li class="list__item" id="ufp2zr_707"><p id="ufp2zr_714">N'exposer que les ports strictement n&eacute;cessaires</p></li><li class="list__item" id="ufp2zr_708"><p id="ufp2zr_715">Limiter les volumes mont&eacute;s</p></li><li class="list__item" id="ufp2zr_709"><p id="ufp2zr_716">Ex&eacute;cuter en tant qu'utilisateur non-root</p></li><li class="list__item" id="ufp2zr_710"><p id="ufp2zr_717">Appliquer le principe de moindre privil&egrave;ge (capabilities, seccomp)</p></li></ol></section><section class="chapter"><h3 id="question-2-cve-et-cvss" data-toc="question-2-cve-et-cvss">Question 2 : CVE et CVSS</h3><p id="ufp2zr_718"><span class="control" id="ufp2zr_723">Q</span>: Qu'est-ce qu'une CVE et comment interpr&eacute;ter un score CVSS ?</p><p id="ufp2zr_719"><span class="control" id="ufp2zr_724">R</span>: Une CVE (Common Vulnerabilities and Exposures) est un identifiant unique pour une vuln&eacute;rabilit&eacute; de s&eacute;curit&eacute; connue publiquement. Le score CVSS (Common Vulnerability Scoring System) mesure la s&eacute;v&eacute;rit&eacute; de 0.0 &agrave; 10.0 :</p><ul class="list _bullet" id="ufp2zr_720"><li class="list__item" id="ufp2zr_725"><p id="ufp2zr_729">0.0-3.9 : LOW</p></li><li class="list__item" id="ufp2zr_726"><p id="ufp2zr_730">4.0-6.9 : MEDIUM</p></li><li class="list__item" id="ufp2zr_727"><p id="ufp2zr_731">7.0-8.9 : HIGH</p></li><li class="list__item" id="ufp2zr_728"><p id="ufp2zr_732">9.0-10.0 : CRITICAL</p></li></ul><p id="ufp2zr_721">Le score prend en compte plusieurs facteurs : vecteur d'attaque (r&eacute;seau/local), complexit&eacute;, privil&egrave;ges requis, interaction utilisateur, et impact (confidentialit&eacute;/int&eacute;grit&eacute;/disponibilit&eacute;).</p><p id="ufp2zr_722">Une CVE critique avec un score de 9.8 signifie g&eacute;n&eacute;ralement : exploitable &agrave; distance, sans authentification, avec impact total.</p></section><section class="chapter"><h3 id="question-3-trivy-vs-autres-scanners" data-toc="question-3-trivy-vs-autres-scanners">Question 3 : Trivy vs autres scanners</h3><p id="ufp2zr_733"><span class="control" id="ufp2zr_737">Q</span>: Quels sont les avantages de Trivy par rapport &agrave; d'autres scanners comme Clair ou Anchore ?</p><p id="ufp2zr_734"><span class="control" id="ufp2zr_738">R</span>: Avantages de Trivy :</p><ol class="list _decimal" id="ufp2zr_735" type="1"><li class="list__item" id="ufp2zr_739"><p id="ufp2zr_745"><span class="control" id="ufp2zr_746">Installation simple</span>: Un seul binaire, pas de base de donn&eacute;es externe</p></li><li class="list__item" id="ufp2zr_740"><p id="ufp2zr_747"><span class="control" id="ufp2zr_748">Rapide</span>: Scan complet en quelques secondes</p></li><li class="list__item" id="ufp2zr_741"><p id="ufp2zr_749"><span class="control" id="ufp2zr_750">Complet</span>: Scanne les images, le filesystem, les repos Git, et les configurations</p></li><li class="list__item" id="ufp2zr_742"><p id="ufp2zr_751"><span class="control" id="ufp2zr_752">Multilangue</span>: D&eacute;tecte npm, pip, gem, composer, go.mod, etc.</p></li><li class="list__item" id="ufp2zr_743"><p id="ufp2zr_753"><span class="control" id="ufp2zr_754">Gratuit et open-source</span>: Pas de limitation</p></li><li class="list__item" id="ufp2zr_744"><p id="ufp2zr_755"><span class="control" id="ufp2zr_756">Int&eacute;gration facile</span>: CI/CD ready avec GitHub Actions officielle</p></li></ol><p id="ufp2zr_736">Clair n&eacute;cessite PostgreSQL et Redis. Anchore est plus puissant pour les policies complexes, mais plus lourd. Trivy offre le meilleur ratio simplicit&eacute;/efficacit&eacute; pour la plupart des cas.</p></section><section class="chapter"><h3 id="question-4-multi-stage-builds" data-toc="question-4-multi-stage-builds">Question 4 : Multi-stage builds</h3><p id="ufp2zr_757"><span class="control" id="ufp2zr_762">Q</span>: Expliquez le principe des multi-stage builds et leur impact sur la s&eacute;curit&eacute;.</p><p id="ufp2zr_758"><span class="control" id="ufp2zr_763">R</span>: Les multi-stage builds permettent d'utiliser plusieurs images FROM dans un m&ecirc;me Dockerfile. On construit dans une image &quot;builder&quot; qui contient tous les outils (compilateur, npm, git), puis on copie uniquement les artefacts compil&eacute;s dans une image finale minimale.</p><p id="ufp2zr_759">Impact s&eacute;curit&eacute; :</p><ol class="list _decimal" id="ufp2zr_760" type="1"><li class="list__item" id="ufp2zr_764"><p id="ufp2zr_769"><span class="control" id="ufp2zr_770">Taille r&eacute;duite</span>: Image finale 10-100x plus petite</p></li><li class="list__item" id="ufp2zr_765"><p id="ufp2zr_771"><span class="control" id="ufp2zr_772">Moins de packages</span>: Moins de vuln&eacute;rabilit&eacute;s potentielles</p></li><li class="list__item" id="ufp2zr_766"><p id="ufp2zr_773"><span class="control" id="ufp2zr_774">Pas de code source</span>: Le code n'est pas dans l'image finale</p></li><li class="list__item" id="ufp2zr_767"><p id="ufp2zr_775"><span class="control" id="ufp2zr_776">Pas d'outils de build</span>: Impossible d'utiliser gcc ou npm si compromis</p></li><li class="list__item" id="ufp2zr_768"><p id="ufp2zr_777"><span class="control" id="ufp2zr_778">Scan plus rapide</span>: Moins de packages &agrave; analyser</p></li></ol><p id="ufp2zr_761">Exemple : Une application Go compil&eacute;e peut passer de 1.2 GB (avec Go SDK) &agrave; 12 MB (binaire seul dans scratch).</p></section><section class="chapter"><h3 id="question-5-secrets-dans-docker" data-toc="question-5-secrets-dans-docker">Question 5 : Secrets dans Docker</h3><p id="ufp2zr_779"><span class="control" id="ufp2zr_785">Q</span>: Pourquoi ne faut-il jamais mettre de secrets dans un Dockerfile ? Que se passe-t-il si on le fait ?</p><p id="ufp2zr_780"><span class="control" id="ufp2zr_786">R</span>: Chaque instruction Dockerfile cr&eacute;e un layer persistant. Si vous mettez un secret dans un layer (via ENV ou COPY), il reste dans l'historique de l'image de mani&egrave;re permanente, m&ecirc;me si vous le supprimez dans un layer suivant.</p><p id="ufp2zr_781">Cons&eacute;quences :</p><ol class="list _decimal" id="ufp2zr_782" type="1"><li class="list__item" id="ufp2zr_787"><p id="ufp2zr_792">Visible via <code class="code" id="ufp2zr_793">docker history</code></p></li><li class="list__item" id="ufp2zr_788"><p id="ufp2zr_794">Extractable via <code class="code" id="ufp2zr_795">docker save</code> puis d&eacute;compression</p></li><li class="list__item" id="ufp2zr_789"><p id="ufp2zr_796">Visible dans les registries publics/priv&eacute;s</p></li><li class="list__item" id="ufp2zr_790"><p id="ufp2zr_797">Impossible &agrave; supprimer sans rebuild complet</p></li><li class="list__item" id="ufp2zr_791"><p id="ufp2zr_798">Si l'image fuite, vos secrets sont expos&eacute;s</p></li></ol><p id="ufp2zr_783">Alternatives :</p><ul class="list _bullet" id="ufp2zr_784"><li class="list__item" id="ufp2zr_799"><p id="ufp2zr_804">Variables d'environnement au runtime</p></li><li class="list__item" id="ufp2zr_800"><p id="ufp2zr_805">Docker Secrets (Swarm)</p></li><li class="list__item" id="ufp2zr_801"><p id="ufp2zr_806">Kubernetes Secrets</p></li><li class="list__item" id="ufp2zr_802"><p id="ufp2zr_807">Gestionnaires externes (Vault, AWS Secrets Manager)</p></li><li class="list__item" id="ufp2zr_803"><p id="ufp2zr_808">Fichiers mont&eacute;s depuis l'h&ocirc;te</p></li></ul></section><section class="chapter"><h3 id="question-6-root-vs-non-root" data-toc="question-6-root-vs-non-root">Question 6 : Root vs non-root</h3><p id="ufp2zr_809"><span class="control" id="ufp2zr_815">Q</span>: Pourquoi est-il dangereux d'ex&eacute;cuter un conteneur en tant que root ? Donnez un sc&eacute;nario d'attaque.</p><p id="ufp2zr_810"><span class="control" id="ufp2zr_816">R</span>: Par d&eacute;faut, le processus dans un conteneur s'ex&eacute;cute en tant que root (UID 0). Si un attaquant compromet l'application (ex : via une injection SQL), il obtient imm&eacute;diatement root DANS le conteneur.</p><p id="ufp2zr_811">Sc&eacute;nario d'attaque :</p><ol class="list _decimal" id="ufp2zr_812" type="1"><li class="list__item" id="ufp2zr_817"><p id="ufp2zr_822">Attaquant exploite une RCE dans l'app web</p></li><li class="list__item" id="ufp2zr_818"><p id="ufp2zr_823">Ex&eacute;cute des commandes en tant que root dans le conteneur</p></li><li class="list__item" id="ufp2zr_819"><p id="ufp2zr_824">Tente d'&eacute;chapper du conteneur (container breakout)</p></li><li class="list__item" id="ufp2zr_820"><p id="ufp2zr_825">Exploite une vuln&eacute;rabilit&eacute; kernel ou Docker</p></li><li class="list__item" id="ufp2zr_821"><p id="ufp2zr_826">Obtient root sur l'H&Ocirc;TE</p></li></ol><p id="ufp2zr_813">Avec un utilisateur non-root (UID 1001), l'attaquant :</p><ul class="list _bullet" id="ufp2zr_814"><li class="list__item" id="ufp2zr_827"><p id="ufp2zr_831">Ne peut pas installer de nouveaux packages</p></li><li class="list__item" id="ufp2zr_828"><p id="ufp2zr_832">Ne peut pas modifier les fichiers syst&egrave;me</p></li><li class="list__item" id="ufp2zr_829"><p id="ufp2zr_833">A moins de surface pour escalader ses privil&egrave;ges</p></li><li class="list__item" id="ufp2zr_830"><p id="ufp2zr_834">Est limit&eacute; par les capabilities et seccomp</p></li></ul></section><section class="chapter"><h3 id="question-7-apparmor-et-selinux" data-toc="question-7-apparmor-et-selinux">Question 7 : AppArmor et SELinux</h3><p id="ufp2zr_835"><span class="control" id="ufp2zr_842">Q</span>: Quelle est la diff&eacute;rence entre AppArmor et SELinux ? Lequel choisir ?</p><p id="ufp2zr_836"><span class="control" id="ufp2zr_843">R</span>: AppArmor et SELinux sont tous deux des syst&egrave;mes MAC (Mandatory Access Control) qui limitent ce qu'un processus peut faire.</p><p id="ufp2zr_837">Diff&eacute;rences :</p><ul class="list _bullet" id="ufp2zr_838"><li class="list__item" id="ufp2zr_844"><p id="ufp2zr_846"><span class="control" id="ufp2zr_847">AppArmor</span>: Utilise des chemins de fichiers (/etc/passwd). Plus simple &agrave; configurer. Utilis&eacute; par Ubuntu/Debian.</p></li><li class="list__item" id="ufp2zr_845"><p id="ufp2zr_848"><span class="control" id="ufp2zr_849">SELinux</span>: Utilise des labels et contextes. Plus complexe mais plus puissant. Utilis&eacute; par RHEL/CentOS/Fedora.</p></li></ul><p id="ufp2zr_839">Lequel choisir ? Celui fourni par votre distribution :</p><ul class="list _bullet" id="ufp2zr_840"><li class="list__item" id="ufp2zr_850"><p id="ufp2zr_852">Ubuntu/Debian &rarr; AppArmor</p></li><li class="list__item" id="ufp2zr_851"><p id="ufp2zr_853">RHEL/CentOS &rarr; SELinux</p></li></ul><p id="ufp2zr_841">Docker supporte les deux automatiquement. Le profil par d&eacute;faut offre une protection de base suffisante pour la plupart des cas.</p></section><section class="chapter"><h3 id="question-8-seccomp" data-toc="question-8-seccomp">Question 8 : Seccomp</h3><p id="ufp2zr_854"><span class="control" id="ufp2zr_860">Q</span>: Qu'est-ce que seccomp et comment prot&egrave;ge-t-il un conteneur ?</p><p id="ufp2zr_855"><span class="control" id="ufp2zr_861">R</span>: Seccomp (Secure Computing Mode) est un filtre de syscalls (appels syst&egrave;me). Il permet de d&eacute;finir une whitelist ou blacklist des syscalls qu'un processus peut effectuer.</p><p id="ufp2zr_856">Protection :</p><ul class="list _bullet" id="ufp2zr_857"><li class="list__item" id="ufp2zr_862"><p id="ufp2zr_865">Linux a ~300 syscalls, mais une application n'en utilise que 50-100</p></li><li class="list__item" id="ufp2zr_863"><p id="ufp2zr_866">Bloquer les syscalls dangereux (reboot, mount, ptrace, etc.) r&eacute;duit drastiquement la surface d'attaque</p></li><li class="list__item" id="ufp2zr_864"><p id="ufp2zr_867">Si un attaquant obtient RCE, il ne peut pas utiliser les syscalls bloqu&eacute;s</p></li></ul><p id="ufp2zr_858">Docker applique un profil par d&eacute;faut qui bloque environ 50 syscalls dangereux. On peut cr&eacute;er des profils personnalis&eacute;s plus restrictifs.</p><p id="ufp2zr_859">Exemple : Une application web n'a pas besoin de <code class="code" id="ufp2zr_868">mount()</code> ou <code class="code" id="ufp2zr_869">swapon()</code>. Seccomp les bloque.</p></section><section class="chapter"><h3 id="question-9-linux-capabilities" data-toc="question-9-linux-capabilities">Question 9 : Linux Capabilities</h3><p id="ufp2zr_870"><span class="control" id="ufp2zr_877">Q</span>: Qu'est-ce qu'une Linux capability et pourquoi est-ce mieux que d'utiliser root ?</p><p id="ufp2zr_871"><span class="control" id="ufp2zr_878">R</span>: Les capabilities divisent les privil&egrave;ges de root en unit&eacute;s ind&eacute;pendantes. Au lieu de donner tous les pouvoirs de root, on donne seulement les capabilities n&eacute;cessaires.</p><p id="ufp2zr_872">Exemples :</p><ul class="list _bullet" id="ufp2zr_873"><li class="list__item" id="ufp2zr_879"><p id="ufp2zr_883"><code class="code" id="ufp2zr_884">CAP_NET_BIND_SERVICE</code>: Binder sur port &lt; 1024</p></li><li class="list__item" id="ufp2zr_880"><p id="ufp2zr_885"><code class="code" id="ufp2zr_886">CAP_NET_ADMIN</code>: Configurer le r&eacute;seau</p></li><li class="list__item" id="ufp2zr_881"><p id="ufp2zr_887"><code class="code" id="ufp2zr_888">CAP_SYS_ADMIN</code>: Administration syst&egrave;me</p></li><li class="list__item" id="ufp2zr_882"><p id="ufp2zr_889"><code class="code" id="ufp2zr_890">CAP_CHOWN</code>: Changer le propri&eacute;taire de fichiers</p></li></ul><p id="ufp2zr_874">Docker drop automatiquement les capabilities dangereuses. On peut ajouter seulement celles n&eacute;cessaires avec <code class="code" id="ufp2zr_891">--cap-add</code>.</p><p id="ufp2zr_875">C'est mieux car :</p><ul class="list _bullet" id="ufp2zr_876"><li class="list__item" id="ufp2zr_892"><p id="ufp2zr_895">Principe de moindre privil&egrave;ge</p></li><li class="list__item" id="ufp2zr_893"><p id="ufp2zr_896">Si compromis, l'attaquant n'a que les capabilities donn&eacute;es</p></li><li class="list__item" id="ufp2zr_894"><p id="ufp2zr_897">Plus granulaire que root/non-root</p></li></ul></section><section class="chapter"><h3 id="question-10-read-only-filesystem" data-toc="question-10-read-only-filesystem">Question 10 : Read-only filesystem</h3><p id="ufp2zr_898"><span class="control" id="ufp2zr_906">Q</span>: Qu'apporte un filesystem read-only du point de vue s&eacute;curit&eacute; ?</p><p id="ufp2zr_899"><span class="control" id="ufp2zr_907">R</span>: Un filesystem read-only emp&ecirc;che toute modification des fichiers dans le conteneur.</p><p id="ufp2zr_900">Avantages s&eacute;curit&eacute; :</p><ol class="list _decimal" id="ufp2zr_901" type="1"><li class="list__item" id="ufp2zr_908"><p id="ufp2zr_912"><span class="control" id="ufp2zr_913">Immutabilit&eacute;</span>: L'attaquant ne peut pas modifier des binaires</p></li><li class="list__item" id="ufp2zr_909"><p id="ufp2zr_914"><span class="control" id="ufp2zr_915">Pas d'installation</span>: Impossible d'installer des outils (backdoor, rootkit)</p></li><li class="list__item" id="ufp2zr_910"><p id="ufp2zr_916"><span class="control" id="ufp2zr_917">Pas de persistence</span>: Impossible de cr&eacute;er des fichiers malveillants</p></li><li class="list__item" id="ufp2zr_911"><p id="ufp2zr_918"><span class="control" id="ufp2zr_919">D&eacute;tection facilit&eacute;e</span>: Toute tentative d'&eacute;criture g&eacute;n&egrave;re une erreur</p></li></ol><p id="ufp2zr_902">Limitations :</p><ul class="list _bullet" id="ufp2zr_903"><li class="list__item" id="ufp2zr_920"><p id="ufp2zr_922">L'application ne peut pas &eacute;crire de logs localement</p></li><li class="list__item" id="ufp2zr_921"><p id="ufp2zr_923">Pas de cache disque possible</p></li></ul><p id="ufp2zr_904">Solution : Utiliser <code class="code" id="ufp2zr_924">tmpfs</code> pour les zones temporaires :</p><div class="code-block" data-lang="bash">
+docker run --read-only --tmpfs /tmp --tmpfs /var/cache mon-app
+</div></section><section class="chapter"><h3 id="question-11-resource-limits" data-toc="question-11-resource-limits">Question 11 : Resource limits</h3><p id="ufp2zr_925"><span class="control" id="ufp2zr_932">Q</span>: Pourquoi est-il important de d&eacute;finir des resource limits ? Que se passe-t-il sans ?</p><p id="ufp2zr_926"><span class="control" id="ufp2zr_933">R</span>: Sans resource limits, un conteneur peut consommer 100% des ressources de l'h&ocirc;te, causant un d&eacute;ni de service pour tous les autres conteneurs et l'h&ocirc;te lui-m&ecirc;me.</p><p id="ufp2zr_927">Sc&eacute;narios sans limits :</p><ol class="list _decimal" id="ufp2zr_928" type="1"><li class="list__item" id="ufp2zr_934"><p id="ufp2zr_937"><span class="control" id="ufp2zr_938">Fork bomb</span>: Un attaquant cr&eacute;e des milliers de processus qui consomment toute la RAM</p></li><li class="list__item" id="ufp2zr_935"><p id="ufp2zr_939"><span class="control" id="ufp2zr_940">Memory leak</span>: Une application bugg&eacute;e consomme toute la m&eacute;moire</p></li><li class="list__item" id="ufp2zr_936"><p id="ufp2zr_941"><span class="control" id="ufp2zr_942">CPU hog</span>: Une boucle infinie utilise 100% CPU</p></li></ol><p id="ufp2zr_929">Avec des limits :</p><div class="code-block" data-lang="yaml">
+resources:
+  limits:
+    cpus: '0.5'
+    memory: 512M
+  reservations:
+    cpus: '0.25'
+    memory: 256M
+</div><p id="ufp2zr_931">Le conteneur est tu&eacute; (OOM Killed) s'il d&eacute;passe la limite m&eacute;moire, et throttled s'il d&eacute;passe la limite CPU. L'h&ocirc;te reste stable.</p></section><section class="chapter"><h3 id="question-12-security-gates-en-ci-cd" data-toc="question-12-security-gates-en-ci-cd">Question 12 : Security gates en CI/CD</h3><p id="ufp2zr_943"><span class="control" id="ufp2zr_950">Q</span>: Qu'est-ce qu'une &quot;security gate&quot; dans un pipeline CI/CD ? &Agrave; quel moment devrait-elle intervenir ?</p><p id="ufp2zr_944"><span class="control" id="ufp2zr_951">R</span>: Une security gate est un point de contr&ocirc;le qui bloque le pipeline si des crit&egrave;res de s&eacute;curit&eacute; ne sont pas respect&eacute;s.</p><p id="ufp2zr_945">Moments cl&eacute;s :</p><ol class="list _decimal" id="ufp2zr_946" type="1"><li class="list__item" id="ufp2zr_952"><p id="ufp2zr_956"><span class="control" id="ufp2zr_957">Apr&egrave;s le build</span>: Scanner l'image pour les CVEs</p></li><li class="list__item" id="ufp2zr_953"><p id="ufp2zr_958"><span class="control" id="ufp2zr_959">Avant le merge</span>: Bloquer la PR si vuln&eacute;rabilit&eacute;s critiques</p></li><li class="list__item" id="ufp2zr_954"><p id="ufp2zr_960"><span class="control" id="ufp2zr_961">Avant le d&eacute;ploiement</span>: V&eacute;rifier la signature de l'image</p></li><li class="list__item" id="ufp2zr_955"><p id="ufp2zr_962"><span class="control" id="ufp2zr_963">Apr&egrave;s le d&eacute;ploiement</span>: Tests de s&eacute;curit&eacute; runtime</p></li></ol><p id="ufp2zr_947">Exemple :</p><div class="code-block" data-lang="yaml">
+- name: Security Gate
+  run: |
+    trivy image --exit-code 1 --severity CRITICAL myapp:latest
+    # Exit code 1 = échec si CRITICAL trouvées
+</div><p id="ufp2zr_949">Le pipeline &eacute;choue et le d&eacute;ploiement est bloqu&eacute; jusqu'&agrave; correction.</p></section><section class="chapter"><h3 id="question-13-scan-continu" data-toc="question-13-scan-continu">Question 13 : Scan continu</h3><p id="ufp2zr_964"><span class="control" id="ufp2zr_970">Q</span>: Pourquoi faut-il scanner les images r&eacute;guli&egrave;rement m&ecirc;me apr&egrave;s d&eacute;ploiement ?</p><p id="ufp2zr_965"><span class="control" id="ufp2zr_971">R</span>: De nouvelles vuln&eacute;rabilit&eacute;s sont d&eacute;couvertes tous les jours. Une image &quot;propre&quot; aujourd'hui peut contenir des CVEs critiques demain.</p><p id="ufp2zr_966">Exemple r&eacute;el : En d&eacute;cembre 2021, Log4Shell (CVE-2021-44228) a &eacute;t&eacute; d&eacute;couverte. Des millions de conteneurs d&eacute;j&agrave; en production sont devenus vuln&eacute;rables du jour au lendemain.</p><p id="ufp2zr_967">Le scan continu permet de :</p><ol class="list _decimal" id="ufp2zr_968" type="1"><li class="list__item" id="ufp2zr_972"><p id="ufp2zr_976">D&eacute;tecter les nouvelles CVEs rapidement</p></li><li class="list__item" id="ufp2zr_973"><p id="ufp2zr_977">Alerter les &eacute;quipes imm&eacute;diatement</p></li><li class="list__item" id="ufp2zr_974"><p id="ufp2zr_978">Planifier les updates prioritaires</p></li><li class="list__item" id="ufp2zr_975"><p id="ufp2zr_979">Maintenir une vue d'ensemble de la s&eacute;curit&eacute;</p></li></ol><p id="ufp2zr_969">Fr&eacute;quence recommand&eacute;e : Daily ou au minimum hebdomadaire.</p></section><section class="chapter"><h3 id="question-14-defence-in-depth" data-toc="question-14-defence-in-depth">Question 14 : Defence in depth</h3><p id="ufp2zr_980"><span class="control" id="ufp2zr_985">Q</span>: Expliquez le principe de &quot;defense in depth&quot; appliqu&eacute; aux conteneurs.</p><p id="ufp2zr_981"><span class="control" id="ufp2zr_986">R</span>: La defense in depth (d&eacute;fense en profondeur) consiste &agrave; multiplier les couches de s&eacute;curit&eacute; pour que m&ecirc;me si une couche est compromise, les autres prot&egrave;gent encore le syst&egrave;me.</p><p id="ufp2zr_982">Pour les conteneurs :</p><ol class="list _decimal" id="ufp2zr_983" type="1"><li class="list__item" id="ufp2zr_987"><p id="ufp2zr_994"><span class="control" id="ufp2zr_995">Image</span>: Scanner les CVEs, image minimale, multi-stage</p></li><li class="list__item" id="ufp2zr_988"><p id="ufp2zr_996"><span class="control" id="ufp2zr_997">Secrets</span>: Jamais dans l'image, utiliser gestionnaire externe</p></li><li class="list__item" id="ufp2zr_989"><p id="ufp2zr_998"><span class="control" id="ufp2zr_999">Runtime</span>: Non-root, read-only, AppArmor, seccomp, capabilities</p></li><li class="list__item" id="ufp2zr_990"><p id="ufp2zr_1000"><span class="control" id="ufp2zr_1001">R&eacute;seau</span>: Isolation, network policies, principe moindre privil&egrave;ge</p></li><li class="list__item" id="ufp2zr_991"><p id="ufp2zr_1002"><span class="control" id="ufp2zr_1003">Resources</span>: Limits CPU/RAM pour &eacute;viter DoS</p></li><li class="list__item" id="ufp2zr_992"><p id="ufp2zr_1004"><span class="control" id="ufp2zr_1005">Monitoring</span>: D&eacute;tection d'anomalies, logs centralis&eacute;s</p></li><li class="list__item" id="ufp2zr_993"><p id="ufp2zr_1006"><span class="control" id="ufp2zr_1007">Updates</span>: Patches r&eacute;guliers, rebuild automatis&eacute;s</p></li></ol><p id="ufp2zr_984">Si un attaquant passe une couche (ex : RCE dans l'app), il est encore bloqu&eacute; par les autres (non-root, seccomp, network isolation).</p></section><section class="chapter"><h3 id="question-15-incident-response" data-toc="question-15-incident-response">Question 15 : Incident response</h3><p id="ufp2zr_1008"><span class="control" id="ufp2zr_1014">Q</span>: Votre monitoring d&eacute;tecte un conteneur qui tente d'appeler un syscall bloqu&eacute; par seccomp. Quelle est votre d&eacute;marche ?</p><p id="ufp2zr_1009"><span class="control" id="ufp2zr_1015">R</span>: D&eacute;marche d'investigation :</p><ol class="list _decimal" id="ufp2zr_1010" type="1"><li class="list__item" id="ufp2zr_1016"><p id="ufp2zr_1024"><span class="control" id="ufp2zr_1026">Isoler</span>: Ne pas arr&ecirc;ter le conteneur imm&eacute;diatement (perte d'indices), mais l'isoler du r&eacute;seau</p><div class="code-block" data-lang="bash">
+docker network disconnect mon-network conteneur-suspect
+</div></li><li class="list__item" id="ufp2zr_1017"><p id="ufp2zr_1027"><span class="control" id="ufp2zr_1029">Capturer l'&eacute;tat</span>: Prendre un snapshot</p><div class="code-block" data-lang="bash">
+docker commit conteneur-suspect investigation-snapshot
+docker export conteneur-suspect &gt; conteneur.tar
+</div></li><li class="list__item" id="ufp2zr_1018"><p id="ufp2zr_1030"><span class="control" id="ufp2zr_1032">Analyser les logs</span>:</p><div class="code-block" data-lang="bash">
+docker logs conteneur-suspect
+journalctl -u docker -f | grep seccomp
+</div></li><li class="list__item" id="ufp2zr_1019"><p id="ufp2zr_1033"><span class="control" id="ufp2zr_1035">Inspecter les processus</span>:</p><div class="code-block" data-lang="bash">
+docker top conteneur-suspect
+docker exec conteneur-suspect ps aux
+</div></li><li class="list__item" id="ufp2zr_1020"><p id="ufp2zr_1036"><span class="control" id="ufp2zr_1038">V&eacute;rifier les connexions r&eacute;seau</span>:</p><div class="code-block" data-lang="bash">
+docker exec conteneur-suspect netstat -tulpn
+</div></li><li class="list__item" id="ufp2zr_1021"><p id="ufp2zr_1039"><span class="control" id="ufp2zr_1041">Identifier la cause</span>:</p><ul class="list _bullet" id="ufp2zr_1040"><li class="list__item" id="ufp2zr_1042"><p id="ufp2zr_1045">Application l&eacute;gitime qui a besoin d'un syscall ?</p></li><li class="list__item" id="ufp2zr_1043"><p id="ufp2zr_1046">Tentative d'attaque d&eacute;tect&eacute;e et bloqu&eacute;e ?</p></li><li class="list__item" id="ufp2zr_1044"><p id="ufp2zr_1047">Malware dans l'image ?</p></li></ul></li><li class="list__item" id="ufp2zr_1022"><p id="ufp2zr_1048"><span class="control" id="ufp2zr_1050">Actions</span>:</p><ul class="list _bullet" id="ufp2zr_1049"><li class="list__item" id="ufp2zr_1051"><p id="ufp2zr_1054">Si l&eacute;gitime : Ajuster le profil seccomp</p></li><li class="list__item" id="ufp2zr_1052"><p id="ufp2zr_1055">Si attaque : Incident response complet, forensics, rebuild</p></li><li class="list__item" id="ufp2zr_1053"><p id="ufp2zr_1056">Notifier l'&eacute;quipe s&eacute;curit&eacute;</p></li></ul></li><li class="list__item" id="ufp2zr_1023"><p id="ufp2zr_1057"><span class="control" id="ufp2zr_1058">Post-mortem</span>: Document, am&eacute;liorer les d&eacute;tections</p></li></ol><p id="ufp2zr_1012">Vous &ecirc;tes maintenant arm&eacute;s pour s&eacute;curiser vos conteneurs de bout en bout. La s&eacute;curit&eacute; est un marathon, pas un sprint. Continuez &agrave; apprendre, &agrave; pratiquer, et &agrave; partager vos connaissances.</p><p id="ufp2zr_1013">Bonne chance pour votre certification CDA !</p></section></section><div class="last-modified">06 mars 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-10.html" class="navigation-links__prev">S&eacute;curit&eacute; Avanc&eacute;e (OAuth2, SSO)</a><a href="module-12.html" class="navigation-links__next">Multi-environnement et Multi-tenant</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

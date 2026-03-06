@@ -1,0 +1,1261 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-06T10:51:08.670368"><title>Multi-environnement et Multi-tenant | Symfony Srack devops</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-pourquoi-c-est-essentiel","level":0,"title":"Introduction : Pourquoi c\u0027est essentiel","anchor":"#introduction-pourquoi-c-est-essentiel"},{"id":"notions-abord-es-et-correspondance-reac","level":0,"title":"Notions abordées et correspondance REAC","anchor":"#notions-abord-es-et-correspondance-reac"},{"id":"partie-1-gestion-multi-environnement","level":0,"title":"Partie 1 : Gestion Multi-environnement","anchor":"#partie-1-gestion-multi-environnement"},{"id":"partie-2-architecture-multi-tenant","level":0,"title":"Partie 2 : Architecture Multi-tenant","anchor":"#partie-2-architecture-multi-tenant"},{"id":"partie-3-cas-pratique-complet","level":0,"title":"Partie 3 : Cas pratique complet","anchor":"#partie-3-cas-pratique-complet"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"questions-techniques-pour-l-examen-cda","level":0,"title":"Questions techniques pour l\u0027examen CDA","anchor":"#questions-techniques-pour-l-examen-cda"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Multi-environnement et Multi-tenant | Symfony Srack devops"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Symfony Srack devops Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-12.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Multi-environnement et Multi-tenant | Symfony Srack devops"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-12.html#webpage",
+    "url": "writerside-documentation/module-12.html",
+    "name": "Multi-environnement et Multi-tenant | Symfony Srack devops",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Symfony Srack devops Help"
+}</script><!-- End Schema.org --></head><body data-id="module-12" data-main-title="Multi-environnement et Multi-tenant" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Symfony Srack devops  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-12" id="module-12.md">Multi-environnement et Multi-tenant</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="ufppza_11">&Agrave; l'issue de ce module, vous serez capable de :</p><ul class="list _bullet" id="ufppza_12"><li class="list__item" id="ufppza_13"><p id="ufppza_20">Comprendre et mettre en &oelig;uvre une architecture multi-environnement (dev, staging, production)</p></li><li class="list__item" id="ufppza_14"><p id="ufppza_21">Configurer et g&eacute;rer plusieurs environnements avec Symfony et React</p></li><li class="list__item" id="ufppza_15"><p id="ufppza_22">Concevoir et impl&eacute;menter une architecture multi-tenant</p></li><li class="list__item" id="ufppza_16"><p id="ufppza_23">Choisir la strat&eacute;gie d'isolation des donn&eacute;es adapt&eacute;e &agrave; votre contexte</p></li><li class="list__item" id="ufppza_17"><p id="ufppza_24">S&eacute;curiser une application multi-tenant</p></li><li class="list__item" id="ufppza_18"><p id="ufppza_25">Optimiser les performances dans un contexte multi-tenant</p></li><li class="list__item" id="ufppza_19"><p id="ufppza_26">G&eacute;rer le cycle de vie des tenants (onboarding, configuration, facturation)</p></li></ul></section><section class="chapter"><h2 id="introduction-pourquoi-c-est-essentiel" data-toc="introduction-pourquoi-c-est-essentiel">Introduction : Pourquoi c'est essentiel</h2><p id="ufppza_27">Imaginez que vous &ecirc;tes architecte et que vous devez concevoir plusieurs maisons. Vous ne construiriez pas directement la maison finale sans d'abord faire des plans, puis un prototype, puis des tests. De m&ecirc;me, en d&eacute;veloppement logiciel, vous avez besoin de plusieurs &quot;versions&quot; de votre application : une pour exp&eacute;rimenter (d&eacute;veloppement), une pour tester (staging), et une pour vos clients (production).</p><p id="ufppza_28">Maintenant, imaginez que vous ne construisez pas une seule maison, mais un immeuble o&ugrave; chaque appartement est personnalis&eacute; pour son locataire, tout en partageant la m&ecirc;me structure. C'est le principe du multi-tenant : une seule application qui sert plusieurs clients (tenants) de mani&egrave;re isol&eacute;e et s&eacute;curis&eacute;e.</p><p id="ufppza_29">Ces deux concepts sont au c&oelig;ur des applications professionnelles modernes, particuli&egrave;rement dans le monde du SaaS (Software as a Service). Ma&icirc;triser ces architectures vous permettra de :</p><ul class="list _bullet" id="ufppza_30"><li class="list__item" id="ufppza_31"><p id="ufppza_35">D&eacute;velopper et tester en toute s&eacute;curit&eacute; sans impacter la production</p></li><li class="list__item" id="ufppza_32"><p id="ufppza_36">Cr&eacute;er des plateformes SaaS scalables pour plusieurs clients</p></li><li class="list__item" id="ufppza_33"><p id="ufppza_37">Optimiser les co&ucirc;ts d'infrastructure</p></li><li class="list__item" id="ufppza_34"><p id="ufppza_38">Garantir la s&eacute;curit&eacute; et l'isolation des donn&eacute;es</p></li></ul></section><section class="chapter"><h2 id="notions-abord-es-et-correspondance-reac" data-toc="notions-abord-es-et-correspondance-reac">Notions abord&eacute;es et correspondance REAC</h2><p id="ufppza_39">Ce module couvre les comp&eacute;tences suivantes du r&eacute;f&eacute;rentiel CDA :</p><p id="ufppza_40"><span class="control" id="ufppza_49">Comp&eacute;tence 1 : Concevoir et d&eacute;velopper des composants d'interface utilisateur</span></p><ul class="list _bullet" id="ufppza_41"><li class="list__item" id="ufppza_50"><p id="ufppza_53">Configuration React multi-environnement</p></li><li class="list__item" id="ufppza_51"><p id="ufppza_54">Gestion des features flags</p></li><li class="list__item" id="ufppza_52"><p id="ufppza_55">Personnalisation par tenant</p></li></ul><p id="ufppza_42"><span class="control" id="ufppza_56">Comp&eacute;tence 2 : Concevoir et d&eacute;velopper la persistance des donn&eacute;es</span></p><ul class="list _bullet" id="ufppza_43"><li class="list__item" id="ufppza_57"><p id="ufppza_60">Strat&eacute;gies d'isolation des donn&eacute;es (base par tenant, sch&eacute;ma, colonne)</p></li><li class="list__item" id="ufppza_58"><p id="ufppza_61">Migrations multi-environnement</p></li><li class="list__item" id="ufppza_59"><p id="ufppza_62">Row-Level Security PostgreSQL</p></li></ul><p id="ufppza_44"><span class="control" id="ufppza_63">Comp&eacute;tence 3 : Concevoir et d&eacute;velopper une application multicouche r&eacute;partie</span></p><ul class="list _bullet" id="ufppza_45"><li class="list__item" id="ufppza_64"><p id="ufppza_67">Architecture multi-tenant</p></li><li class="list__item" id="ufppza_65"><p id="ufppza_68">Tenant resolver et routing</p></li><li class="list__item" id="ufppza_66"><p id="ufppza_69">Configuration par environnement</p></li></ul><p id="ufppza_46"><span class="control" id="ufppza_70">Comp&eacute;tence 6 : Mettre en &oelig;uvre une d&eacute;marche DevOps</span></p><ul class="list _bullet" id="ufppza_47"><li class="list__item" id="ufppza_71"><p id="ufppza_74">CI/CD multi-environnement</p></li><li class="list__item" id="ufppza_72"><p id="ufppza_75">Infrastructure as Code</p></li><li class="list__item" id="ufppza_73"><p id="ufppza_76">D&eacute;ploiement par environnement</p></li></ul></section><section class="chapter"><h2 id="partie-1-gestion-multi-environnement" data-toc="partie-1-gestion-multi-environnement">Partie 1 : Gestion Multi-environnement</h2><section class="chapter"><h3 id="1-1-concepts-et-architecture" data-toc="1-1-concepts-et-architecture">1.1 Concepts et architecture</h3><section class="chapter"><h4 id="l-analogie-du-restaurant" data-toc="l-analogie-du-restaurant">L'analogie du restaurant</h4><p id="ufppza_86">Pensez &agrave; un restaurant. Avant d'ouvrir au public, le chef teste ses recettes dans sa cuisine (d&eacute;veloppement), puis organise un service test avec quelques proches (staging), et enfin ouvre au grand public (production). Chaque &quot;environnement&quot; a ses propres r&egrave;gles :</p><ul class="list _bullet" id="ufppza_87"><li class="list__item" id="ufppza_89"><p id="ufppza_92"><span class="control" id="ufppza_93">Cuisine de test</span>: on peut faire des erreurs, exp&eacute;rimenter</p></li><li class="list__item" id="ufppza_90"><p id="ufppza_94"><span class="control" id="ufppza_95">Service test</span>: conditions presque r&eacute;elles, mais avec un filet de s&eacute;curit&eacute;</p></li><li class="list__item" id="ufppza_91"><p id="ufppza_96"><span class="control" id="ufppza_97">Service public</span>: aucune erreur tol&eacute;r&eacute;e, tout doit &ecirc;tre parfait</p></li></ul><p id="ufppza_88">Dans le d&eacute;veloppement logiciel, c'est exactement pareil.</p></section><section class="chapter"><h4 id="les-environnements-classiques" data-toc="les-environnements-classiques">Les environnements classiques</h4><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="398px" preserveAspectRatio="none" style="width:382px;height:398px;" version="1.1" viewBox="0 0 382 398" width="382px" zoomAndPan="magnify"><defs/><g><!--cluster Environnements--><g id="cluster_Environnements"><path d="M8.5,6 L125.5,6 A3.75,3.75 0 0 1 128,8.5 L135,28.4883 L165.5,28.4883 A2.5,2.5 0 0 1 168,30.9883 L168,387.47 A2.5,2.5 0 0 1 165.5,389.97 L8.5,389.97 A2.5,2.5 0 0 1 6,387.47 L6,8.5 A2.5,2.5 0 0 1 8.5,6 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="6" x2="135" y1="28.4883" y2="28.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="116" x="10" y="21.5352">Environnements</text></g><!--entity dev--><g id="elem_dev"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="127" x="22.5" y="41"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="32.5" y="64.5352">D&#233;veloppement</text></g><!--entity staging--><g id="elem_staging"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="129" x="22.5" y="189.24"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="109" x="32.5" y="212.7752">Staging/Recette</text></g><!--entity prod--><g id="elem_prod"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="95" x="41.5" y="337.48"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="75" x="51.5" y="361.0152">Production</text></g><g id="elem_GMN8"><path d="M185,23.62 L185,55.24 L149.66,59.24 L185,63.24 L185,94.8622 A0,0 0 0 0 185,94.8622 L375,94.8622 A0,0 0 0 0 375,94.8622 L375,33.62 L365,23.62 L185,23.62 A0,0 0 0 0 185,23.62 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M365,23.62 L365,33.62 L375,33.62 L365,23.62 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="92" x="191" y="41.1884">- Tests locaux</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="169" x="191" y="56.4989">- Modifications fr&#233;quentes</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="114" x="191" y="71.8095">- Donn&#233;es de test</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="127" x="191" y="87.12">- Pas de contraintes</text></g><g id="elem_GMN11"><path d="M186,171.86 L186,203.48 L151.65,207.48 L186,211.48 L186,243.1022 A0,0 0 0 0 186,243.1022 L362,243.1022 A0,0 0 0 0 362,243.1022 L362,181.86 L352,171.86 L186,171.86 A0,0 0 0 0 186,171.86 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M352,171.86 L352,181.86 L362,181.86 L352,171.86 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="155" x="192" y="189.4284">- Copie de la production</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="90" x="192" y="204.7389">- Tests finaux</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="153" x="192" y="220.0495">- Donn&#233;es anonymis&#233;es</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="119" x="192" y="235.36">- Validation m&#233;tier</text></g><g id="elem_GMN14"><path d="M184,320.1 L184,351.73 L136.98,355.73 L184,359.73 L184,391.3422 A0,0 0 0 0 184,391.3422 L350,391.3422 A0,0 0 0 0 350,391.3422 L350,330.1 L340,320.1 L184,320.1 A0,0 0 0 0 184,320.1 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M340,320.1 L340,330.1 L350,330.1 L340,320.1 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="145" x="190" y="337.6684">- Environnement client</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="112" x="190" y="352.9789">- Donn&#233;es r&#233;elles</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="132" x="190" y="368.2895">- Haute disponibilit&#233;</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="118" x="190" y="383.6">- Monitoring strict</text></g><!--link dev to staging--><g id="link_dev_staging"><path d="M86.12,77.88 C86.31,105.99 86.6495,154.6301 86.8395,182.7801 " fill="none" id="dev-to-staging" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="86.88,188.78,90.8192,179.7532,86.8463,183.7801,82.8193,179.8072,86.88,188.78" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="67" x="87.53" y="138.4284">Code test&#233;</text></g><!--link staging to prod--><g id="link_staging_prod"><path d="M87.24,226.12 C87.63,254.23 88.2869,302.8806 88.6769,331.0206 " fill="none" id="staging-to-prod" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="88.76,337.02,92.6349,327.9654,88.6907,332.0205,84.6357,328.0763,88.76,337.02" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="73" x="89.06" y="286.6684">Code valid&#233;</text></g><!--SRC=[TLBBJiGm3BptAypUA-uSaD2oWWCWn28kY4D8lCNQr2v9ke0G7zJlw8_Xf5jU4ZrKYcVYcN5yu713Z72pMjwUN9rThC1w4sDLnIrnPu9fuT7ORHEaPxSKBm5IC1mLGau_M5RQJbXhw_Jc4GBQPBZnM5MTtZSDmcB5Emh2ZAtIuWBUAz3l_dGSTkYbwqhz0Km4Xxi9MoVJ43U7DsWn9InWd6eJuJg8wsqYuO9rUYn0-MaRg9syS7qytu8ZM8f3I1ZJE1JMZCpCt6EcxOmdfxoFgc996ekQfmIosJkiuLRxHF1YJVzQ2fVYQ4FMP4iHDc4SddkDXR6Wfnf_730dB1PAyRearWcoZfOA5zb15lmh-vszLeCTORxeJV4yZU67AttOsTMNhc7XjvPYFXJaBYSiRg4TXqGO_XNV3xU6Nm-f2qDv5Nx9Q6pqVYznRdfjuoZgWj0ZUPecdsV5b2JauSSKoAOlwKy0]--></g></svg></div><p id="ufppza_99"><span class="control" id="ufppza_103">D&eacute;veloppement (dev)</span>: Votre terrain de jeu personnel. Vous pouvez tout casser, exp&eacute;rimenter, et faire des erreurs. C'est ici que vous passez la majorit&eacute; de votre temps.</p><p id="ufppza_100"><span class="control" id="ufppza_104">Staging/Recette</span>: La r&eacute;p&eacute;tition g&eacute;n&eacute;rale. Cet environnement est une copie conforme de la production, mais sans les vraies donn&eacute;es clients. C'est ici que vous faites vos tests finaux avant de d&eacute;ployer.</p><p id="ufppza_101"><span class="control" id="ufppza_105">Production</span>: L'environnement r&eacute;el utilis&eacute; par vos clients. Tout doit y fonctionner parfaitement. Toute erreur ici a un impact direct sur les utilisateurs.</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_102"><p id="ufppza_106"><span class="control" id="ufppza_108">Note</span></p><p id="ufppza_107">Certaines organisations ajoutent d'autres environnements : QA (Quality Assurance), UAT (User Acceptance Testing), ou Pre-production. Le nombre d'environnements d&eacute;pend de votre contexte et de vos contraintes.</p></aside></section><section class="chapter"><h4 id="environnements-ph-m-res" data-toc="environnements-ph-m-res">Environnements &eacute;ph&eacute;m&egrave;res</h4><p id="ufppza_109">Imaginez maintenant que pour chaque nouvelle fonctionnalit&eacute;, vous cr&eacute;ez un restaurant temporaire juste pour la tester, puis vous le d&eacute;truisez une fois la validation faite. C'est le concept des <span class="control" id="ufppza_113">environnements &eacute;ph&eacute;m&egrave;res</span> ou <span class="control" id="ufppza_114">feature branches</span>.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 891.5 382"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="891.5" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M366.789,48.309L328.533,54.758C290.276,61.206,213.763,74.103,175.507,82.635C137.25,91.167,137.25,95.333,137.25,98.833C137.25,102.333,137.25,105.167,137.25,106.583L137.25,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_1" d="M445.75,62L445.75,66.167C445.75,70.333,445.75,78.667,445.75,84.917C445.75,91.167,445.75,95.333,445.75,98.833C445.75,102.333,445.75,105.167,445.75,106.583L445.75,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_D_2" d="M524.711,48.309L562.967,54.758C601.224,61.206,677.737,74.103,715.993,82.635C754.25,91.167,754.25,95.333,754.25,98.833C754.25,102.333,754.25,105.167,754.25,106.583L754.25,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_E_3" d="M137.25,166L137.25,170.167C137.25,174.333,137.25,182.667,137.25,188.917C137.25,195.167,137.25,199.333,137.25,202.833C137.25,206.333,137.25,209.167,137.25,210.583L137.25,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_F_4" d="M445.75,166L445.75,170.167C445.75,174.333,445.75,182.667,445.75,188.917C445.75,195.167,445.75,199.333,445.75,202.833C445.75,206.333,445.75,209.167,445.75,210.583L445.75,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_G_5" d="M754.25,166L754.25,170.167C754.25,174.333,754.25,182.667,754.25,188.917C754.25,195.167,754.25,199.333,754.25,202.833C754.25,206.333,754.25,209.167,754.25,210.583L754.25,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_H_6" d="M137.25,270L137.25,274.167C137.25,278.333,137.25,286.667,137.25,292.917C137.25,299.167,137.25,303.333,137.25,306.833C137.25,310.333,137.25,313.167,137.25,314.583L137.25,316"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_I_7" d="M445.75,270L445.75,274.167C445.75,278.333,445.75,286.667,445.75,292.917C445.75,299.167,445.75,303.333,445.75,306.833C445.75,310.333,445.75,313.167,445.75,314.583L445.75,316"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" id="L_G_J_8" d="M754.25,270L754.25,274.167C754.25,278.333,754.25,286.667,754.25,292.917C754.25,299.167,754.25,303.333,754.25,306.833C754.25,310.333,754.25,313.167,754.25,314.583L754.25,316"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(445.75, 35)" id="flowchart-A-14583" class="node default"><rect height="54" width="157.921875" y="-27" x="-78.9609375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-48.9609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="97.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Branche main</p></span></div></foreignObject></g></g><g transform="translate(137.25, 139)" id="flowchart-B-14584" class="node default"><rect height="54" width="195.71875" y="-27" x="-97.859375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-67.859375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="135.71875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Feature: Login SSO</p></span></div></foreignObject></g></g><g transform="translate(445.75, 139)" id="flowchart-C-14586" class="node default"><rect height="54" width="201.171875" y="-27" x="-100.5859375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-70.5859375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="141.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Feature: Dashboard</p></span></div></foreignObject></g></g><g transform="translate(754.25, 139)" id="flowchart-D-14588" class="node default"><rect height="54" width="169.609375" y="-27" x="-84.8046875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-54.8046875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="109.609375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Feature: API v2</p></span></div></foreignObject></g></g><g transform="translate(137.25, 243)" id="flowchart-E-14590" class="node default"><rect height="54" width="258.5" y="-27" x="-129.25" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-99.25, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="198.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Environnement éphémère 1</p></span></div></foreignObject></g></g><g transform="translate(445.75, 243)" id="flowchart-F-14592" class="node default"><rect height="54" width="258.5" y="-27" x="-129.25" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-99.25, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="198.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Environnement éphémère 2</p></span></div></foreignObject></g></g><g transform="translate(754.25, 243)" id="flowchart-G-14594" class="node default"><rect height="54" width="258.5" y="-27" x="-129.25" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-99.25, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="198.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Environnement éphémère 3</p></span></div></foreignObject></g></g><g transform="translate(137.25, 347)" id="flowchart-H-14596" class="node default"><rect height="54" width="220.90625" y="-27" x="-110.453125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-80.453125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="160.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Supprimé après merge</p></span></div></foreignObject></g></g><g transform="translate(445.75, 347)" id="flowchart-I-14598" class="node default"><rect height="54" width="220.90625" y="-27" x="-110.453125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-80.453125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="160.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Supprimé après merge</p></span></div></foreignObject></g></g><g transform="translate(754.25, 347)" id="flowchart-J-14600" class="node default"><rect height="54" width="220.90625" y="-27" x="-110.453125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-80.453125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="160.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Supprimé après merge</p></span></div></foreignObject></g></g></g></g></g></svg><p id="ufppza_111">Ces environnements permettent :</p><ul class="list _bullet" id="ufppza_112"><li class="list__item" id="ufppza_115"><p id="ufppza_119">De tester une fonctionnalit&eacute; isol&eacute;ment</p></li><li class="list__item" id="ufppza_116"><p id="ufppza_120">De partager un lien de d&eacute;mo avec un client</p></li><li class="list__item" id="ufppza_117"><p id="ufppza_121">D'&eacute;viter les conflits entre d&eacute;veloppeurs</p></li><li class="list__item" id="ufppza_118"><p id="ufppza_122">De faire des tests de validation m&eacute;tier avant le merge</p></li></ul></section><section class="chapter"><h4 id="infrastructure-as-code-iac" data-toc="infrastructure-as-code-iac">Infrastructure as Code (IaC)</h4><p id="ufppza_123">Pour g&eacute;rer tous ces environnements, vous ne pouvez pas tout configurer manuellement &agrave; chaque fois. C'est l&agrave; qu'intervient l' <span class="control" id="ufppza_129">Infrastructure as Code</span>: vous d&eacute;crivez votre infrastructure dans des fichiers (comme du code), et des outils automatisent la cr&eacute;ation.</p><p id="ufppza_124">C'est comme avoir un plan architectural d&eacute;taill&eacute; : au lieu de dire oralement &quot;mets un serveur ici, une base de donn&eacute;es l&agrave;&quot;, vous &eacute;crivez tout dans un fichier, et un robot suit vos instructions &agrave; la lettre.</p><div class="code-block" data-lang="yaml">
+# Exemple avec docker-compose.yml
+version: '3.8'
+
+services:
+  app:
+    image: myapp:${ENV_TAG:-dev}
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      DATABASE_URL: ${DATABASE_URL}
+    ports:
+      - &quot;${APP_PORT:-8000}:8000&quot;
+</div><p id="ufppza_126">Le contexte : Ce fichier Docker Compose utilise des variables d'environnement pour s'adapter automatiquement. Selon l'environnement (dev, staging, prod), les valeurs changent, mais la structure reste la m&ecirc;me.</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_127"><p id="ufppza_130"><span class="control" id="ufppza_132">Warning</span></p><p id="ufppza_131">Le <span class="control" id="ufppza_133">configuration drift</span> est un danger r&eacute;el : c'est quand vos environnements divergent progressivement. Par exemple, vous ajoutez manuellement une variable sur staging, mais oubliez de le faire en production. R&eacute;sultat : un bug appara&icirc;t en production mais pas en staging. L'IaC aide &agrave; &eacute;viter ce probl&egrave;me.</p></aside></section></section><section class="chapter"><h3 id="1-2-configuration-par-environnement-symfony" data-toc="1-2-configuration-par-environnement-symfony">1.2 Configuration par environnement Symfony</h3><section class="chapter"><h4 id="la-hi-rarchie-des-fichiers-env" data-toc="la-hi-rarchie-des-fichiers-env">La hi&eacute;rarchie des fichiers .env</h4><p id="ufppza_137">Symfony utilise un syst&egrave;me de fichiers <code class="code" id="ufppza_143">.env</code> en cascade, comme des filtres qui se superposent :</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 666.171875 70"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="666.171875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M99.281,35L103.448,35C107.615,35,115.948,35,122.198,35C128.448,35,132.615,35,136.115,35C139.615,35,142.448,35,143.865,35L145.281,35"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M278.781,35L282.948,35C287.115,35,295.448,35,301.698,35C307.948,35,312.115,35,315.615,35C319.115,35,321.948,35,323.365,35L324.781,35"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M449.359,35L453.526,35C457.693,35,466.026,35,472.276,35C478.526,35,482.693,35,486.193,35C489.693,35,492.526,35,493.943,35L495.359,35"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(53.640625, 35)" id="flowchart-A-14693" class="node default"><rect height="54" width="91.28125" y="-27" x="-45.640625" data-et="node" data-id="abc" style="fill:#e1f5ff !important" class="basic label-container"></rect><g transform="translate(-15.640625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="31.28125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>.env</p></span></div></foreignObject></g></g><g transform="translate(214.03125, 35)" id="flowchart-B-14694" class="node default"><rect height="54" width="129.5" y="-27" x="-64.75" data-et="node" data-id="abc" style="fill:#fff3cd !important" class="basic label-container"></rect><g transform="translate(-34.75, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="69.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>.env.local</p></span></div></foreignObject></g></g><g transform="translate(389.0703125, 35)" id="flowchart-C-14696" class="node default"><rect height="54" width="120.578125" y="-27" x="-60.2890625" data-et="node" data-id="abc" style="fill:#d4edda !important" class="basic label-container"></rect><g transform="translate(-30.2890625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="60.578125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>.env.dev</p></span></div></foreignObject></g></g><g transform="translate(578.765625, 35)" id="flowchart-D-14698" class="node default"><rect height="54" width="158.8125" y="-27" x="-79.40625" data-et="node" data-id="abc" style="fill:#f8d7da !important" class="basic label-container"></rect><g transform="translate(-49.40625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="98.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>.env.dev.local</p></span></div></foreignObject></g></g></g></g></g></svg><p id="ufppza_139"><span class="control" id="ufppza_144">Ordre de priorit&eacute;</span> (du plus faible au plus fort) :</p><ol class="list _decimal" id="ufppza_140" type="1"><li class="list__item" id="ufppza_145"><p id="ufppza_149"><code class="code" id="ufppza_150">.env</code>: Valeurs par d&eacute;faut, commit&eacute;es dans Git</p></li><li class="list__item" id="ufppza_146"><p id="ufppza_151"><code class="code" id="ufppza_152">.env.local</code>: Surcharge locale, <span class="control" id="ufppza_153">non commit&eacute;</span></p></li><li class="list__item" id="ufppza_147"><p id="ufppza_154"><code class="code" id="ufppza_155">.env.{environment}</code>: Configuration sp&eacute;cifique (ex: <code class="code" id="ufppza_156">.env.prod</code>), commit&eacute;e</p></li><li class="list__item" id="ufppza_148"><p id="ufppza_157"><code class="code" id="ufppza_158">.env.{environment}.local</code>: Surcharge locale sp&eacute;cifique, <span class="control" id="ufppza_159">non commit&eacute;e</span></p></li></ol><div class="tabs" id="ufppza_141" data-anchors="[ufppza_160,ufppza_161,ufppza_162]"><div class="tabs__content" data-gtm="tab" id="ufppza_160" data-title=".env (Base)"><div class="code-block" data-lang="bash" data-title="Bash">
+# Configuration par défaut - TOUJOURS COMMITER CE FICHIER
+APP_ENV=dev
+APP_SECRET=changeme
+
+# Database
+DATABASE_URL=&quot;postgresql://user:pass@localhost:5432/myapp?
+    serverVersion=15&amp;charset=utf8&quot;
+
+# Redis
+REDIS_URL=redis://localhost:6379
+
+# Mailer (configuration dev par défaut)
+MAILER_DSN=smtp://localhost:1025
+</div><p id="ufppza_164">Le contexte : Ce fichier contient les valeurs par d&eacute;faut pour tous les d&eacute;veloppeurs. Il est versionn&eacute; dans Git pour que tout le monde parte sur la m&ecirc;me base.</p></div><div class="tabs__content" data-gtm="tab" id="ufppza_161" data-title=".env.local (Personnel)"><div class="code-block" data-lang="bash" data-title="Bash">
+# Surcharge personnelle - NE JAMAIS COMMITER
+# Chaque développeur a ses propres valeurs
+
+DATABASE_URL=&quot;postgresql://john:secret@localhost:5432/myapp_john?
+    serverVersion=15&quot;
+MAILER_DSN=null://null
+</div><p id="ufppza_166">Le contexte : Ce fichier contient vos configurations personnelles. Il est dans <code class="code" id="ufppza_167">.gitignore</code> pour ne pas &eacute;craser les configurations des autres d&eacute;veloppeurs.</p></div><div class="tabs__content" data-gtm="tab" id="ufppza_162" data-title=".env.prod (Production)"><div class="code-block" data-lang="bash" data-title="Bash">
+# Configuration production - COMMITER CE FICHIER
+APP_ENV=prod
+APP_DEBUG=0
+
+# Ces valeurs seront surchargées par .env.prod.local
+# qui contient les vraies valeurs sensibles
+DATABASE_URL=&quot;postgresql://db.prod:5432/myapp&quot;
+REDIS_URL=redis://cache.prod:6379
+</div><p id="ufppza_169">Le contexte : Ce fichier contient la configuration de production, mais sans les donn&eacute;es sensibles (qui sont dans <code class="code" id="ufppza_170">.env.prod.local</code> ou des secrets).</p></div></div><aside class="prompt" data-type="tip" data-title="" id="ufppza_142"><p id="ufppza_171"><span class="control" id="ufppza_173">Tip</span></p><p id="ufppza_172"><span class="control" id="ufppza_174">Bonne pratique</span>: Ne mettez JAMAIS de vraies informations sensibles (mots de passe, API keys) dans les fichiers <code class="code" id="ufppza_175">.env</code> committ&eacute;s. Utilisez <code class="code" id="ufppza_176">.env.local</code> en d&eacute;veloppement, et des gestionnaires de secrets en production (comme les secrets Docker, Kubernetes, ou des services comme Vault).</p></aside></section><section class="chapter"><h4 id="parameters-et-services-conditionnels" data-toc="parameters-et-services-conditionnels">Parameters et services conditionnels</h4><p id="ufppza_177">Symfony permet de d&eacute;finir des param&egrave;tres diff&eacute;rents selon l'environnement :</p><div class="code-block" data-lang="yaml">
+# config/services.yaml
+parameters:
+    app.max_upload_size: 10485760  # 10 MB par défaut
+
+when@dev:
+    parameters:
+        app.max_upload_size: 104857600  # 100 MB en dev
+
+when@prod:
+    parameters:
+        app.max_upload_size: 5242880   # 5 MB en prod
+</div><p id="ufppza_179">Le contexte : Ici, on permet des uploads plus gros en d&eacute;veloppement (pour tester facilement), mais on les limite en production (pour &eacute;conomiser de l'espace et de la bande passante).</p><p id="ufppza_180">Vous pouvez aussi activer des services uniquement dans certains environnements :</p><div class="code-block" data-lang="yaml">
+# config/services.yaml
+services:
+    # Service commun à tous les environnements
+    App\Service\EmailService:
+        arguments:
+            $mailer: '@mailer'
+
+when@dev:
+    services:
+        # Service actif seulement en dev
+        App\Service\DebugLogger:
+            arguments:
+                $logPath: '%kernel.logs_dir%/debug.log'
+
+when@prod:
+    services:
+        # Service actif seulement en prod
+        App\Service\CacheWarmer:
+            tags: ['kernel.cache_warmer']
+</div><p id="ufppza_182">Le contexte : Le <code class="code" id="ufppza_183">DebugLogger</code> ne sert qu'en d&eacute;veloppement pour voir ce qui se passe en d&eacute;tail. Le <code class="code" id="ufppza_184">CacheWarmer</code> n'est utile qu'en production pour optimiser les performances. Pourquoi charger des services inutiles ?</p></section><section class="chapter"><h4 id="feature-flags" data-toc="feature-flags">Feature flags</h4><p id="ufppza_185">Les <span class="control" id="ufppza_192">feature flags</span> (ou feature toggles) sont comme des interrupteurs pour vos fonctionnalit&eacute;s. Vous pouvez activer/d&eacute;sactiver une fonctionnalit&eacute; sans d&eacute;ployer de code.</p><div class="code-block" data-lang="php">
+// src/Service/FeatureFlag.php
+namespace App\Service;
+
+class FeatureFlag
+{
+    private array $flags;
+
+    public function __construct(
+        private string $environment
+    ) {
+        // Configuration des flags par environnement
+        $this-&gt;flags = [
+            'new_dashboard' =&gt; [
+                'dev' =&gt; true,
+                'staging' =&gt; true,
+                'prod' =&gt; false,  // Pas encore en prod
+            ],
+            'api_v2' =&gt; [
+                'dev' =&gt; true,
+                'staging' =&gt; false,
+                'prod' =&gt; false,
+            ],
+        ];
+    }
+
+    public function isEnabled(string $flag): bool
+    {
+        return $this-&gt;flags[$flag][$this-&gt;environment] ?? false;
+    }
+}
+</div><p id="ufppza_187">Le contexte : Ce service permet de tester une nouvelle fonctionnalit&eacute; en dev et staging, mais de la garder d&eacute;sactiv&eacute;e en production jusqu'&agrave; ce qu'elle soit pr&ecirc;te. Tr&egrave;s utile pour le d&eacute;ploiement continu.</p><p id="ufppza_188">Utilisation dans un contr&ocirc;leur :</p><div class="code-block" data-lang="php">
+#[Route('/dashboard', name: 'dashboard')]
+public function dashboard(FeatureFlag $featureFlag): Response
+{
+    if ($featureFlag-&gt;isEnabled('new_dashboard')) {
+        return $this-&gt;render('dashboard/new_version.html.twig');
+    }
+    
+    return $this-&gt;render('dashboard/old_version.html.twig');
+}
+</div><aside class="prompt" data-type="tip" data-title="" id="ufppza_190"><p id="ufppza_193"><span class="control" id="ufppza_195">Note</span></p><p id="ufppza_194">Pour des feature flags plus avanc&eacute;s (avec interface d'administration, rollout progressif, A/B testing), utilisez des solutions comme <span class="control" id="ufppza_196">Unleash</span>, <span class="control" id="ufppza_197">LaunchDarkly</span>, ou <span class="control" id="ufppza_198">FlagSmith</span>.</p></aside></section></section><section class="chapter"><h3 id="1-3-configuration-par-environnement-react" data-toc="1-3-configuration-par-environnement-react">1.3 Configuration par environnement React</h3><section class="chapter"><h4 id="variables-d-environnement" data-toc="variables-d-environnement">Variables d'environnement</h4><p id="ufppza_202">React (via Create React App ou Vite) utilise aussi des fichiers <code class="code" id="ufppza_209">.env</code>, mais avec une syntaxe sp&eacute;cifique :</p><div class="tabs" id="ufppza_203" data-anchors="[ufppza_210,ufppza_211]"><div class="tabs__content" data-gtm="tab" id="ufppza_210" data-title=".env.development"><div class="code-block" data-lang="bash" data-title="Bash">
+# Environnement de développement
+REACT_APP_API_URL=http://localhost:8000/api
+REACT_APP_WS_URL=ws://localhost:8000/ws
+REACT_APP_ENABLE_REDUX_DEVTOOLS=true
+REACT_APP_LOG_LEVEL=debug
+</div></div><div class="tabs__content" data-gtm="tab" id="ufppza_211" data-title=".env.production"><div class="code-block" data-lang="bash" data-title="Bash">
+# Environnement de production
+REACT_APP_API_URL=https://api.monapp.com
+REACT_APP_WS_URL=wss://api.monapp.com/ws
+REACT_APP_ENABLE_REDUX_DEVTOOLS=false
+REACT_APP_LOG_LEVEL=error
+</div></div></div><p id="ufppza_204">Le contexte : Les variables commencent par <code class="code" id="ufppza_214">REACT_APP_</code> (ou <code class="code" id="ufppza_215">VITE_</code> avec Vite) pour &ecirc;tre accessibles dans le code. React les injecte au moment du build.</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_205"><p id="ufppza_216"><span class="control" id="ufppza_218">Warning</span></p><p id="ufppza_217">Les variables React sont <span class="control" id="ufppza_219">inject&eacute;es au build</span>, pas au runtime. Cela signifie que si vous buildez votre application avec <code class="code" id="ufppza_220">.env.production</code>, vous ne pouvez pas changer ces valeurs apr&egrave;s sans rebuilder. C'est diff&eacute;rent de Symfony o&ugrave; les variables sont lues au runtime.</p></aside><p id="ufppza_206">Utilisation dans le code :</p><div class="code-block" data-lang="ts">
+// src/config/api.ts
+export const apiConfig = {
+    baseURL: process.env.REACT_APP_API_URL || 
+        'http://localhost:8000/api',
+    websocketURL: process.env.REACT_APP_WS_URL || 
+        'ws://localhost:8000/ws',
+    enableDevTools: 
+        process.env.REACT_APP_ENABLE_REDUX_DEVTOOLS === 'true',
+    logLevel: process.env.REACT_APP_LOG_LEVEL || 'info',
+};
+
+// src/services/api.ts
+import axios from 'axios';
+import { apiConfig } from '../config/api';
+
+const api = axios.create({
+    baseURL: apiConfig.baseURL,
+    timeout: 10000,
+    headers: {
+        'Content-Type': 'application/json',
+    },
+});
+
+// Ajout de logs uniquement en développement
+if (apiConfig.logLevel === 'debug') {
+    api.interceptors.request.use(request =&gt; {
+        console.log('Request:', request);
+        return request;
+    });
+}
+
+export default api;
+</div><p id="ufppza_208">Le contexte : On centralise la configuration dans un fichier d&eacute;di&eacute;, et on s'adapte selon l'environnement. Les logs ne sont activ&eacute;s qu'en d&eacute;veloppement.</p></section><section class="chapter"><h4 id="configuration-au-runtime-solution-avanc-e" data-toc="configuration-au-runtime-solution-avanc-e">Configuration au runtime (solution avanc&eacute;e)</h4><p id="ufppza_221">Pour avoir une vraie configuration runtime (changeable sans rebuild), vous pouvez utiliser un endpoint API :</p><div class="code-block" data-lang="ts">
+// src/config/runtime.ts
+interface RuntimeConfig {
+    apiUrl: string;
+    features: {
+        newDashboard: boolean;
+        betaFeatures: boolean;
+    };
+}
+
+let runtimeConfig: RuntimeConfig | null = null;
+
+export async function loadRuntimeConfig(): Promise&lt;RuntimeConfig&gt; {
+    if (runtimeConfig) {
+        return runtimeConfig;
+    }
+    
+    // Appel à un endpoint qui retourne la config
+    const response = await fetch('/config.json');
+    runtimeConfig = await response.json();
+    
+    return runtimeConfig;
+}
+
+export function getRuntimeConfig(): RuntimeConfig {
+    if (!runtimeConfig) {
+        throw new Error(
+            'Runtime config not loaded. ' +
+            'Call loadRuntimeConfig() first.'
+        );
+    }
+    return runtimeConfig;
+}
+</div><p id="ufppza_223">Le contexte : On charge la configuration depuis un fichier JSON servi par le serveur. Cela permet de changer la configuration sans rebuilder le frontend.</p><div class="code-block" data-lang="ts">
+// src/App.tsx
+import React, { useEffect, useState } from 'react';
+import { loadRuntimeConfig } from './config/runtime';
+
+function App() {
+    const [configLoaded, setConfigLoaded] = useState(false);
+    
+    useEffect(() =&gt; {
+        loadRuntimeConfig()
+            .then(() =&gt; setConfigLoaded(true))
+            .catch(error =&gt; 
+                console.error('Failed to load config:', error)
+            );
+    }, []);
+    
+    if (!configLoaded) {
+        return &lt;div&gt;Loading configuration...&lt;/div&gt;;
+    }
+    
+    return &lt;YourApp /&gt;;
+}
+</div></section><section class="chapter"><h4 id="feature-toggles-c-t-react" data-toc="feature-toggles-c-t-react">Feature toggles c&ocirc;t&eacute; React</h4><div class="code-block" data-lang="ts">
+// src/hooks/useFeatureFlag.ts
+import { getRuntimeConfig } from '../config/runtime';
+
+export function useFeatureFlag(flagName: string): boolean {
+    const config = getRuntimeConfig();
+    return config.features[flagName] ?? false;
+}
+
+// Utilisation dans un composant
+function Dashboard() {
+    const newDashboardEnabled = useFeatureFlag('newDashboard');
+    
+    if (newDashboardEnabled) {
+        return &lt;NewDashboard /&gt;;
+    }
+    
+    return &lt;OldDashboard /&gt;;
+}
+</div></section></section><section class="chapter"><h3 id="1-4-base-de-donn-es-par-environnement" data-toc="1-4-base-de-donn-es-par-environnement">1.4 Base de donn&eacute;es par environnement</h3><section class="chapter"><h4 id="strat-gies-de-donn-es" data-toc="strat-gies-de-donn-es">Strat&eacute;gies de donn&eacute;es</h4><p id="ufppza_229">Chaque environnement a besoin de donn&eacute;es diff&eacute;rentes :</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 654.390625 302"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="654.390625" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M238.602,55.04L214.781,60.367C190.961,65.693,143.32,76.347,119.5,83.757C95.68,91.167,95.68,95.333,95.68,98.833C95.68,102.333,95.68,105.167,95.68,106.583L95.68,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_1" d="M328.219,62L328.219,66.167C328.219,70.333,328.219,78.667,328.219,84.917C328.219,91.167,328.219,95.333,328.219,98.833C328.219,102.333,328.219,105.167,328.219,106.583L328.219,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_D_2" d="M417.836,55.129L441.486,60.441C465.135,65.752,512.435,76.376,536.085,83.771C559.734,91.167,559.734,95.333,559.734,98.833C559.734,102.333,559.734,105.167,559.734,106.583L559.734,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_B1_3" d="M95.68,166L95.68,170.167C95.68,174.333,95.68,182.667,95.68,188.917C95.68,195.167,95.68,199.333,95.68,202.833C95.68,206.333,95.68,209.167,95.68,210.583L95.68,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_C1_4" d="M328.219,166L328.219,170.167C328.219,174.333,328.219,182.667,328.219,188.917C328.219,195.167,328.219,199.333,328.219,202.833C328.219,206.333,328.219,209.167,328.219,210.583L328.219,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_D1_5" d="M559.734,166L559.734,170.167C559.734,174.333,559.734,182.667,559.734,188.917C559.734,195.167,559.734,199.333,559.734,202.833C559.734,206.333,559.734,209.167,559.734,210.583L559.734,212"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(328.21875, 35)" id="flowchart-A-14783" class="node default"><rect height="54" width="179.234375" y="-27" x="-89.6171875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-59.6171875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="119.234375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Base de données</p></span></div></foreignObject></g></g><g transform="translate(95.6796875, 139)" id="flowchart-B-14784" class="node default"><rect height="54" width="172.375" y="-27" x="-86.1875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-56.1875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="112.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Développement</p></span></div></foreignObject></g></g><g transform="translate(328.21875, 139)" id="flowchart-C-14786" class="node default"><rect height="54" width="111.984375" y="-27" x="-55.9921875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-25.9921875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="51.984375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Staging</p></span></div></foreignObject></g></g><g transform="translate(559.734375, 139)" id="flowchart-D-14788" class="node default"><rect height="54" width="137.03125" y="-27" x="-68.515625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-38.515625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="77.03125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Production</p></span></div></foreignObject></g></g><g transform="translate(95.6796875, 255)" id="flowchart-B1-14790" class="node default"><rect height="78" width="175.359375" y="-39" x="-87.6796875" data-et="node" data-id="abc" style="fill:#e1f5ff !important" class="basic label-container"></rect><g transform="translate(-57.6796875, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="115.359375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Fixtures<br>Données de test</p></span></div></foreignObject></g></g><g transform="translate(328.21875, 255)" id="flowchart-C1-14792" class="node default"><rect height="78" width="189.71875" y="-39" x="-94.859375" data-et="node" data-id="abc" style="fill:#fff3cd !important" class="basic label-container"></rect><g transform="translate(-64.859375, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="129.71875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Copie anonymisée<br>de la production</p></span></div></foreignObject></g></g><g transform="translate(559.734375, 255)" id="flowchart-D1-14794" class="node default"><rect height="78" width="173.3125" y="-39" x="-86.65625" data-et="node" data-id="abc" style="fill:#f8d7da !important" class="basic label-container"></rect><g transform="translate(-56.65625, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="113.3125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Données réelles<br>clients</p></span></div></foreignObject></g></g></g></g></g></svg><p id="ufppza_231"><span class="control" id="ufppza_239">D&eacute;veloppement</span>: Utilisez des <span class="control" id="ufppza_240">fixtures</span> (donn&eacute;es factices). Doctrine a un bundle pour &ccedil;a :</p><div class="code-block" data-lang="php">
+// src/DataFixtures/UserFixtures.php
+namespace App\DataFixtures;
+
+use App\Entity\User;
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\
+    UserPasswordHasherInterface;
+
+class UserFixtures extends Fixture
+{
+    public function __construct(
+        private UserPasswordHasherInterface $passwordHasher
+    ) {}
+
+    public function load(ObjectManager $manager): void
+    {
+        // Créer des utilisateurs de test
+        $users = [
+            ['email' =&gt; 'admin@test.com', 'role' =&gt; 'ROLE_ADMIN'],
+            ['email' =&gt; 'user@test.com', 'role' =&gt; 'ROLE_USER'],
+            ['email' =&gt; 'demo@test.com', 'role' =&gt; 'ROLE_DEMO'],
+        ];
+
+        foreach ($users as $userData) {
+            $user = new User();
+            $user-&gt;setEmail($userData['email']);
+            $user-&gt;setRoles([$userData['role']]);
+            $user-&gt;setPassword(
+                $this-&gt;passwordHasher-&gt;hashPassword($user, 'password')
+            );
+            
+            $manager-&gt;persist($user);
+        }
+
+        $manager-&gt;flush();
+    }
+}
+</div><p id="ufppza_233">Le contexte : Les fixtures cr&eacute;ent des donn&eacute;es de test reproductibles. Chaque d&eacute;veloppeur peut r&eacute;initialiser sa base avec <code class="code" id="ufppza_241">php bin/console doctrine:fixtures:load</code> et retrouver le m&ecirc;me &eacute;tat.</p><p id="ufppza_234"><span class="control" id="ufppza_242">Staging</span>: Utilisez une copie <span class="control" id="ufppza_243">anonymis&eacute;e</span> de la production :</p><section class="procedure-steps"><h3 id="anonymize-data" data-toc="anonymize-data">Anonymisation des données</h3><ol class="list _decimal"><li class="list__item" id="ufppza_244"><p>Faites un dump de la production</p></li><li class="list__item" id="ufppza_245"><p>Anonymisez les donn&eacute;es sensibles (emails, noms, t&eacute;l&eacute;phones)</p></li><li class="list__item" id="ufppza_246"><p>Restaurez dans staging</p></li></ol></section><div class="code-block" data-lang="sql">
+-- Script d'anonymisation PostgreSQL
+UPDATE users 
+SET email = CONCAT('user', id, '@example.com'),
+    first_name = 'User',
+    last_name = CONCAT('Test', id),
+    phone = NULL;
+
+UPDATE addresses
+SET street = 'Test Street',
+    city = 'Test City',
+    postal_code = '00000';
+</div><p id="ufppza_237">Le contexte : L'anonymisation prot&egrave;ge les donn&eacute;es clients tout en gardant des donn&eacute;es r&eacute;alistes pour les tests. Respectez le RGPD !</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_238"><p id="ufppza_247"><span class="control" id="ufppza_249">Warning</span></p><p id="ufppza_248">L'anonymisation doit &ecirc;tre <span class="control" id="ufppza_250">irr&eacute;versible</span>. Ne vous contentez pas de remplacer &quot;Jean Dupont&quot; par &quot;User 123&quot; si vous pouvez retrouver l'original. Utilisez des outils comme <span class="control" id="ufppza_251">postgresql_anonymizer</span> ou <span class="control" id="ufppza_252">Faker</span> pour une vraie anonymisation.</p></aside></section><section class="chapter"><h4 id="migrations-et-rollbacks" data-toc="migrations-et-rollbacks">Migrations et rollbacks</h4><p id="ufppza_253">Les migrations doivent &ecirc;tre <span class="control" id="ufppza_258">idempotentes</span> (ex&eacute;cutables plusieurs fois sans probl&egrave;me) et <span class="control" id="ufppza_259">r&eacute;versibles</span>:</p><div class="code-block" data-lang="php">
+// migrations/Version20240206120000.php
+public function up(Schema $schema): void
+{
+    // Ajouter une colonne seulement si elle n'existe pas
+    if (!$schema-&gt;getTable('users')-&gt;hasColumn('last_login')) {
+        $this-&gt;addSql(
+            'ALTER TABLE users ADD last_login TIMESTAMP NULL'
+        );
+    }
+}
+
+public function down(Schema $schema): void
+{
+    // Rollback : supprimer la colonne
+    if ($schema-&gt;getTable('users')-&gt;hasColumn('last_login')) {
+        $this-&gt;addSql('ALTER TABLE users DROP COLUMN last_login');
+    }
+}
+</div><p id="ufppza_255">Le contexte : Le <code class="code" id="ufppza_260">up()</code> applique la migration, le <code class="code" id="ufppza_261">down()</code> la d&eacute;fait. Testez toujours vos rollbacks en cas de probl&egrave;me en production.</p><section class="procedure-steps"><h3 id="migration-workflow" data-toc="migration-workflow">Workflow de migration</h3><ol class="list _decimal"><li class="list__item" id="ufppza_262"><p>G&eacute;n&eacute;rer la migration : <code class="code" id="ufppza_269">php bin/console make:migration</code></p></li><li class="list__item" id="ufppza_263"><p>V&eacute;rifier le SQL g&eacute;n&eacute;r&eacute;</p></li><li class="list__item" id="ufppza_264"><p>Tester en dev : <code class="code" id="ufppza_270">php bin/console doctrine:migrations:migrate</code></p></li><li class="list__item" id="ufppza_265"><p>Tester le rollback : <code class="code" id="ufppza_271">php bin/console doctrine:migrations:migrate prev</code></p></li><li class="list__item" id="ufppza_266"><p>Re-migrer et valider</p></li><li class="list__item" id="ufppza_267"><p>Commiter la migration</p></li><li class="list__item" id="ufppza_268"><p>D&eacute;ployer en staging, puis en production</p></li></ol></section></section></section><section class="chapter"><h3 id="1-5-ci-cd-multi-environnement" data-toc="1-5-ci-cd-multi-environnement">1.5 CI/CD multi-environnement</h3><section class="chapter"><h4 id="pipeline-par-environnement" data-toc="pipeline-par-environnement">Pipeline par environnement</h4><p id="ufppza_274">Voici un workflow GitHub Actions qui d&eacute;ploie sur diff&eacute;rents environnements selon la branche :</p><div class="code-block" data-lang="yaml">
+# .github/workflows/deploy.yml
+name: Deploy
+
+on:
+  push:
+    branches: [develop, staging, main]
+  pull_request:
+    branches: [develop, staging, main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+        
+      - name: Run tests
+        run: php bin/phpunit
+
+  deploy-dev:
+    needs: test
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    environment:
+      name: development
+      url: https://dev.monapp.com
+    steps:
+      - name: Deploy to Dev
+        run: |
+          echo &quot;Deploying to development...&quot;
+          # Commandes de déploiement
+
+  deploy-staging:
+    needs: test
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.monapp.com
+    steps:
+      - name: Deploy to Staging
+        run: |
+          echo &quot;Deploying to staging...&quot;
+          # Commandes de déploiement
+
+  deploy-prod:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://monapp.com
+    steps:
+      - name: Deploy to Production
+        run: |
+          echo &quot;Deploying to production...&quot;
+          # Commandes de déploiement
+</div><p id="ufppza_276">Le contexte : Ce pipeline ex&eacute;cute les tests sur toutes les branches, puis d&eacute;ploie automatiquement selon la branche. <code class="code" id="ufppza_277">develop</code> va en dev, <code class="code" id="ufppza_278">staging</code> en staging, <code class="code" id="ufppza_279">main</code> en production.</p></section><section class="chapter"><h4 id="approval-gates" data-toc="approval-gates">Approval gates</h4><p id="ufppza_280">Pour la production, ajoutez une validation manuelle :</p><div class="code-block" data-lang="yaml">
+deploy-prod:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://monapp.com
+    steps:
+      - name: Wait for approval
+        uses: trstringer/manual-approval@v1
+        with:
+          secret: ${{ secrets.GITHUB_TOKEN }}
+          approvers: team-lead,ops-team
+          
+      - name: Deploy to Production
+        run: |
+          # Déploiement après approbation
+</div><p id="ufppza_282">Le contexte : Avant de d&eacute;ployer en production, le pipeline attend qu'un membre de l'&eacute;quipe approuve. Cela &eacute;vite les d&eacute;ploiements accidentels.</p></section></section></section><section class="chapter"><h2 id="partie-2-architecture-multi-tenant" data-toc="partie-2-architecture-multi-tenant">Partie 2 : Architecture Multi-tenant</h2><section class="chapter"><h3 id="2-1-concepts-du-multi-tenancy" data-toc="2-1-concepts-du-multi-tenancy">2.1 Concepts du multi-tenancy</h3><section class="chapter"><h4 id="l-analogie-de-l-immeuble" data-toc="l-analogie-de-l-immeuble">L'analogie de l'immeuble</h4><p id="ufppza_294">Imaginez un grand immeuble (votre application). Vous avez plusieurs options pour loger vos locataires (vos clients) :</p><p id="ufppza_295"><span class="control" id="ufppza_302">Option 1 : Un immeuble par locataire</span></p><ul class="list _bullet" id="ufppza_296"><li class="list__item" id="ufppza_303"><p id="ufppza_307">Chaque client a son propre immeuble entier</p></li><li class="list__item" id="ufppza_304"><p id="ufppza_308">Isolation totale</p></li><li class="list__item" id="ufppza_305"><p id="ufppza_309">Tr&egrave;s co&ucirc;teux en maintenance</p></li><li class="list__item" id="ufppza_306"><p id="ufppza_310">C'est l'&eacute;quivalent d'une <span class="control" id="ufppza_311">base de donn&eacute;es par tenant</span></p></li></ul><p id="ufppza_297"><span class="control" id="ufppza_312">Option 2 : Un immeuble avec des &eacute;tages s&eacute;par&eacute;s</span></p><ul class="list _bullet" id="ufppza_298"><li class="list__item" id="ufppza_313"><p id="ufppza_317">Tous les clients sont dans le m&ecirc;me immeuble</p></li><li class="list__item" id="ufppza_314"><p id="ufppza_318">Chaque client a son &eacute;tage priv&eacute;</p></li><li class="list__item" id="ufppza_315"><p id="ufppza_319">Infrastructure partag&eacute;e (ascenseurs, chauffage)</p></li><li class="list__item" id="ufppza_316"><p id="ufppza_320">C'est l'&eacute;quivalent d'un <span class="control" id="ufppza_321">sch&eacute;ma par tenant</span></p></li></ul><p id="ufppza_299"><span class="control" id="ufppza_322">Option 3 : Un immeuble avec des appartements</span></p><ul class="list _bullet" id="ufppza_300"><li class="list__item" id="ufppza_323"><p id="ufppza_327">Tous les clients partagent le m&ecirc;me &eacute;tage</p></li><li class="list__item" id="ufppza_324"><p id="ufppza_328">Chaque appartement est s&eacute;par&eacute; par des murs</p></li><li class="list__item" id="ufppza_325"><p id="ufppza_329">Maximum de partage d'infrastructure</p></li><li class="list__item" id="ufppza_326"><p id="ufppza_330">C'est l'&eacute;quivalent d'une <span class="control" id="ufppza_331">colonne tenant_id</span></p></li></ul><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 688.296875 326"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="688.296875" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M218.562,62L199.763,66.167C180.963,70.333,143.365,78.667,124.565,84.917C105.766,91.167,105.766,95.333,105.766,98.833C105.766,102.333,105.766,105.167,105.766,106.583L105.766,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_1" d="M340.383,62L340.383,66.167C340.383,70.333,340.383,78.667,340.383,84.917C340.383,91.167,340.383,95.333,340.383,98.833C340.383,102.333,340.383,105.167,340.383,106.583L340.383,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_D_2" d="M462.5,61.038L482.793,65.365C503.086,69.692,543.672,78.346,563.965,84.756C584.258,91.167,584.258,95.333,584.258,98.833C584.258,102.333,584.258,105.167,584.258,106.583L584.258,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_B1_3" d="M105.766,166L105.766,170.167C105.766,174.333,105.766,182.667,105.766,188.917C105.766,195.167,105.766,199.333,105.766,202.833C105.766,206.333,105.766,209.167,105.766,210.583L105.766,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_C1_4" d="M340.383,166L340.383,170.167C340.383,174.333,340.383,182.667,340.383,188.917C340.383,195.167,340.383,199.333,340.383,202.833C340.383,206.333,340.383,209.167,340.383,210.583L340.383,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_D1_5" d="M584.258,166L584.258,170.167C584.258,174.333,584.258,182.667,584.258,188.917C584.258,195.167,584.258,199.333,584.258,202.833C584.258,206.333,584.258,209.167,584.258,210.583L584.258,212"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(340.3828125, 35)" id="flowchart-A-14836" class="node default"><rect height="54" width="244.234375" y="-27" x="-122.1171875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-92.1171875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="184.234375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Architecture Multi-tenant</p></span></div></foreignObject></g></g><g transform="translate(105.765625, 139)" id="flowchart-B-14837" class="node default"><rect height="54" width="173.515625" y="-27" x="-86.7578125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-56.7578125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="113.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Base par tenant</p></span></div></foreignObject></g></g><g transform="translate(340.3828125, 139)" id="flowchart-C-14839" class="node default"><rect height="54" width="195.671875" y="-27" x="-97.8359375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-67.8359375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="135.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Schéma par tenant</p></span></div></foreignObject></g></g><g transform="translate(584.2578125, 139)" id="flowchart-D-14841" class="node default"><rect height="54" width="192.078125" y="-27" x="-96.0390625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-66.0390625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="132.078125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Colonne tenant_id</p></span></div></foreignObject></g></g><g transform="translate(105.765625, 267)" id="flowchart-B1-14843" class="node default"><rect height="102" width="195.53125" y="-51" x="-97.765625" data-et="node" data-id="abc" style="fill:#f8d7da !important" class="basic label-container"></rect><g transform="translate(-67.765625, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="135.53125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Isolation maximale<br>Coût élevé<br>Scaling complexe</p></span></div></foreignObject></g></g><g transform="translate(340.3828125, 267)" id="flowchart-C1-14845" class="node default"><rect height="102" width="173.703125" y="-51" x="-86.8515625" data-et="node" data-id="abc" style="fill:#d4edda !important" class="basic label-container"></rect><g transform="translate(-56.8515625, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="113.703125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Bon compromis<br>Isolation forte<br>PostgreSQL only</p></span></div></foreignObject></g></g><g transform="translate(584.2578125, 267)" id="flowchart-D1-14847" class="node default"><rect height="102" width="168.671875" y="-51" x="-84.3359375" data-et="node" data-id="abc" style="fill:#fff3cd !important" class="basic label-container"></rect><g transform="translate(-54.3359375, -36)" style="" class="label"><rect></rect><foreignObject height="72" width="108.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Coût minimal<br>Scaling facile<br>Risque de fuite</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h4 id="cas-d-usage" data-toc="cas-d-usage">Cas d'usage</h4><p id="ufppza_332">Le multi-tenant est <span class="control" id="ufppza_336">essentiel</span> pour les applications SaaS B2B :</p><ul class="list _bullet" id="ufppza_333"><li class="list__item" id="ufppza_337"><p id="ufppza_341"><span class="control" id="ufppza_342">Plateforme de gestion</span>: Chaque entreprise cliente a ses propres donn&eacute;es</p></li><li class="list__item" id="ufppza_338"><p id="ufppza_343"><span class="control" id="ufppza_344">CRM/ERP</span>: Chaque organisation est isol&eacute;e</p></li><li class="list__item" id="ufppza_339"><p id="ufppza_345"><span class="control" id="ufppza_346">Outils collaboratifs</span>: Chaque &eacute;quipe travaille dans son espace</p></li><li class="list__item" id="ufppza_340"><p id="ufppza_347"><span class="control" id="ufppza_348">E-commerce multi-boutiques</span>: Chaque marchand a sa boutique</p></li></ul><aside class="prompt" data-type="tip" data-title="" id="ufppza_334"><p id="ufppza_349"><span class="control" id="ufppza_351">Note</span></p><p id="ufppza_350">Ne confondez pas multi-tenant avec multi-utilisateurs. Dans une application multi-utilisateurs simple (comme Facebook), tous les utilisateurs partagent le m&ecirc;me espace de donn&eacute;es avec des permissions. Dans du multi-tenant, chaque tenant (organisation/entreprise) a son propre espace isol&eacute;.</p></aside></section></section><section class="chapter"><h3 id="2-2-strat-gies-d-isolation-des-donn-es" data-toc="2-2-strat-gies-d-isolation-des-donn-es">2.2 Strat&eacute;gies d'isolation des donn&eacute;es</h3><section class="chapter"><h4 id="comparaison-des-strat-gies" data-toc="comparaison-des-strat-gies">Comparaison des strat&eacute;gies</h4><div class="table-wrapper"><table class="wide" id="ufppza_356"><thead><tr class="ijRowHead" id="ufppza_357"><th id="ufppza_364"><p>Crit&egrave;re</p></th><th id="ufppza_365"><p>Base par tenant</p></th><th id="ufppza_366"><p>Sch&eacute;ma par tenant</p></th><th id="ufppza_367"><p>Colonne tenant_id</p></th></tr></thead><tbody><tr id="ufppza_358"><td id="ufppza_368"><p>Isolation</p></td><td id="ufppza_369"><p>Maximale</p></td><td id="ufppza_370"><p>Forte</p></td><td id="ufppza_371"><p>Moyenne</p></td></tr><tr id="ufppza_359"><td id="ufppza_372"><p>Performance</p></td><td id="ufppza_373"><p>Excellente</p></td><td id="ufppza_374"><p>Bonne</p></td><td id="ufppza_375"><p>Peut se d&eacute;grader</p></td></tr><tr id="ufppza_360"><td id="ufppza_376"><p>Co&ucirc;t</p></td><td id="ufppza_377"><p>&Eacute;lev&eacute;</p></td><td id="ufppza_378"><p>Moyen</p></td><td id="ufppza_379"><p>Faible</p></td></tr><tr id="ufppza_361"><td id="ufppza_380"><p>Scaling</p></td><td id="ufppza_381"><p>Difficile</p></td><td id="ufppza_382"><p>Moyen</p></td><td id="ufppza_383"><p>Facile</p></td></tr><tr id="ufppza_362"><td id="ufppza_384"><p>Migrations</p></td><td id="ufppza_385"><p>Complexes</p></td><td id="ufppza_386"><p>Moyennes</p></td><td id="ufppza_387"><p>Simples</p></td></tr><tr id="ufppza_363"><td id="ufppza_388"><p>Customisation</p></td><td id="ufppza_389"><p>Maximale</p></td><td id="ufppza_390"><p>Bonne</p></td><td id="ufppza_391"><p>Limit&eacute;e</p></td></tr></tbody></table></div></section><section class="chapter"><h4 id="strat-gie-1-base-de-donn-es-par-tenant" data-toc="strat-gie-1-base-de-donn-es-par-tenant">Strat&eacute;gie 1 : Base de donn&eacute;es par tenant</h4><p id="ufppza_392">Chaque tenant a sa propre base de donn&eacute;es physique.</p><div class="code-block" data-lang="yaml">
+# config/packages/doctrine.yaml
+doctrine:
+    dbal:
+        connections:
+            tenant_1:
+                url: '%env(resolve:TENANT_1_DATABASE_URL)%'
+            tenant_2:
+                url: '%env(resolve:TENANT_2_DATABASE_URL)%'
+        default_connection: tenant_1
+</div><p id="ufppza_394">Le contexte : Doctrine peut g&eacute;rer plusieurs connexions. Vous switchez entre les bases selon le tenant actuel.</p><div class="code-block" data-lang="php">
+// src/Service/TenantConnection.php
+namespace App\Service;
+
+use Doctrine\DBAL\Connection;
+use Doctrine\Persistence\
+    ManagerRegistry;
+
+class TenantConnection
+{
+    private ?string $currentTenant = null;
+
+    public function __construct(
+        private ManagerRegistry $registry
+    ) {}
+
+    public function switchTenant(string $tenantId): void
+    {
+        $this-&gt;currentTenant = $tenantId;
+    }
+
+    public function getConnection(): Connection
+    {
+        if (!$this-&gt;currentTenant) {
+            throw new \RuntimeException(
+                'No tenant selected'
+            );
+        }
+
+        // Obtenir la connexion du tenant actuel
+        $connectionName = 'tenant_' . $this-&gt;currentTenant;
+        
+        return $this-&gt;registry
+            -&gt;getConnection($connectionName);
+    }
+}
+</div><p id="ufppza_396">Le contexte : Ce service permet de changer de base de donn&eacute;es dynamiquement selon le tenant.</p><p id="ufppza_397"><span class="control" id="ufppza_402">Avantages</span>:</p><ul class="list _bullet" id="ufppza_398"><li class="list__item" id="ufppza_403"><p id="ufppza_407">Isolation totale (pas de risque de fuite de donn&eacute;es)</p></li><li class="list__item" id="ufppza_404"><p id="ufppza_408">Performance pr&eacute;visible par tenant</p></li><li class="list__item" id="ufppza_405"><p id="ufppza_409">Backup/restore par tenant facile</p></li><li class="list__item" id="ufppza_406"><p id="ufppza_410">Customisation maximale (sch&eacute;ma diff&eacute;rent par tenant possible)</p></li></ul><p id="ufppza_399"><span class="control" id="ufppza_411">Inconv&eacute;nients</span>:</p><ul class="list _bullet" id="ufppza_400"><li class="list__item" id="ufppza_412"><p id="ufppza_416">Co&ucirc;t &eacute;lev&eacute; (une base par tenant)</p></li><li class="list__item" id="ufppza_413"><p id="ufppza_417">Migrations complexes (&agrave; ex&eacute;cuter sur toutes les bases)</p></li><li class="list__item" id="ufppza_414"><p id="ufppza_418">Gestion des connexions difficile</p></li><li class="list__item" id="ufppza_415"><p id="ufppza_419">Scaling horizontal compliqu&eacute;</p></li></ul><aside class="prompt" data-type="tip" data-title="" id="ufppza_401"><p id="ufppza_420"><span class="control" id="ufppza_422">Warning</span></p><p id="ufppza_421">Cette approche ne scale pas au-del&agrave; de quelques centaines de tenants &agrave; cause du nombre de connexions et de la gestion.</p></aside></section><section class="chapter"><h4 id="strat-gie-2-sch-ma-par-tenant-postgresql" data-toc="strat-gie-2-sch-ma-par-tenant-postgresql">Strat&eacute;gie 2 : Sch&eacute;ma par tenant (PostgreSQL)</h4><p id="ufppza_423">Tous les tenants partagent la m&ecirc;me base, mais chacun a son propre sch&eacute;ma PostgreSQL.</p><div class="code-block" data-lang="sql">
+-- Création de schémas par tenant
+CREATE SCHEMA tenant_1;
+CREATE SCHEMA tenant_2;
+
+-- Création des tables dans chaque schéma
+CREATE TABLE tenant_1.users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE tenant_2.users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL
+);
+</div><p id="ufppza_425">Le contexte : Un sch&eacute;ma PostgreSQL est comme un namespace pour vos tables. <code class="code" id="ufppza_432">tenant_1.users</code> et <code class="code" id="ufppza_433">tenant_2.users</code> sont des tables compl&egrave;tement s&eacute;par&eacute;es.</p><div class="code-block" data-lang="php">
+// src/Service/TenantSchemaManager.php
+namespace App\Service;
+
+use Doctrine\DBAL\Connection;
+
+class TenantSchemaManager
+{
+    public function __construct(
+        private Connection $connection
+    ) {}
+
+    public function switchSchema(string $tenantId): void
+    {
+        $schemaName = 'tenant_' . $tenantId;
+        
+        // Changer le search_path PostgreSQL
+        $this-&gt;connection-&gt;executeStatement(
+            &quot;SET search_path TO {$schemaName}&quot;
+        );
+    }
+
+    public function createSchemaForTenant(string $tenantId): void
+    {
+        $schemaName = 'tenant_' . $tenantId;
+        
+        // Créer le schéma
+        $this-&gt;connection-&gt;executeStatement(
+            &quot;CREATE SCHEMA IF NOT EXISTS {$schemaName}&quot;
+        );
+        
+        // Copier la structure depuis le schéma template
+        // (nécessite des commandes SQL avancées)
+    }
+}
+</div><p id="ufppza_427">Le contexte : En changeant le <code class="code" id="ufppza_434">search_path</code>, toutes les requ&ecirc;tes suivantes se font dans le sch&eacute;ma du tenant actuel.</p><p id="ufppza_428"><span class="control" id="ufppza_435">Avantages</span>:</p><ul class="list _bullet" id="ufppza_429"><li class="list__item" id="ufppza_436"><p id="ufppza_440">Bonne isolation</p></li><li class="list__item" id="ufppza_437"><p id="ufppza_441">Une seule connexion pour tous les tenants</p></li><li class="list__item" id="ufppza_438"><p id="ufppza_442">Performance correcte</p></li><li class="list__item" id="ufppza_439"><p id="ufppza_443">Backup par sch&eacute;ma possible</p></li></ul><p id="ufppza_430"><span class="control" id="ufppza_444">Inconv&eacute;nients</span>:</p><ul class="list _bullet" id="ufppza_431"><li class="list__item" id="ufppza_445"><p id="ufppza_448">Sp&eacute;cifique &agrave; PostgreSQL</p></li><li class="list__item" id="ufppza_446"><p id="ufppza_449">Migrations plus complexes (un sch&eacute;ma template + copie)</p></li><li class="list__item" id="ufppza_447"><p id="ufppza_450">Nombre de sch&eacute;mas limit&eacute; (mais bien plus que de bases)</p></li></ul></section><section class="chapter"><h4 id="strat-gie-3-colonne-tenant-id" data-toc="strat-gie-3-colonne-tenant-id">Strat&eacute;gie 3 : Colonne tenant_id</h4><p id="ufppza_451">Toutes les tables ont une colonne <code class="code" id="ufppza_467">tenant_id</code> qui identifie &agrave; quel tenant appartient chaque ligne.</p><div class="code-block" data-lang="php">
+// src/Entity/User.php
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+#[ORM\Table(name: 'users')]
+class User
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column]
+    private ?int $tenantId = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $email = null;
+
+    // Getters et setters...
+}
+</div><p id="ufppza_453">Le contexte : Chaque entit&eacute; a une colonne <code class="code" id="ufppza_468">tenant_id</code>. Les donn&eacute;es de tous les tenants sont m&eacute;lang&eacute;es dans les m&ecirc;mes tables.</p><p id="ufppza_454">Pour &eacute;viter d'oublier le filtre <code class="code" id="ufppza_469">WHERE tenant_id = ?</code>, utilisez un <span class="control" id="ufppza_470">filtre Doctrine global</span>:</p><div class="code-block" data-lang="php">
+// src/EventListener/TenantFilterListener.php
+namespace App\EventListener;
+
+use App\Service\TenantContext;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\EventDispatcher\
+    EventSubscriberInterface;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\KernelEvents;
+
+class TenantFilterListener implements EventSubscriberInterface
+{
+    public function __construct(
+        private EntityManagerInterface $em,
+        private TenantContext $tenantContext
+    ) {}
+
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            KernelEvents::REQUEST =&gt; 'onKernelRequest',
+        ];
+    }
+
+    public function onKernelRequest(RequestEvent $event): void
+    {
+        $tenantId = $this-&gt;tenantContext-&gt;getCurrentTenantId();
+        
+        if ($tenantId) {
+            // Activer le filtre tenant
+            $filter = $this-&gt;em-&gt;getFilters()
+                -&gt;enable('tenant_filter');
+            $filter-&gt;setParameter('tenant_id', $tenantId);
+        }
+    }
+}
+</div><p id="ufppza_456">Le contexte : &Agrave; chaque requ&ecirc;te HTTP, on active automatiquement un filtre Doctrine qui ajoute <code class="code" id="ufppza_471">WHERE tenant_id = ?</code> &agrave; toutes les requ&ecirc;tes.</p><div class="code-block" data-lang="php">
+// src/Doctrine/Filter/TenantFilter.php
+namespace App\Doctrine\Filter;
+
+use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\ORM\Query\Filter\SQLFilter;
+
+class TenantFilter extends SQLFilter
+{
+    public function addFilterConstraint(
+        ClassMetadata $targetEntity, 
+        $targetTableAlias
+    ): string {
+        // Vérifier si l'entité a la propriété tenantId
+        if (!$targetEntity-&gt;hasField('tenantId')) {
+            return '';
+        }
+
+        $tenantId = $this-&gt;getParameter('tenant_id');
+        
+        return &quot;{$targetTableAlias}.tenant_id = {$tenantId}&quot;;
+    }
+}
+</div><p id="ufppza_458">Le contexte : Ce filtre modifie automatiquement toutes les requ&ecirc;tes SQL pour ajouter la condition sur <code class="code" id="ufppza_472">tenant_id</code>.</p><p id="ufppza_459"><span class="control" id="ufppza_473">Configuration du filtre</span>:</p><div class="code-block" data-lang="yaml">
+# config/packages/doctrine.yaml
+doctrine:
+    orm:
+        filters:
+            tenant_filter:
+                class: App\Doctrine\Filter\TenantFilter
+                enabled: false  # Activé dynamiquement
+</div><p id="ufppza_461"><span class="control" id="ufppza_474">Avantages</span>:</p><ul class="list _bullet" id="ufppza_462"><li class="list__item" id="ufppza_475"><p id="ufppza_479">Simple &agrave; impl&eacute;menter</p></li><li class="list__item" id="ufppza_476"><p id="ufppza_480">Co&ucirc;t minimal (une seule base)</p></li><li class="list__item" id="ufppza_477"><p id="ufppza_481">Excellent scaling horizontal</p></li><li class="list__item" id="ufppza_478"><p id="ufppza_482">Migrations simples</p></li></ul><p id="ufppza_463"><span class="control" id="ufppza_483">Inconv&eacute;nients</span>:</p><ul class="list _bullet" id="ufppza_464"><li class="list__item" id="ufppza_484"><p id="ufppza_488">Risque de fuite de donn&eacute;es (si filtre oubli&eacute;)</p></li><li class="list__item" id="ufppza_485"><p id="ufppza_489">Performance peut se d&eacute;grader avec beaucoup de donn&eacute;es</p></li><li class="list__item" id="ufppza_486"><p id="ufppza_490">Tous les tenants ont le m&ecirc;me sch&eacute;ma</p></li><li class="list__item" id="ufppza_487"><p id="ufppza_491">Pas de backup par tenant</p></li></ul><aside class="prompt" data-type="tip" data-title="" id="ufppza_465"><p id="ufppza_492"><span class="control" id="ufppza_494">Warning</span></p><p id="ufppza_493">Avec cette approche, <span class="control" id="ufppza_495">testez rigoureusement</span> l'isolation. Une seule requ&ecirc;te sans le filtre <code class="code" id="ufppza_496">tenant_id</code> peut exposer les donn&eacute;es d'autres tenants. Consid&eacute;rez d'ajouter des <span class="control" id="ufppza_497">Row-Level Security</span> PostgreSQL comme couche de s&eacute;curit&eacute; suppl&eacute;mentaire.</p></aside></section></section><section class="chapter"><h3 id="2-3-impl-mentation-symfony" data-toc="2-3-impl-mentation-symfony">2.3 Impl&eacute;mentation Symfony</h3><section class="chapter"><h4 id="tenant-resolver" data-toc="tenant-resolver">Tenant Resolver</h4><p id="ufppza_500">Le <span class="control" id="ufppza_504">Tenant Resolver</span> d&eacute;termine quel tenant fait la requ&ecirc;te. Il peut le faire via :</p><ul class="list _bullet" id="ufppza_501"><li class="list__item" id="ufppza_505"><p id="ufppza_509">Sous-domaine : <code class="code" id="ufppza_510">tenant1.monapp.com</code>, <code class="code" id="ufppza_511">tenant2.monapp.com</code></p></li><li class="list__item" id="ufppza_506"><p id="ufppza_512">Header HTTP : <code class="code" id="ufppza_513">X-Tenant-ID: tenant-123</code></p></li><li class="list__item" id="ufppza_507"><p id="ufppza_514">JWT claim : le token contient l'ID du tenant</p></li><li class="list__item" id="ufppza_508"><p id="ufppza_515">Param&egrave;tre dans l'URL : <code class="code" id="ufppza_516">/tenant-123/dashboard</code></p></li></ul><div class="code-block" data-lang="php">
+// src/Service/TenantContext.php
+namespace App\Service;
+
+use Symfony\Component\HttpFoundation\RequestStack;
+
+class TenantContext
+{
+    private ?string $currentTenantId = null;
+
+    public function __construct(
+        private RequestStack $requestStack
+    ) {}
+
+    public function getCurrentTenantId(): ?string
+    {
+        if ($this-&gt;currentTenantId !== null) {
+            return $this-&gt;currentTenantId;
+        }
+
+        $request = $this-&gt;requestStack-&gt;getCurrentRequest();
+        if (!$request) {
+            return null;
+        }
+
+        // Stratégie 1 : Sous-domaine
+        $host = $request-&gt;getHost();
+        if (preg_match('/^([^.]+)\.monapp\.com$/', $host, $matches)) {
+            $this-&gt;currentTenantId = $matches[1];
+            return $this-&gt;currentTenantId;
+        }
+
+        // Stratégie 2 : Header HTTP
+        if ($request-&gt;headers-&gt;has('X-Tenant-ID')) {
+            $this-&gt;currentTenantId = 
+                $request-&gt;headers-&gt;get('X-Tenant-ID');
+            return $this-&gt;currentTenantId;
+        }
+
+        // Stratégie 3 : User JWT (si authentifié)
+        // $user = $this-&gt;security-&gt;getUser();
+        // if ($user instanceof TenantAwareUser) {
+        //     $this-&gt;currentTenantId = $user-&gt;getTenantId();
+        // }
+
+        return null;
+    }
+
+    public function setCurrentTenantId(string $tenantId): void
+    {
+        $this-&gt;currentTenantId = $tenantId;
+    }
+}
+</div><p id="ufppza_503">Le contexte : Ce service centralise la logique de d&eacute;tection du tenant. Une fois le tenant identifi&eacute;, on peut l'utiliser partout dans l'application.</p></section><section class="chapter"><h4 id="configuration-par-tenant" data-toc="configuration-par-tenant">Configuration par tenant</h4><p id="ufppza_517">Certains tenants peuvent avoir des configurations sp&eacute;cifiques :</p><div class="code-block" data-lang="php">
+// src/Entity/Tenant.php
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+class Tenant
+{
+    #[ORM\Id]
+    #[ORM\Column]
+    private ?string $id = null;
+
+    #[ORM\Column]
+    private ?string $name = null;
+
+    #[ORM\Column]
+    private ?string $subdomain = null;
+
+    #[ORM\Column(type: 'json')]
+    private array $settings = [];
+
+    public function getSetting(string $key, mixed $default = null): mixed
+    {
+        return $this-&gt;settings[$key] ?? $default;
+    }
+
+    public function setSetting(string $key, mixed $value): void
+    {
+        $this-&gt;settings[$key] = $value;
+    }
+
+    // Exemple de settings :
+    // [
+    //   'theme' =&gt; 'dark',
+    //   'max_users' =&gt; 50,
+    //   'features' =&gt; ['api_access', 'advanced_reports'],
+    //   'logo_url' =&gt; 'https://cdn.../logo.png'
+    // ]
+}
+</div><p id="ufppza_519">Le contexte : Chaque tenant peut avoir ses propres param&egrave;tres stock&eacute;s en JSON. C'est flexible et permet de la customisation sans ajouter de colonnes.</p></section></section><section class="chapter"><h3 id="2-4-gestion-des-tenants" data-toc="2-4-gestion-des-tenants">2.4 Gestion des tenants</h3><section class="chapter"><h4 id="onboarding-de-nouveaux-tenants" data-toc="onboarding-de-nouveaux-tenants">Onboarding de nouveaux tenants</h4><p id="ufppza_522">L'onboarding doit &ecirc;tre <span class="control" id="ufppza_527">automatis&eacute;</span> pour scaler :</p><section class="procedure-steps"><h3 id="tenant-onboarding" data-toc="tenant-onboarding">Processus d'onboarding</h3><ol class="list _decimal"><li class="list__item" id="ufppza_528"><p>Inscription du tenant (formulaire web ou API)</p></li><li class="list__item" id="ufppza_529"><p>Cr&eacute;ation de l'entit&eacute; Tenant en base</p></li><li class="list__item" id="ufppza_530"><p>Provisioning des ressources (sch&eacute;ma, sous-domaine, etc.)</p></li><li class="list__item" id="ufppza_531"><p>Initialisation des donn&eacute;es (fixtures de d&eacute;part)</p></li><li class="list__item" id="ufppza_532"><p>Envoi de l'email de bienvenue</p></li><li class="list__item" id="ufppza_533"><p>Activation du tenant</p></li></ol></section><div class="code-block" data-lang="php">
+// src/Service/TenantProvisioning.php
+namespace App\Service;
+
+use App\Entity\Tenant;
+use Doctrine\ORM\EntityManagerInterface;
+
+class TenantProvisioning
+{
+    public function __construct(
+        private EntityManagerInterface $em,
+        private TenantSchemaManager $schemaManager,
+        private \Swift_Mailer $mailer
+    ) {}
+
+    public function createTenant(
+        string $name, 
+        string $subdomain, 
+        string $adminEmail
+    ): Tenant {
+        // 1. Créer l'entité Tenant
+        $tenant = new Tenant();
+        $tenant-&gt;setId(uniqid('tenant_'));
+        $tenant-&gt;setName($name);
+        $tenant-&gt;setSubdomain($subdomain);
+        $tenant-&gt;setSettings([
+            'max_users' =&gt; 10,  // Plan gratuit
+            'features' =&gt; ['basic'],
+        ]);
+
+        $this-&gt;em-&gt;persist($tenant);
+        $this-&gt;em-&gt;flush();
+
+        // 2. Provisionner les ressources
+        $this-&gt;schemaManager-&gt;createSchemaForTenant($tenant-&gt;getId());
+
+        // 3. Initialiser les données de départ
+        $this-&gt;initializeTenantData($tenant);
+
+        // 4. Envoyer l'email de bienvenue
+        $this-&gt;sendWelcomeEmail($tenant, $adminEmail);
+
+        return $tenant;
+    }
+
+    private function initializeTenantData(Tenant $tenant): void
+    {
+        // Créer un admin par défaut, des catégories, etc.
+        // Selon la stratégie choisie (schéma ou tenant_id)
+    }
+
+    private function sendWelcomeEmail(
+        Tenant $tenant, 
+        string $email
+    ): void {
+        $message = (new \Swift_Message('Bienvenue !'))
+            -&gt;setFrom('noreply@monapp.com')
+            -&gt;setTo($email)
+            -&gt;setBody(
+                &quot;Votre espace {$tenant-&gt;getName()} est prêt !\n&quot; .
+                &quot;URL : https://{$tenant-&gt;getSubdomain()}.monapp.com&quot;
+            );
+
+        $this-&gt;mailer-&gt;send($message);
+    }
+}
+</div><p id="ufppza_525">Le contexte : Ce service orchestre tout le processus de cr&eacute;ation d'un tenant. Il peut &ecirc;tre appel&eacute; par un contr&ocirc;leur d'inscription ou un worker asynchrone.</p></section></section><section class="chapter"><h3 id="2-5-frontend-et-multi-tenancy" data-toc="2-5-frontend-et-multi-tenancy">2.5 Frontend et multi-tenancy</h3><section class="chapter"><h4 id="d-tection-du-tenant" data-toc="d-tection-du-tenant">D&eacute;tection du tenant</h4><p id="ufppza_536">C&ocirc;t&eacute; React, d&eacute;tectez le tenant au chargement :</p><div class="code-block" data-lang="ts">
+// src/services/tenantService.ts
+class TenantService {
+    private tenantId: string | null = null;
+
+    detectTenant(): string | null {
+        if (this.tenantId) {
+            return this.tenantId;
+        }
+
+        // Méthode 1 : Sous-domaine
+        const hostname = window.location.hostname;
+        const match = hostname.match(/^([^.]+)\.monapp\.com$/);
+        if (match) {
+            this.tenantId = match[1];
+            return this.tenantId;
+        }
+
+        // Méthode 2 : LocalStorage (si tenant sélectionné)
+        const stored = localStorage.getItem('tenant_id');
+        if (stored) {
+            this.tenantId = stored;
+            return this.tenantId;
+        }
+
+        return null;
+    }
+
+    setTenant(tenantId: string): void {
+        this.tenantId = tenantId;
+        localStorage.setItem('tenant_id', tenantId);
+    }
+
+    getTenantId(): string | null {
+        return this.tenantId;
+    }
+}
+
+export const tenantService = new TenantService();
+</div><p id="ufppza_538">Le contexte : Ce service d&eacute;tecte et stocke le tenant actuel. Il peut &ecirc;tre initialis&eacute; au d&eacute;marrage de l'app.</p></section><section class="chapter"><h4 id="th-mes-personnalis-s-par-tenant" data-toc="th-mes-personnalis-s-par-tenant">Th&egrave;mes personnalis&eacute;s par tenant</h4><div class="code-block" data-lang="ts">
+// src/hooks/useTenantTheme.ts
+import { useEffect, useState } from 'react';
+import { tenantService } from '../services/tenantService';
+
+interface TenantTheme {
+    primaryColor: string;
+    logoUrl: string;
+    companyName: string;
+}
+
+export function useTenantTheme(): TenantTheme | null {
+    const [theme, setTheme] = useState&lt;TenantTheme | null&gt;(null);
+
+    useEffect(() =&gt; {
+        const tenantId = tenantService.getTenantId();
+        if (!tenantId) return;
+
+        // Récupérer le thème du tenant via l'API
+        fetch(`/api/tenants/${tenantId}/theme`)
+            .then(res =&gt; res.json())
+            .then(data =&gt; setTheme(data))
+            .catch(err =&gt; 
+                console.error('Failed to load tenant theme', err)
+            );
+    }, []);
+
+    return theme;
+}
+
+// Utilisation
+function App() {
+    const theme = useTenantTheme();
+
+    if (!theme) {
+        return &lt;div&gt;Loading...&lt;/div&gt;;
+    }
+
+    return (
+        &lt;div style={{ '--primary-color': theme.primaryColor }}&gt;
+            &lt;header&gt;
+                &lt;img src={theme.logoUrl} alt={theme.companyName} /&gt;
+            &lt;/header&gt;
+            {/* Reste de l'app */}
+        &lt;/div&gt;
+    );
+}
+</div><p id="ufppza_540">Le contexte : Le th&egrave;me est charg&eacute; dynamiquement selon le tenant. Chaque tenant peut avoir ses couleurs, son logo, etc.</p></section></section><section class="chapter"><h3 id="2-6-s-curit-multi-tenant" data-toc="2-6-s-curit-multi-tenant">2.6 S&eacute;curit&eacute; multi-tenant</h3><section class="chapter"><h4 id="tests-de-non-r-gression" data-toc="tests-de-non-r-gression">Tests de non-r&eacute;gression</h4><p id="ufppza_544">La s&eacute;curit&eacute; est <span class="control" id="ufppza_547">critique</span> en multi-tenant. Un bug peut exposer les donn&eacute;es d'un tenant &agrave; un autre.</p><div class="code-block" data-lang="php">
+// tests/Security/TenantIsolationTest.php
+namespace App\Tests\Security;
+
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class TenantIsolationTest extends WebTestCase
+{
+    public function testUserCannotAccessOtherTenantData(): void
+    {
+        $client = static::createClient();
+
+        // Se connecter en tant qu'utilisateur du tenant 1
+        $this-&gt;loginAsTenant1User($client);
+
+        // Essayer d'accéder aux données du tenant 2
+        $client-&gt;request('GET', '/api/users/tenant2-user-id');
+
+        // Doit retourner 403 ou 404, pas 200
+        $this-&gt;assertNotEquals(
+            200, 
+            $client-&gt;getResponse()-&gt;getStatusCode()
+        );
+    }
+
+    public function testTenantFilterIsAlwaysApplied(): void
+    {
+        // Vérifier qu'aucune requête ne retourne 
+        // des données multi-tenant
+        $client = static::createClient();
+        $this-&gt;loginAsTenant1User($client);
+
+        $client-&gt;request('GET', '/api/products');
+        $response = json_decode(
+            $client-&gt;getResponse()-&gt;getContent(), 
+            true
+        );
+
+        // Tous les produits doivent appartenir au tenant 1
+        foreach ($response as $product) {
+            $this-&gt;assertEquals('tenant1', $product['tenantId']);
+        }
+    }
+}
+</div><p id="ufppza_546">Le contexte : Ces tests v&eacute;rifient l'isolation. Ils doivent &ecirc;tre ex&eacute;cut&eacute;s &agrave; chaque d&eacute;ploiement pour d&eacute;tecter les r&eacute;gressions.</p></section><section class="chapter"><h4 id="audit-et-logging" data-toc="audit-et-logging">Audit et logging</h4><p id="ufppza_548">Loggez toutes les actions sensibles avec le tenant ID :</p><div class="code-block" data-lang="php">
+// src/EventListener/TenantAuditListener.php
+namespace App\EventListener;
+
+use Psr\Log\LoggerInterface;
+use Symfony\Component\EventDispatcher\
+    EventSubscriberInterface;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
+
+class TenantAuditListener implements EventSubscriberInterface
+{
+    public function __construct(
+        private LoggerInterface $logger,
+        private TenantContext $tenantContext
+    ) {}
+
+    public function onKernelRequest(RequestEvent $event): void
+    {
+        $request = $event-&gt;getRequest();
+        $tenantId = $this-&gt;tenantContext-&gt;getCurrentTenantId();
+
+        // Logger chaque requête avec le tenant
+        $this-&gt;logger-&gt;info('Request', [
+            'tenant_id' =&gt; $tenantId,
+            'method' =&gt; $request-&gt;getMethod(),
+            'uri' =&gt; $request-&gt;getRequestUri(),
+            'ip' =&gt; $request-&gt;getClientIp(),
+        ]);
+    }
+
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            KernelEvents::REQUEST =&gt; 'onKernelRequest',
+        ];
+    }
+}
+</div></section></section><section class="chapter"><h3 id="2-7-performance-et-scalabilit" data-toc="2-7-performance-et-scalabilit">2.7 Performance et scalabilit&eacute;</h3><section class="chapter"><h4 id="sharding-de-base-de-donn-es" data-toc="sharding-de-base-de-donn-es">Sharding de base de donn&eacute;es</h4><p id="ufppza_553">Quand vous avez trop de tenants pour une seule base, utilisez le <span class="control" id="ufppza_557">sharding</span>:</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 603.2109375 302"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="603.2109375" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M140.188,62L132.135,66.167C124.081,70.333,107.974,78.667,99.921,84.917C91.867,91.167,91.867,95.333,91.867,98.833C91.867,102.333,91.867,105.167,91.867,106.583L91.867,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_1" d="M244.562,62L252.615,66.167C260.669,70.333,276.776,78.667,284.829,84.917C292.883,91.167,292.883,95.333,292.883,98.833C292.883,102.333,292.883,105.167,292.883,106.583L292.883,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_D_2" d="M76.29,166L73.886,170.167C71.483,174.333,66.675,182.667,65.248,188.917C63.82,195.167,65.773,199.333,67.444,202.896C69.114,206.459,70.501,209.419,71.195,210.898L71.888,212.378"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_E_3" d="M167.375,157.397L190.362,162.997C213.349,168.598,259.323,179.799,290.389,188.072C321.454,196.346,337.612,201.692,353.137,206.829C368.661,211.965,383.553,216.893,390.999,219.356L398.445,221.82"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_4" d="M230.311,166L220.655,170.167C210.999,174.333,191.687,182.667,179.41,188.917C167.134,195.167,161.892,199.333,157.173,203.085C152.453,206.837,148.255,210.174,146.157,211.842L144.058,213.511"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_E_5" d="M356.708,166L366.557,170.167C376.407,174.333,396.106,182.667,408.654,188.917C421.203,195.167,426.602,199.333,431.473,203.093C436.343,206.852,440.686,210.204,442.858,211.88L445.03,213.556"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_D_6" d="M418.391,158.573L396.208,163.978C374.026,169.382,329.661,180.191,298.349,188.616C267.036,197.042,248.776,203.084,231.149,208.916C213.521,214.748,196.526,220.371,188.029,223.183L179.532,225.994"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_E_7" d="M514.303,166L516.707,170.167C519.111,174.333,523.919,182.667,525.346,188.917C526.773,195.167,524.82,199.333,523.15,202.896C521.48,206.459,520.093,209.419,519.399,210.898L518.706,212.378"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(192.375, 35)" id="flowchart-A-14882" class="node default"><rect height="54" width="161.34375" y="-27" x="-80.671875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-50.671875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="101.34375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Load Balancer</p></span></div></foreignObject></g></g><g transform="translate(91.8671875, 139)" id="flowchart-B-14883" class="node default"><rect height="54" width="151.015625" y="-27" x="-75.5078125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-45.5078125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="91.015625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>App Server 1</p></span></div></foreignObject></g></g><g transform="translate(292.8828125, 139)" id="flowchart-C-14885" class="node default"><rect height="54" width="151.015625" y="-27" x="-75.5078125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-45.5078125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="91.015625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>App Server 2</p></span></div></foreignObject></g></g><g transform="translate(91.8671875, 255)" id="flowchart-D-14887" class="node default"><rect height="78" width="167.734375" y="-39" x="-83.8671875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-53.8671875, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="107.734375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>DB Shard 1<br>Tenants 1-1000</p></span></div></foreignObject></g></g><g transform="translate(498.7265625, 255)" id="flowchart-E-14889" class="node default"><rect height="78" width="192.96875" y="-39" x="-96.484375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-66.484375, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="132.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>DB Shard 2<br>Tenants 1001-2000</p></span></div></foreignObject></g></g><g transform="translate(498.7265625, 139)" id="flowchart-F-14894" class="node default"><rect height="54" width="160.671875" y="-27" x="-80.3359375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-50.3359375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="100.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Tenant Router</p></span></div></foreignObject></g></g></g></g></g></svg><p id="ufppza_555">Le contexte : Les tenants sont r&eacute;partis sur plusieurs bases selon une cl&eacute; (par exemple l'ID modulo le nombre de shards).</p><div class="code-block" data-lang="php">
+// src/Service/ShardRouter.php
+namespace App\Service;
+
+class ShardRouter
+{
+    private const SHARDS = [
+        'shard_1' =&gt; 'postgresql://db1/app',
+        'shard_2' =&gt; 'postgresql://db2/app',
+    ];
+
+    public function getShardForTenant(string $tenantId): string
+    {
+        // Hash du tenant ID pour répartir uniformément
+        $hash = crc32($tenantId);
+        $shardIndex = $hash % count(self::SHARDS);
+        
+        return array_keys(self::SHARDS)[$shardIndex];
+    }
+
+    public function getConnectionUrl(string $tenantId): string
+    {
+        $shard = $this-&gt;getShardForTenant($tenantId);
+        return self::SHARDS[$shard];
+    }
+}
+</div></section><section class="chapter"><h4 id="cache-par-tenant" data-toc="cache-par-tenant">Cache par tenant</h4><p id="ufppza_558">Ne m&eacute;langez jamais les caches de diff&eacute;rents tenants :</p><div class="code-block" data-lang="php">
+// src/Service/TenantCacheService.php
+namespace App\Service;
+
+use Symfony\Contracts\Cache\CacheInterface;
+
+class TenantCacheService
+{
+    public function __construct(
+        private CacheInterface $cache,
+        private TenantContext $tenantContext
+    ) {}
+
+    public function get(string $key, callable $callback): mixed
+    {
+        $tenantId = $this-&gt;tenantContext-&gt;getCurrentTenantId();
+        $fullKey = &quot;tenant_{$tenantId}_{$key}&quot;;
+        
+        return $this-&gt;cache-&gt;get($fullKey, $callback);
+    }
+
+    public function delete(string $key): void
+    {
+        $tenantId = $this-&gt;tenantContext-&gt;getCurrentTenantId();
+        $fullKey = &quot;tenant_{$tenantId}_{$key}&quot;;
+        
+        $this-&gt;cache-&gt;delete($fullKey);
+    }
+
+    public function clearTenantCache(string $tenantId): void
+    {
+        // Supprimer toutes les clés du tenant
+        // (nécessite un cache qui supporte les tags ou patterns)
+    }
+}
+</div><p id="ufppza_560">Le contexte : Chaque cl&eacute; de cache est pr&eacute;fix&eacute;e par le tenant ID pour &eacute;viter les collisions.</p></section></section><section class="chapter"><h3 id="2-8-facturation-et-m-triques" data-toc="2-8-facturation-et-m-triques">2.8 Facturation et m&eacute;triques</h3><section class="chapter"><h4 id="usage-par-tenant" data-toc="usage-par-tenant">Usage par tenant</h4><p id="ufppza_563">Trackez l'utilisation pour facturer &eacute;quitablement :</p><div class="code-block" data-lang="php">
+// src/Service/TenantUsageTracker.php
+namespace App\Service;
+
+use App\Entity\TenantUsage;
+use Doctrine\ORM\EntityManagerInterface;
+
+class TenantUsageTracker
+{
+    public function __construct(
+        private EntityManagerInterface $em,
+        private TenantContext $tenantContext
+    ) {}
+
+    public function trackApiCall(string $endpoint): void
+    {
+        $tenantId = $this-&gt;tenantContext-&gt;getCurrentTenantId();
+        
+        $usage = $this-&gt;getOrCreateUsage($tenantId);
+        $usage-&gt;incrementApiCalls();
+        
+        $this-&gt;em-&gt;flush();
+    }
+
+    public function trackStorageUsage(int $bytes): void
+    {
+        $tenantId = $this-&gt;tenantContext-&gt;getCurrentTenantId();
+        
+        $usage = $this-&gt;getOrCreateUsage($tenantId);
+        $usage-&gt;addStorageBytes($bytes);
+        
+        $this-&gt;em-&gt;flush();
+    }
+
+    public function checkQuota(string $metric): bool
+    {
+        $tenantId = $this-&gt;tenantContext-&gt;getCurrentTenantId();
+        $tenant = $this-&gt;em-&gt;find(Tenant::class, $tenantId);
+        $usage = $this-&gt;getOrCreateUsage($tenantId);
+
+        $limit = $tenant-&gt;getSetting(&quot;quota_{$metric}&quot;);
+        $current = $usage-&gt;getMetric($metric);
+
+        return $current &lt; $limit;
+    }
+
+    private function getOrCreateUsage(
+        string $tenantId
+    ): TenantUsage {
+        // Récupérer ou créer l'objet de tracking
+        // pour le mois en cours
+    }
+}
+</div><p id="ufppza_565">Le contexte : Ce service enregistre toutes les m&eacute;triques d'usage. Il peut &ecirc;tre appel&eacute; dans des event listeners pour tracker automatiquement.</p><div class="code-block" data-lang="php">
+// Exemple d'utilisation
+public function uploadFile(Request $request): Response
+{
+    // Vérifier le quota avant d'uploader
+    if (!$this-&gt;usageTracker-&gt;checkQuota('storage')) {
+        throw new \Exception('Storage quota exceeded');
+    }
+
+    // Uploader le fichier
+    $file = $request-&gt;files-&gt;get('file');
+    $size = $file-&gt;getSize();
+
+    // Tracker l'usage
+    $this-&gt;usageTracker-&gt;trackStorageUsage($size);
+
+    return new Response('File uploaded');
+}
+</div></section></section></section><section class="chapter"><h2 id="partie-3-cas-pratique-complet" data-toc="partie-3-cas-pratique-complet">Partie 3 : Cas pratique complet</h2><section class="chapter"><h3 id="architecture-d-une-plateforme-saas" data-toc="architecture-d-une-plateforme-saas">Architecture d'une plateforme SaaS</h3><p id="ufppza_570">Imaginons une plateforme de gestion de projets SaaS. Voici l'architecture compl&egrave;te :</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1013px" preserveAspectRatio="none" style="width:691px;height:1013px;background:#FFFFFF;" version="1.1" viewBox="0 0 691 1013" width="691px" zoomAndPan="magnify"><defs/><g><!--cluster Frontend--><g id="cluster_Frontend"><path d="M287.5,6 L352.5,6 A3.75,3.75 0 0 1 355,8.5 L362,28.4883 L443.5,28.4883 A2.5,2.5 0 0 1 446,30.9883 L446,204.48 A2.5,2.5 0 0 1 443.5,206.98 L287.5,206.98 A2.5,2.5 0 0 1 285,204.48 L285,8.5 A2.5,2.5 0 0 1 287.5,6 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="285" x2="362" y1="28.4883" y2="28.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="64" x="289" y="21.5352">Frontend</text></g><!--cluster Backend--><g id="cluster_Backend"><path d="M282.5,489.96 L342.5,489.96 A3.75,3.75 0 0 1 345,492.46 L352,512.4483 L442.5,512.4483 A2.5,2.5 0 0 1 445,514.9483 L445,801.92 A2.5,2.5 0 0 1 442.5,804.42 L282.5,804.42 A2.5,2.5 0 0 1 280,801.92 L280,492.46 A2.5,2.5 0 0 1 282.5,489.96 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="280" x2="352" y1="512.4483" y2="512.4483"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="59" x="284" y="505.4952">Backend</text></g><!--cluster Data Layer--><g id="cluster_Data Layer"><path d="M8.5,837.42 L85.5,837.42 A3.75,3.75 0 0 1 88,839.92 L95,859.9083 L681.5,859.9083 A2.5,2.5 0 0 1 684,862.4083 L684,1004.41 A2.5,2.5 0 0 1 681.5,1006.91 L8.5,1006.91 A2.5,2.5 0 0 1 6,1004.41 L6,839.92 A2.5,2.5 0 0 1 8.5,837.42 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="6" x2="95" y1="859.9083" y2="859.9083"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="76" x="10" y="852.9552">Data Layer</text></g><!--cluster PostgreSQL--><g id="cluster_PostgreSQL"><path d="M30,890.42 C30,880.42 287.5,880.42 287.5,880.42 C287.5,880.42 545,880.42 545,890.42 L545,972.91 C545,982.91 287.5,982.91 287.5,982.91 C287.5,982.91 30,982.91 30,972.91 L30,890.42 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><path d="M30,890.42 C30,900.42 287.5,900.42 287.5,900.42 C287.5,900.42 545,900.42 545,890.42 " fill="none" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="83" x="246" y="915.9552">PostgreSQL</text></g><!--cluster Infrastructure--><g id="cluster_Infrastructure"><path d="M289.5,255.98 L389.5,255.98 A3.75,3.75 0 0 1 392,258.48 L399,278.4683 L446.5,278.4683 A2.5,2.5 0 0 1 449,280.9683 L449,454.46 A2.5,2.5 0 0 1 446.5,456.96 L289.5,456.96 A2.5,2.5 0 0 1 287,454.46 L287,258.48 A2.5,2.5 0 0 1 289.5,255.98 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="287" x2="399" y1="278.4683" y2="278.4683"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="99" x="291" y="271.5152">Infrastructure</text></g><!--entity frontend--><g id="elem_frontend"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="89" x="300.5" y="41"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="69" x="310.5" y="64.5352">React App</text></g><!--entity router--><g id="elem_router"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="118" x="301" y="154.49"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="98" x="311" y="178.0252">Tenant Router</text></g><!--entity api--><g id="elem_api"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="104" x="310" y="524.96"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="84" x="320" y="548.4952">Symfony API</text></g><!--entity resolver--><g id="elem_resolver"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="130" x="296" y="638.45"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="110" x="306" y="661.9852">Tenant Resolver</text></g><!--entity filter--><g id="elem_filter"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="107" x="297.5" y="751.93"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="87" x="307.5" y="775.4652">Tenant Filter</text></g><!--entity cache--><g id="elem_cache"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="103" x="564.5" y="930.42"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="83" x="574.5" y="953.9552">Redis Cache</text></g><!--entity s1--><g id="elem_s1"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="137" x="46.5" y="930.42"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="117" x="56.5" y="953.9552">Schema tenant_1</text></g><!--entity s2--><g id="elem_s2"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="137" x="218.5" y="930.42"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="117" x="228.5" y="953.9552">Schema tenant_2</text></g><!--entity sn--><g id="elem_sn"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="138" x="391" y="930.42"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="118" x="401" y="953.9552">Schema tenant_N</text></g><!--entity lb--><g id="elem_lb"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="115" x="302.5" y="290.98"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="95" x="312.5" y="314.5152">Load Balancer</text></g><!--entity swarm--><g id="elem_swarm"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="118" x="303" y="404.47"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="98" x="313" y="428.0052">Docker Swarm</text></g><!--link frontend to router--><g id="link_frontend_router"><path d="M347.34,77.67 C350.15,98.49 354.0116,127.1934 356.8216,148.1234 " fill="none" id="frontend-to-router" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="357.62,154.07,360.3869,144.6178,356.9547,149.1145,352.458,145.6823,357.62,154.07" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="92" x="354.4" y="121.0584">D&#233;tecte tenant</text></g><!--link router to lb--><g id="link_router_lb"><path d="M360,191.32 C360,217.09 360,258.86 360,284.64 " fill="none" id="router-to-lb" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="360,290.64,364,281.64,360,285.64,356,281.64,360,290.64" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="126" x="361" y="236.5484">Requ&#234;te avec tenant</text></g><!--link lb to swarm--><g id="link_lb_swarm"><path d="M360.31,327.64 C360.69,348.47 361.2039,377.1209 361.5739,398.0509 " fill="none" id="lb-to-swarm" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="361.68,404.05,365.5203,394.9807,361.5916,399.0508,357.5215,395.1221,361.68,404.05" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="93" x="362.12" y="371.0384">Route vers app</text></g><!--link swarm to api--><g id="link_swarm_api"><path d="M362,441.45 C362,463.92 362,496.39 362,518.73 " fill="none" id="swarm-to-api" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="362,524.73,366,515.73,362,519.73,358,515.73,362,524.73" style="stroke:#181818;stroke-width:1.0;"/></g><!--link api to resolver--><g id="link_api_resolver"><path d="M361.84,561.62 C361.66,582.44 361.4045,611.0902 361.2145,632.0202 " fill="none" id="api-to-resolver" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="361.16,638.02,365.2415,629.0567,361.2054,633.0202,357.2419,628.9841,361.16,638.02" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="96" x="362.56" y="605.0184">Identifie tenant</text></g><!--link resolver to filter--><g id="link_resolver_filter"><path d="M359.44,675.11 C357.57,695.93 354.9968,724.6041 353.1168,745.5341 " fill="none" id="resolver-to-filter" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="352.58,751.51,357.3691,742.9039,353.0273,746.53,349.4012,742.1882,352.58,751.51" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="73" x="357.6" y="718.4984">Active filtre</text></g><!--link filter to s1--><g id="link_filter_s1"><path d="M297.25,783.94 C266.83,793.05 229.33,807.61 201,829.42 C164.8,857.3 139.7654,899.1105 126.4454,924.6405 " fill="none" id="filter-to-s1" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="123.67,929.96,131.3794,923.831,125.9828,925.5271,124.2868,920.1305,123.67,929.96" style="stroke:#181818;stroke-width:1.0;"/></g><!--link filter to s2--><g id="link_filter_s2"><path d="M344.63,788.75 C332.36,822.57 307.636,890.7596 295.386,924.5296 " fill="none" id="filter-to-s2" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="293.34,930.17,300.1693,923.0735,295.045,925.4697,292.6488,920.3454,293.34,930.17" style="stroke:#181818;stroke-width:1.0;"/></g><!--link filter to sn--><g id="link_filter_sn"><path d="M361.85,788.75 C382.74,822.57 425.1879,891.2947 446.0379,925.0647 " fill="none" id="filter-to-sn" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="449.19,930.17,447.8654,920.4106,446.5633,925.9156,441.0583,924.6134,449.19,930.17" style="stroke:#181818;stroke-width:1.0;"/></g><!--link api to cache--><g id="link_api_cache"><path d="M414.26,558.52 C433.14,565.83 453.37,576.44 468,591.45 C567.8,693.83 603.1105,867.2788 612.4005,924.0188 " fill="none" id="api-to-cache" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="613.37,929.94,615.8632,920.4119,612.5621,925.0057,607.9684,921.7046,613.37,929.94" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="106" x="552.93" y="718.4984">Cache par tenant</text></g><!--SRC=[TLBBRi8m4BpxAxRSES2nXqeyAoI4A72hgcfnDZGYiLFRKA6A3sf_Wn_h-X5A3aHAjEiPppWxViWeBnJ1QZBQ31RFymd84gqLmkuBLQF12gIkQgr8kRKxbGI6f4ErAqc86kKUTmITgT7AaSewy2s0dzSLeNGmgEitG0jvWYEs8ONAmKeV79c0cr2AyutYa8jRmVMfohKwmM0v2rkmBjfgP7LvRFHIqs9CYxBnoqFPyXkZGvZZYKnZcV7A5YrZIstTpj3wPTvWyKZoWoe45-JVUq7PzkxX_OZtx-6BYAk0dyEt6MLMM1WXimD5-gfrzfdA3Lfd3j8T35r7DjUOmH1BL3BzTxcDo5ZpS0silz1KqTPNNhD92hhTfnGBFCBuykCuTKfd5Gdmd7BB-8e-3vTVnl58iY4nuWb1sdFy7k1GV7QrYCkUu9FaDpgcu9W_o_Z65NdnRzfWdXWJPDf0kk98eJSaqdBmxRMwVgjJLySmJTO9ymM-yCdk3m00]--></g></svg></div></section><section class="chapter"><h3 id="impl-mentation-compl-te" data-toc="impl-mentation-compl-te">Impl&eacute;mentation compl&egrave;te</h3><div class="tabs" id="ufppza_572" data-anchors="[ufppza_574,ufppza_575,ufppza_576]"><div class="tabs__content" data-gtm="tab" id="ufppza_574" data-title="Entit&eacute;s"><div class="code-block" data-lang="php" data-title="PHP">
+// src/Entity/Tenant.php
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+class Tenant
+{
+    #[ORM\Id]
+    #[ORM\Column]
+    private ?string $id = null;
+
+    #[ORM\Column]
+    private ?string $name = null;
+
+    #[ORM\Column(unique: true)]
+    private ?string $subdomain = null;
+
+    #[ORM\Column]
+    private ?string $plan = 'free';
+
+    #[ORM\Column(type: 'json')]
+    private array $settings = [];
+
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt = null;
+
+    // Getters/Setters...
+}
+
+// src/Entity/Project.php (données du tenant)
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+class Project
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column]
+    private ?string $tenantId = null;
+
+    #[ORM\Column]
+    private ?string $name = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $description = null;
+
+    // Relations, getters, setters...
+}
+</div></div><div class="tabs__content" data-gtm="tab" id="ufppza_575" data-title="Services"><div class="code-block" data-lang="php" data-title="PHP">
+// src/Service/TenantContext.php
+namespace App\Service;
+
+class TenantContext
+{
+    private ?string $tenantId = null;
+    private ?Tenant $tenant = null;
+
+    public function setTenant(Tenant $tenant): void
+    {
+        $this-&gt;tenant = $tenant;
+        $this-&gt;tenantId = $tenant-&gt;getId();
+    }
+
+    public function getCurrentTenantId(): ?string
+    {
+        return $this-&gt;tenantId;
+    }
+
+    public function getCurrentTenant(): ?Tenant
+    {
+        return $this-&gt;tenant;
+    }
+}
+
+// src/EventListener/TenantListener.php
+namespace App\EventListener;
+
+use App\Repository\TenantRepository;
+use App\Service\TenantContext;
+use Symfony\Component\EventDispatcher\
+    EventSubscriberInterface;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\Exception\
+    NotFoundHttpException;
+use Symfony\Component\HttpKernel\KernelEvents;
+
+class TenantListener implements EventSubscriberInterface
+{
+    public function __construct(
+        private TenantContext $tenantContext,
+        private TenantRepository $tenantRepository
+    ) {}
+
+    public function onKernelRequest(RequestEvent $event): void
+    {
+        $request = $event-&gt;getRequest();
+        
+        // Extraire le tenant du sous-domaine
+        $host = $request-&gt;getHost();
+        if (!preg_match(
+            '/^([^.]+)\.monapp\.com$/', 
+            $host, 
+            $matches
+        )) {
+            return; // Pas de sous-domaine, skip
+        }
+
+        $subdomain = $matches[1];
+        
+        // Charger le tenant
+        $tenant = $this-&gt;tenantRepository
+            -&gt;findOneBy(['subdomain' =&gt; $subdomain]);
+            
+        if (!$tenant) {
+            throw new NotFoundHttpException(
+                'Tenant not found'
+            );
+        }
+
+        // Définir le contexte
+        $this-&gt;tenantContext-&gt;setTenant($tenant);
+    }
+
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            KernelEvents::REQUEST =&gt; [
+                'onKernelRequest', 
+                20  // Priorité haute
+            ],
+        ];
+    }
+}
+</div></div><div class="tabs__content" data-gtm="tab" id="ufppza_576" data-title="React Integration"><div class="code-block" data-lang="ts" data-title="TypeScript">
+// src/contexts/TenantContext.tsx
+import React, { 
+    createContext, 
+    useContext, 
+    useEffect, 
+    useState 
+} from 'react';
+
+interface Tenant {
+    id: string;
+    name: string;
+    subdomain: string;
+    plan: string;
+    settings: Record&lt;string, any&gt;;
+}
+
+interface TenantContextType {
+    tenant: Tenant | null;
+    loading: boolean;
+}
+
+const TenantContext = createContext&lt;
+    TenantContextType | undefined
+&gt;(undefined);
+
+export function TenantProvider({ 
+    children 
+}: { children: React.ReactNode }) {
+    const [tenant, setTenant] = useState&lt;Tenant | null&gt;(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() =&gt; {
+        // Extraire le sous-domaine
+        const hostname = window.location.hostname;
+        const match = hostname.match(/^([^.]+)\.monapp\.com$/);
+        
+        if (!match) {
+            setLoading(false);
+            return;
+        }
+
+        const subdomain = match[1];
+
+        // Charger les infos du tenant
+        fetch(`/api/tenants/${subdomain}`)
+            .then(res =&gt; res.json())
+            .then(data =&gt; {
+                setTenant(data);
+                setLoading(false);
+            })
+            .catch(err =&gt; {
+                console.error('Failed to load tenant', err);
+                setLoading(false);
+            });
+    }, []);
+
+    return (
+        &lt;TenantContext.Provider value={{ tenant, loading }}&gt;
+            {children}
+        &lt;/TenantContext.Provider&gt;
+    );
+}
+
+export function useTenant() {
+    const context = useContext(TenantContext);
+    if (!context) {
+        throw new Error(
+            'useTenant must be used within TenantProvider'
+        );
+    }
+    return context;
+}
+</div></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="ufppza_580">Vous venez de d&eacute;couvrir deux piliers essentiels du d&eacute;veloppement professionnel moderne : le <span class="control" id="ufppza_585">multi-environnement</span> et le <span class="control" id="ufppza_586">multi-tenant</span>.</p><p id="ufppza_581"><span class="control" id="ufppza_587">Ce que vous avez appris</span>:</p><ol class="list _decimal" id="ufppza_582" type="1"><li class="list__item" id="ufppza_588"><p id="ufppza_594"><span class="control" id="ufppza_595">Multi-environnement</span>: Comment organiser votre code pour le d&eacute;velopper, le tester, et le d&eacute;ployer en toute s&eacute;curit&eacute;</p></li><li class="list__item" id="ufppza_589"><p id="ufppza_596"><span class="control" id="ufppza_597">Configuration dynamique</span>: Adapter votre application selon l'environnement sans changer le code</p></li><li class="list__item" id="ufppza_590"><p id="ufppza_598"><span class="control" id="ufppza_599">Multi-tenant</span>: Cr&eacute;er des applications SaaS qui servent plusieurs clients de mani&egrave;re isol&eacute;e</p></li><li class="list__item" id="ufppza_591"><p id="ufppza_600"><span class="control" id="ufppza_601">Strat&eacute;gies d'isolation</span>: Choisir entre base par tenant, sch&eacute;ma, ou colonne selon vos contraintes</p></li><li class="list__item" id="ufppza_592"><p id="ufppza_602"><span class="control" id="ufppza_603">S&eacute;curit&eacute;</span>: Garantir l'isolation des donn&eacute;es et pr&eacute;venir les fuites</p></li><li class="list__item" id="ufppza_593"><p id="ufppza_604"><span class="control" id="ufppza_605">Performance</span>: Optimiser une architecture multi-tenant avec cache, sharding, et quotas</p></li></ol><p id="ufppza_583">Le multi-environnement et le multi-tenant ne sont pas des &quot;features&quot; de votre application, ce sont des <span class="control" id="ufppza_606">fondations architecturales</span>. Pensez-y d&egrave;s le d&eacute;but de votre projet, car les ajouter apr&egrave;s coup est extr&ecirc;mement co&ucirc;teux.</p></section><section class="chapter"><h2 id="questions-techniques-pour-l-examen-cda" data-toc="questions-techniques-pour-l-examen-cda">Questions techniques pour l'examen CDA</h2><section class="chapter"><h3 id="questions-sur-le-multi-environnement" data-toc="questions-sur-le-multi-environnement">Questions sur le Multi-environnement</h3><p id="ufppza_610"><span class="control" id="ufppza_620">Question 1</span>: Quelle est la diff&eacute;rence entre les fichiers <code class="code" id="ufppza_621">.env</code>, <code class="code" id="ufppza_622">.env.local</code> et <code class="code" id="ufppza_623">.env.prod</code> dans Symfony ? Lesquels doit-on commiter dans Git ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_611"><p id="ufppza_624"><span class="control" id="ufppza_625">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <code class="code" id="ufppza_626">.env</code> contient les valeurs par d&eacute;faut et doit &ecirc;tre commit&eacute;. <code class="code" id="ufppza_627">.env.local</code> contient les surcharges personnelles de chaque d&eacute;veloppeur et ne doit PAS &ecirc;tre commit&eacute; (dans <code class="code" id="ufppza_628">.gitignore</code>). <code class="code" id="ufppza_629">.env.prod</code> contient la configuration de production (sans les secrets) et peut &ecirc;tre commit&eacute;. Les secrets de production doivent &ecirc;tre dans <code class="code" id="ufppza_630">.env.prod.local</code> (non commit&eacute;) ou dans un gestionnaire de secrets. Hi&eacute;rarchie de priorit&eacute; : <code class="code" id="ufppza_631">.env</code> &lt; <code class="code" id="ufppza_632">.env.local</code> &lt; <code class="code" id="ufppza_633">.env.{environment}</code> &lt; <code class="code" id="ufppza_634">.env.{environment}.local</code>.</p></aside><p id="ufppza_612"><span class="control" id="ufppza_635">Question 2</span>: Qu'est-ce qu'un environnement &eacute;ph&eacute;m&egrave;re et quel est son avantage ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_613"><p id="ufppza_636"><span class="control" id="ufppza_637">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Un environnement &eacute;ph&eacute;m&egrave;re est un environnement temporaire cr&eacute;&eacute; automatiquement pour une feature branch, puis d&eacute;truit apr&egrave;s le merge. Avantages : permet de tester une fonctionnalit&eacute; isol&eacute;ment, de partager un lien de d&eacute;mo avec le client, d'&eacute;viter les conflits entre d&eacute;veloppeurs, et de faire des tests de validation avant merge. Utilis&eacute; notamment dans les preview deployments de Vercel ou les review apps de Heroku.</p></aside><p id="ufppza_614"><span class="control" id="ufppza_638">Question 3</span>: Pourquoi les variables d'environnement React sont-elles inject&eacute;es au build et pas au runtime ? Quelles sont les implications ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_615"><p id="ufppza_639"><span class="control" id="ufppza_640">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Les variables React (REACT_APP_* ou VITE_*) sont inject&eacute;es au build car elles sont remplac&eacute;es dans le bundle JavaScript par leur valeur. Implications : on ne peut pas changer ces valeurs apr&egrave;s le build sans rebuilder. Pour une vraie configuration runtime, il faut charger la config depuis un endpoint API ou un fichier JSON servi par le serveur. Diff&eacute;rence majeure avec Symfony o&ugrave; les variables sont lues au runtime du serveur.</p></aside><p id="ufppza_616"><span class="control" id="ufppza_641">Question 4</span>: Qu'est-ce que le &quot;configuration drift&quot; et comment l'&eacute;viter ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_617"><p id="ufppza_642"><span class="control" id="ufppza_643">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Le configuration drift est la divergence progressive entre les environnements (par exemple, une variable ajout&eacute;e manuellement en staging mais oubli&eacute;e en production). Pour l'&eacute;viter : utiliser l'Infrastructure as Code (tout dans des fichiers versionn&eacute;s), automatiser les d&eacute;ploiements, avoir un processus de promotion entre environnements, faire des audits r&eacute;guliers de configuration, et utiliser des outils de d&eacute;tection de drift.</p></aside><p id="ufppza_618"><span class="control" id="ufppza_644">Question 5</span>: Qu'est-ce qu'un feature flag et comment l'impl&eacute;menter simplement en Symfony ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_619"><p id="ufppza_645"><span class="control" id="ufppza_646">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Un feature flag est un interrupteur logiciel pour activer/d&eacute;sactiver une fonctionnalit&eacute; sans d&eacute;ployer de code. Impl&eacute;mentation simple : cr&eacute;er un service qui lit la configuration (fichier ou base de donn&eacute;es) et retourne un bool&eacute;en. Exemple : <code class="code" id="ufppza_647">$featureFlag-&gt;isEnabled('new_dashboard')</code>. Permet de tester en production avec un sous-ensemble d'utilisateurs, de faire du A/B testing, ou de garder des fonctionnalit&eacute;s d&eacute;sactiv&eacute;es jusqu'&agrave; leur compl&eacute;tion. Pour des besoins avanc&eacute;s, utiliser Unleash ou LaunchDarkly.</p></aside></section><section class="chapter"><h3 id="questions-sur-le-multi-tenant" data-toc="questions-sur-le-multi-tenant">Questions sur le Multi-tenant</h3><p id="ufppza_648"><span class="control" id="ufppza_662">Question 6</span>: Quelles sont les trois strat&eacute;gies principales d'isolation des donn&eacute;es en multi-tenant ? Comparez leurs avantages et inconv&eacute;nients.</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_649"><p id="ufppza_663"><span class="control" id="ufppza_665">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ol class="list _decimal" id="ufppza_664" type="1"><li class="list__item" id="ufppza_666"><p id="ufppza_669"><span class="control" id="ufppza_670">Base par tenant</span>: isolation maximale, co&ucirc;t &eacute;lev&eacute;, scaling difficile. Pour peu de gros clients.</p></li><li class="list__item" id="ufppza_667"><p id="ufppza_671"><span class="control" id="ufppza_672">Sch&eacute;ma par tenant</span> (PostgreSQL) : bon compromis, bonne isolation, PostgreSQL only. Pour moyennes &agrave; grandes plateformes.</p></li><li class="list__item" id="ufppza_668"><p id="ufppza_673"><span class="control" id="ufppza_674">Colonne tenant_id</span>: co&ucirc;t minimal, scaling facile, risque de fuite de donn&eacute;es. Pour SaaS avec beaucoup de petits clients. &gt; Le choix d&eacute;pend du nombre de tenants, du budget, des exigences d'isolation et de la capacit&eacute; &agrave; g&eacute;rer la complexit&eacute;.</p></li></ol></aside><p id="ufppza_650"><span class="control" id="ufppza_675">Question 7</span>: Comment fonctionne un filtre Doctrine global pour isoler les donn&eacute;es par tenant ? Quel est le risque principal ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_651"><p id="ufppza_676"><span class="control" id="ufppza_677">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Un filtre Doctrine global ajoute automatiquement une clause WHERE &agrave; toutes les requ&ecirc;tes SQL. Exemple : <code class="code" id="ufppza_678">WHERE tenant_id = ?</code>. Le filtre est activ&eacute; dans un event listener au d&eacute;but de chaque requ&ecirc;te HTTP. Risque principal : si le filtre est d&eacute;sactiv&eacute; ou mal configur&eacute;, une requ&ecirc;te peut exposer les donn&eacute;es de tous les tenants. Solution : tests rigoureux d'isolation, audit de s&eacute;curit&eacute;, et &eacute;ventuellement Row-Level Security PostgreSQL comme couche suppl&eacute;mentaire.</p></aside><p id="ufppza_652"><span class="control" id="ufppza_679">Question 8</span>: Qu'est-ce qu'un Tenant Resolver et quelles sont les m&eacute;thodes courantes pour identifier le tenant ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_653"><p id="ufppza_680"><span class="control" id="ufppza_682">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Le Tenant Resolver est le composant qui identifie quel tenant fait la requ&ecirc;te. M&eacute;thodes courantes :</p><ol class="list _decimal" id="ufppza_681" type="1"><li class="list__item" id="ufppza_683"><p id="ufppza_687"><span class="control" id="ufppza_688">Sous-domaine</span>: <code class="code" id="ufppza_689">tenant1.monapp.com</code>, <code class="code" id="ufppza_690">tenant2.monapp.com</code></p></li><li class="list__item" id="ufppza_684"><p id="ufppza_691"><span class="control" id="ufppza_692">Header HTTP</span>: <code class="code" id="ufppza_693">X-Tenant-ID: tenant-123</code></p></li><li class="list__item" id="ufppza_685"><p id="ufppza_694"><span class="control" id="ufppza_695">JWT claim</span>: le token d'authentification contient l'ID du tenant</p></li><li class="list__item" id="ufppza_686"><p id="ufppza_696"><span class="control" id="ufppza_697">Param&egrave;tre URL</span>: <code class="code" id="ufppza_698">/tenant-123/dashboard</code> &gt; Le choix d&eacute;pend de l'architecture et de l'exp&eacute;rience utilisateur souhait&eacute;e.</p></li></ol></aside><p id="ufppza_654"><span class="control" id="ufppza_699">Question 9</span>: Pourquoi est-il crucial de pr&eacute;fixer les cl&eacute;s de cache par le tenant ID en multi-tenant ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_655"><p id="ufppza_700"><span class="control" id="ufppza_701">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Sans pr&eacute;fixe tenant dans les cl&eacute;s de cache, un tenant pourrait r&eacute;cup&eacute;rer des donn&eacute;es d'un autre tenant depuis le cache, causant une fuite de donn&eacute;es. Exemple : si deux tenants demandent <code class="code" id="ufppza_702">/api/users/1</code>, sans pr&eacute;fixe, ils obtiendraient le m&ecirc;me r&eacute;sultat du cache. Solution : pr&eacute;fixer chaque cl&eacute; avec le tenant ID (<code class="code" id="ufppza_703">tenant_123_users_1</code>). Alternative : utiliser des instances Redis s&eacute;par&eacute;es par tenant, mais plus co&ucirc;teux.</p></aside><p id="ufppza_656"><span class="control" id="ufppza_704">Question 10</span>: Comment g&eacute;rer le onboarding d'un nouveau tenant de mani&egrave;re automatis&eacute;e ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_657"><p id="ufppza_705"><span class="control" id="ufppza_707">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Processus automatis&eacute; :</p><ol class="list _decimal" id="ufppza_706" type="1"><li class="list__item" id="ufppza_708"><p id="ufppza_715">Inscription (formulaire ou API)</p></li><li class="list__item" id="ufppza_709"><p id="ufppza_716">Cr&eacute;ation de l'entit&eacute; Tenant en base</p></li><li class="list__item" id="ufppza_710"><p id="ufppza_717">Provisioning des ressources (sch&eacute;ma, sous-domaine, DNS)</p></li><li class="list__item" id="ufppza_711"><p id="ufppza_718">Initialisation des donn&eacute;es de d&eacute;part (fixtures, admin par d&eacute;faut)</p></li><li class="list__item" id="ufppza_712"><p id="ufppza_719">Configuration des quotas selon le plan choisi</p></li><li class="list__item" id="ufppza_713"><p id="ufppza_720">Envoi de l'email de bienvenue</p></li><li class="list__item" id="ufppza_714"><p id="ufppza_721">Activation du tenant &gt; Impl&eacute;menter dans un service d&eacute;di&eacute; avec gestion d'erreurs et rollback en cas d'&eacute;chec. Peut &ecirc;tre ex&eacute;cut&eacute; de mani&egrave;re asynchrone (queue) pour ne pas bloquer l'utilisateur.</p></li></ol></aside><p id="ufppza_658"><span class="control" id="ufppza_722">Question 11</span>: Qu'est-ce que le sharding de base de donn&eacute;es et quand l'utiliser en multi-tenant ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_659"><p id="ufppza_723"><span class="control" id="ufppza_724">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Le sharding consiste &agrave; r&eacute;partir les tenants sur plusieurs bases de donn&eacute;es physiques selon une cl&eacute; (par exemple hash de l'ID tenant). Utiliser quand : une seule base ne peut plus g&eacute;rer tous les tenants (performance, limite de connexions, taille). Complexit&eacute; : n&eacute;cessite un routeur qui d&eacute;termine quelle base contacter, complique les requ&ecirc;tes cross-tenant et les migrations. Alternative : scaling vertical (plus gros serveur) jusqu'&agrave; la limite technique.</p></aside><p id="ufppza_660"><span class="control" id="ufppza_725">Question 12</span>: Comment assurer la s&eacute;curit&eacute; des donn&eacute;es en multi-tenant ? Listez au moins 3 mesures.</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_661"><p id="ufppza_726"><span class="control" id="ufppza_728">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ol class="list _decimal" id="ufppza_727" type="1"><li class="list__item" id="ufppza_729"><p id="ufppza_735"><span class="control" id="ufppza_736">Tests d'isolation rigoureux</span>: v&eacute;rifier qu'un utilisateur ne peut pas acc&eacute;der aux donn&eacute;es d'un autre tenant</p></li><li class="list__item" id="ufppza_730"><p id="ufppza_737"><span class="control" id="ufppza_738">Row-Level Security PostgreSQL</span>: politique de s&eacute;curit&eacute; au niveau base de donn&eacute;es (dernier rempart)</p></li><li class="list__item" id="ufppza_731"><p id="ufppza_739"><span class="control" id="ufppza_740">Audit et logging</span>: tracer toutes les actions avec le tenant ID pour d&eacute;tecter les anomalies</p></li><li class="list__item" id="ufppza_732"><p id="ufppza_741"><span class="control" id="ufppza_742">Filtres Doctrine globaux</span>: ajouter automatiquement WHERE tenant_id = ? &agrave; toutes les requ&ecirc;tes</p></li><li class="list__item" id="ufppza_733"><p id="ufppza_743"><span class="control" id="ufppza_744">Code review</span>: v&eacute;rifier que chaque nouvelle query respecte l'isolation</p></li><li class="list__item" id="ufppza_734"><p id="ufppza_745"><span class="control" id="ufppza_746">Tests de p&eacute;n&eacute;tration</span>: simuler des attaques pour trouver les failles</p></li></ol></aside></section><section class="chapter"><h3 id="questions-sur-l-architecture" data-toc="questions-sur-l-architecture">Questions sur l'Architecture</h3><p id="ufppza_747"><span class="control" id="ufppza_753">Question 13</span>: Expliquez la diff&eacute;rence entre Infrastructure as Code et configuration manuelle. Pourquoi l'IaC est-elle importante ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_748"><p id="ufppza_754"><span class="control" id="ufppza_755">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Configuration manuelle : actions faites &agrave; la main (cr&eacute;er un serveur, installer des packages, etc.). Risques : erreurs humaines, non reproductible, perte de connaissance. Infrastructure as Code : d&eacute;crire l'infrastructure dans des fichiers de code (Docker Compose, Terraform, Kubernetes). Avantages : reproductible, versionn&eacute; dans Git, testable, automatisable. Important pour &eacute;viter le configuration drift et scaler efficacement.</p></aside><p id="ufppza_749"><span class="control" id="ufppza_756">Question 14</span>: Dans un syst&egrave;me multi-tenant avec colonne tenant_id, comment g&eacute;rer les migrations de base de donn&eacute;es ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_750"><p id="ufppza_757"><span class="control" id="ufppza_759">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Avec colonne tenant_id, tous les tenants partagent le m&ecirc;me sch&eacute;ma, donc les migrations sont simples : une seule migration s'applique &agrave; tous. Process :</p><ol class="list _decimal" id="ufppza_758" type="1"><li class="list__item" id="ufppza_760"><p id="ufppza_765">G&eacute;n&eacute;rer la migration avec <code class="code" id="ufppza_766">make:migration</code></p></li><li class="list__item" id="ufppza_761"><p id="ufppza_767">Tester en dev</p></li><li class="list__item" id="ufppza_762"><p id="ufppza_768">Tester sur staging (avec donn&eacute;es r&eacute;elles anonymis&eacute;es)</p></li><li class="list__item" id="ufppza_763"><p id="ufppza_769">D&eacute;ployer en production avec downtime minimal ou migration online</p></li><li class="list__item" id="ufppza_764"><p id="ufppza_770">Monitorer apr&egrave;s migration &gt; Contrairement au sch&eacute;ma par tenant o&ugrave; il faut migrer chaque sch&eacute;ma s&eacute;par&eacute;ment (plus complexe).</p></li></ol></aside><p id="ufppza_751"><span class="control" id="ufppza_771">Question 15</span>: Comment impl&eacute;menter des quotas et limites par tenant dans une application SaaS ?</p><aside class="prompt" data-type="tip" data-title="" id="ufppza_752"><p id="ufppza_772"><span class="control" id="ufppza_774">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ol class="list _decimal" id="ufppza_773" type="1"><li class="list__item" id="ufppza_775"><p id="ufppza_782">Stocker les limites dans l'entit&eacute; Tenant (ou table de plan) : <code class="code" id="ufppza_783">max_users</code>, <code class="code" id="ufppza_784">max_storage</code>, <code class="code" id="ufppza_785">max_api_calls</code></p></li><li class="list__item" id="ufppza_776"><p id="ufppza_786">Cr&eacute;er un service de tracking qui enregistre l'usage en temps r&eacute;el ou p&eacute;riodiquement</p></li><li class="list__item" id="ufppza_777"><p id="ufppza_787">V&eacute;rifier les quotas avant chaque action critique (upload, cr&eacute;ation utilisateur, API call)</p></li><li class="list__item" id="ufppza_778"><p id="ufppza_788">Retourner une erreur 429 (Too Many Requests) ou 402 (Payment Required) si d&eacute;pass&eacute;</p></li><li class="list__item" id="ufppza_779"><p id="ufppza_789">Afficher l'usage dans le dashboard du tenant</p></li><li class="list__item" id="ufppza_780"><p id="ufppza_790">Envoyer des alertes quand approche de la limite</p></li><li class="list__item" id="ufppza_781"><p id="ufppza_791">Impl&eacute;menter une logique de soft/hard limits (warning puis blocage)</p></li></ol></aside></section></section><div class="last-modified">06 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-11.html" class="navigation-links__prev">S&eacute;curit&eacute; des Conteneurs</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

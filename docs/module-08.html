@@ -1,0 +1,1719 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-06T10:51:08.669783"><title>Logging et Monitoring en Production | Symfony Srack devops</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-pourquoi-le-logging-et-le-monitoring-sont-essentiels","level":0,"title":"Introduction : Pourquoi le logging et le monitoring sont essentiels","anchor":"#introduction-pourquoi-le-logging-et-le-monitoring-sont-essentiels"},{"id":"notions-abord-es-et-correspondance-avec-le-reac","level":0,"title":"Notions abordées et correspondance avec le REAC","anchor":"#notions-abord-es-et-correspondance-avec-le-reac"},{"id":"8-1-introduction-au-logging","level":0,"title":"8.1 Introduction au logging","anchor":"#8-1-introduction-au-logging"},{"id":"8-2-monolog-avec-symfony","level":0,"title":"8.2 Monolog avec Symfony","anchor":"#8-2-monolog-avec-symfony"},{"id":"8-3-logging-c-t-react","level":0,"title":"8.3 Logging côté React","anchor":"#8-3-logging-c-t-react"},{"id":"8-4-elk-stack-elasticsearch-logstash-kibana","level":0,"title":"8.4 ELK Stack (Elasticsearch, Logstash, Kibana)","anchor":"#8-4-elk-stack-elasticsearch-logstash-kibana"},{"id":"8-5-alternative-graylog","level":0,"title":"8.5 Alternative : Graylog","anchor":"#8-5-alternative-graylog"},{"id":"8-6-sentry-error-tracking","level":0,"title":"8.6 Sentry : error tracking","anchor":"#8-6-sentry-error-tracking"},{"id":"8-7-monitoring-applicatif-apm","level":0,"title":"8.7 Monitoring applicatif (APM)","anchor":"#8-7-monitoring-applicatif-apm"},{"id":"8-8-m-triques-et-observabilit","level":0,"title":"8.8 Métriques et observabilité","anchor":"#8-8-m-triques-et-observabilit"},{"id":"8-9-alerting","level":0,"title":"8.9 Alerting","anchor":"#8-9-alerting"},{"id":"8-10-corr-lation-et-investigation","level":0,"title":"8.10 Corrélation et investigation","anchor":"#8-10-corr-lation-et-investigation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"questions-techniques-pour-l-examen-cda","level":0,"title":"Questions techniques pour l\u0027examen CDA","anchor":"#questions-techniques-pour-l-examen-cda"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Logging et Monitoring en Production | Symfony Srack devops"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Symfony Srack devops Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Logging et Monitoring en Production | Symfony Srack devops"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08.html#webpage",
+    "url": "writerside-documentation/module-08.html",
+    "name": "Logging et Monitoring en Production | Symfony Srack devops",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Symfony Srack devops Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08" data-main-title="Logging et Monitoring en Production" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Symfony Srack devops  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08" id="module-08.md">Logging et Monitoring en Production</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="uf9rb3_18">&Agrave; l'issue de ce module, vous serez capable de :</p><ul class="list _bullet" id="uf9rb3_19"><li class="list__item" id="uf9rb3_20"><p id="uf9rb3_27">Comprendre l'importance du logging et du monitoring en production</p></li><li class="list__item" id="uf9rb3_21"><p id="uf9rb3_28">Impl&eacute;menter un syst&egrave;me de logging structur&eacute; avec Monolog dans Symfony</p></li><li class="list__item" id="uf9rb3_22"><p id="uf9rb3_29">Mettre en place un tracking des erreurs avec Sentry</p></li><li class="list__item" id="uf9rb3_23"><p id="uf9rb3_30">D&eacute;ployer et configurer une stack ELK pour la centralisation des logs</p></li><li class="list__item" id="uf9rb3_24"><p id="uf9rb3_31">Cr&eacute;er des dashboards de monitoring avec Prometheus et Grafana</p></li><li class="list__item" id="uf9rb3_25"><p id="uf9rb3_32">D&eacute;finir des alertes pertinentes pour r&eacute;agir aux incidents</p></li><li class="list__item" id="uf9rb3_26"><p id="uf9rb3_33">Corr&eacute;ler les logs, m&eacute;triques et traces pour investiguer efficacement</p></li></ul></section><section class="chapter"><h2 id="introduction-pourquoi-le-logging-et-le-monitoring-sont-essentiels" data-toc="introduction-pourquoi-le-logging-et-le-monitoring-sont-essentiels">Introduction : Pourquoi le logging et le monitoring sont essentiels</h2><p id="uf9rb3_34">Imaginez que vous conduisez une voiture sans tableau de bord. Pas de compteur de vitesse, pas de jauge d'essence, pas de voyant moteur. Vous roulez &agrave; l'aveugle, sans savoir si tout va bien ou si un probl&egrave;me se pr&eacute;pare. C'est exactement ce qui se passe quand vous mettez une application en production sans logging ni monitoring.</p><p id="uf9rb3_35">En production, vos utilisateurs sont partout dans le monde, &agrave; toute heure. Quand quelque chose ne fonctionne pas, vous devez le savoir <span class="control" id="uf9rb3_38">avant</span> qu'ils ne vous appellent ou ne partent chez la concurrence. Le logging et le monitoring sont vos yeux et vos oreilles en production. Ils vous permettent de :</p><ul class="list _bullet" id="uf9rb3_36"><li class="list__item" id="uf9rb3_39"><p id="uf9rb3_44"><span class="control" id="uf9rb3_45">D&eacute;tecter les probl&egrave;mes</span> avant qu'ils n'impactent tous vos utilisateurs</p></li><li class="list__item" id="uf9rb3_40"><p id="uf9rb3_46"><span class="control" id="uf9rb3_47">Diagnostiquer rapidement</span> la cause d'une erreur</p></li><li class="list__item" id="uf9rb3_41"><p id="uf9rb3_48"><span class="control" id="uf9rb3_49">Comprendre le comportement</span> de votre application sous charge</p></li><li class="list__item" id="uf9rb3_42"><p id="uf9rb3_50"><span class="control" id="uf9rb3_51">Prouver</span> que votre application fonctionne correctement (ou pas)</p></li><li class="list__item" id="uf9rb3_43"><p id="uf9rb3_52"><span class="control" id="uf9rb3_53">Anticiper</span> les probl&egrave;mes de performance ou de capacit&eacute;</p></li></ul><p id="uf9rb3_37">Pensez au logging comme &agrave; la bo&icirc;te noire d'un avion : elle enregistre tout ce qui se passe pour pouvoir reconstituer les &eacute;v&eacute;nements en cas d'incident. Le monitoring, lui, est comme les instruments de bord du pilote : ils donnent une vue en temps r&eacute;el de l'&eacute;tat du syst&egrave;me.</p></section><section class="chapter"><h2 id="notions-abord-es-et-correspondance-avec-le-reac" data-toc="notions-abord-es-et-correspondance-avec-le-reac">Notions abord&eacute;es et correspondance avec le REAC</h2><div class="table-wrapper"><table class="wide" id="uf9rb3_54"><thead><tr class="ijRowHead" id="uf9rb3_55"><th id="uf9rb3_63"><p>Notion</p></th><th id="uf9rb3_64"><p>Description</p></th><th id="uf9rb3_65"><p>Comp&eacute;tences REAC</p></th></tr></thead><tbody><tr id="uf9rb3_56"><td id="uf9rb3_66"><p>Logging structur&eacute;</p></td><td id="uf9rb3_67"><p>Enregistrement format&eacute; des &eacute;v&eacute;nements applicatifs</p></td><td id="uf9rb3_68"><p>C7 - Pr&eacute;parer et ex&eacute;cuter les plans de tests</p></td></tr><tr id="uf9rb3_57"><td id="uf9rb3_69"><p>Monolog</p></td><td id="uf9rb3_70"><p>Biblioth&egrave;que de logging pour PHP/Symfony</p></td><td id="uf9rb3_71"><p>C8 - Pr&eacute;parer et ex&eacute;cuter le d&eacute;ploiement</p></td></tr><tr id="uf9rb3_58"><td id="uf9rb3_72"><p>ELK Stack</p></td><td id="uf9rb3_73"><p>Centralisation et analyse des logs</p></td><td id="uf9rb3_74"><p>C8 - Pr&eacute;parer et ex&eacute;cuter le d&eacute;ploiement</p></td></tr><tr id="uf9rb3_59"><td id="uf9rb3_75"><p>Sentry</p></td><td id="uf9rb3_76"><p>Tracking et monitoring des erreurs</p></td><td id="uf9rb3_77"><p>C8 - Pr&eacute;parer et ex&eacute;cuter le d&eacute;ploiement</p></td></tr><tr id="uf9rb3_60"><td id="uf9rb3_78"><p>APM</p></td><td id="uf9rb3_79"><p>Monitoring des performances applicatives</p></td><td id="uf9rb3_80"><p>C8 - Pr&eacute;parer et ex&eacute;cuter le d&eacute;ploiement</p></td></tr><tr id="uf9rb3_61"><td id="uf9rb3_81"><p>M&eacute;triques et observabilit&eacute;</p></td><td id="uf9rb3_82"><p>Collecte de donn&eacute;es pour la surveillance</p></td><td id="uf9rb3_83"><p>C8 - Pr&eacute;parer et ex&eacute;cuter le d&eacute;ploiement</p></td></tr><tr id="uf9rb3_62"><td id="uf9rb3_84"><p>Alerting</p></td><td id="uf9rb3_85"><p>Notification automatique des incidents</p></td><td id="uf9rb3_86"><p>C8 - Pr&eacute;parer et ex&eacute;cuter le d&eacute;ploiement</p></td></tr></tbody></table></div></section><section class="chapter"><h2 id="8-1-introduction-au-logging" data-toc="8-1-introduction-au-logging">8.1 Introduction au logging</h2><section class="chapter"><h3 id="l-histoire-du-d-veloppeur-aveugle" data-toc="l-histoire-du-d-veloppeur-aveugle">L'histoire du d&eacute;veloppeur aveugle</h3><p id="uf9rb3_91">Rappelez-vous votre premi&egrave;re application mise en production. Un vendredi soir, vous recevez un appel : &quot;L'application ne marche pas !&quot;. Vous vous connectez au serveur, mais comment savoir ce qui s'est pass&eacute; ? Sans logs, c'est comme essayer de r&eacute;soudre une enqu&ecirc;te polici&egrave;re sans t&eacute;moin, sans cam&eacute;ra, sans preuve.</p><p id="uf9rb3_92">Le logging est l'art d'enregistrer ce qui se passe dans votre application. Mais attention : logger, ce n'est pas simplement faire des <code class="code" id="uf9rb3_93">console.log()</code> partout ! C'est une discipline qui demande de la r&eacute;flexion.</p></section><section class="chapter"><h3 id="les-niveaux-de-log-une-question-de-gravit" data-toc="les-niveaux-de-log-une-question-de-gravit">Les niveaux de log : une question de gravit&eacute;</h3><p id="uf9rb3_94">Tout comme les alertes m&eacute;t&eacute;o ont diff&eacute;rents niveaux (vigilance jaune, orange, rouge), les logs ont des niveaux de gravit&eacute;. Voici les principaux :</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="600px" preserveAspectRatio="none" style="width:400px;height:600px;background:#FFFFFF;" version="1.1" viewBox="0 0 400 600" width="400px" zoomAndPan="magnify"><defs/><g><!--entity debug--><g id="elem_debug"><rect fill="#ADD8E6" height="69.4648" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="303" x="49" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="60" x="170.5" y="30.5352">&#171;DEBUG&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="46" x="59" y="47.0234">DEBUG</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="283" x="59" y="63.5117">Informations d&#233;taill&#233;es pour le d&#233;bogage</text></g><!--entity info--><g id="elem_info"><rect fill="#90EE90" height="69.4648" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="256" x="72.5" y="136.46"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="47" x="177" y="159.9952">&#171;INFO&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="33" x="82.5" y="176.4834">INFO</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="236" x="82.5" y="192.9717">&#201;v&#233;nements normaux int&#233;ressants</text></g><!--entity warning--><g id="elem_warning"><rect fill="#FFFF00" height="69.4648" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="387" x="7" y="265.93"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="79" x="161" y="289.4652">&#171;WARNING&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="65" x="17" y="305.9534">WARNING</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="367" x="17" y="322.4417">Avertissements, situations anormales non bloquantes</text></g><!--entity error--><g id="elem_error"><rect fill="#FFA500" height="69.4648" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="243" x="79" y="395.39"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="60" x="170.5" y="418.9252">&#171;ERROR&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="46" x="89" y="435.4134">ERROR</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="223" x="89" y="451.9017">Erreurs qui n&#233;cessitent attention</text></g><!--entity critical--><g id="elem_critical"><rect fill="#FF0000" height="69.4648" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="344" x="28.5" y="524.86"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="77" x="162" y="548.3952">&#171;CRITICAL&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="63" x="38.5" y="564.8834">CRITICAL</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="324" x="38.5" y="581.3717">Probl&#232;mes graves n&#233;cessitant action imm&#233;diate</text></g><!--link debug to info--><g id="link_debug_info"><path d="M200.5,76.89 C200.5,95.32 200.5,112 200.5,130.38 " fill="none" id="debug-to-info" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="200.5,136.38,204.5,127.38,200.5,131.38,196.5,127.38,200.5,136.38" style="stroke:#181818;stroke-width:1.0;"/></g><!--link info to warning--><g id="link_info_warning"><path d="M200.5,206.35 C200.5,224.79 200.5,241.47 200.5,259.85 " fill="none" id="info-to-warning" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="200.5,265.85,204.5,256.85,200.5,260.85,196.5,256.85,200.5,265.85" style="stroke:#181818;stroke-width:1.0;"/></g><!--link warning to error--><g id="link_warning_error"><path d="M200.5,335.82 C200.5,354.25 200.5,370.93 200.5,389.31 " fill="none" id="warning-to-error" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="200.5,395.31,204.5,386.31,200.5,390.31,196.5,386.31,200.5,395.31" style="stroke:#181818;stroke-width:1.0;"/></g><!--link error to critical--><g id="link_error_critical"><path d="M200.5,465.28 C200.5,483.72 200.5,500.39 200.5,518.78 " fill="none" id="error-to-critical" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="200.5,524.78,204.5,515.78,200.5,519.78,196.5,515.78,200.5,524.78" style="stroke:#181818;stroke-width:1.0;"/></g><!--SRC=[ZP5DJiCm48NtESN06YJ46bLgIu18LOiYVeGK2Rd942oSCOpjbYjm4tAEN8nnshHbruqjlSpxvldbfC8tJGYpz2cTlJvdrmztS7bnaRWFJP-ALGECfLTK6voeygDc6wYQMcFvwkewdJpUZaOmq_MxdvY0Hxco-SrYCDqo8XtbUXxdysmUjxsWCNPzb2dDyqKkbWNBz-FIJVFi8PkEP-BAiKgItIISziyjAACtoutosfA3gckzqiPqBJhuj8519aLSsbhLU0hxafGCupBKXyHOHK7Tpwfh2Hiaxu0YEto39j-rZCufKIDdMvjWj0Guf6ohAMYyGlRQkGtg39psOPjJzLo3SG71qjYl863ioVjg1RvMJ9h-fUnRB2Xbni0Ele86wjfIicalYq3vUCcQ21ig5nGoMpu43TqMTCzsQRhVHlBKh5Onra1KaLX67EYcwTfAAzyNUV1d15wozhfK9adwLk6yiciw7stAYSTE6LwqlNVw9bv_xhI1-WS0]--></g></svg></div></section><section class="chapter"><h3 id="structured-logging-vs-unstructured-logging" data-toc="structured-logging-vs-unstructured-logging">Structured logging vs unstructured logging</h3><p id="uf9rb3_96"><span class="control" id="uf9rb3_101">Unstructured logging</span> (ce qu'il ne faut PAS faire) :</p><div class="code-block" data-lang="php">
+// Logs non structurés - difficiles à analyser
+error_log(&quot;User login failed&quot;);
+error_log(&quot;Error in payment processing: &quot; . $error);
+</div><p id="uf9rb3_98"><span class="control" id="uf9rb3_102">Structured logging</span> (la bonne pratique) :</p><div class="code-block" data-lang="php">
+// Logs structurés - facilement analysables
+$logger-&gt;error('User login failed', [
+    'user_id' =&gt; $userId,
+    'ip_address' =&gt; $request-&gt;getClientIp(),
+    'attempt_number' =&gt; $attemptCount,
+    'timestamp' =&gt; new \DateTime()
+]);
+
+$logger-&gt;error('Payment processing failed', [
+    'order_id' =&gt; $orderId,
+    'amount' =&gt; $amount,
+    'error_code' =&gt; $error-&gt;getCode(),
+    'error_message' =&gt; $error-&gt;getMessage(),
+    'payment_method' =&gt; 'credit_card'
+]);
+</div><p id="uf9rb3_100">Pourquoi le structured logging est-il meilleur ? Imaginez que vous cherchez tous les &eacute;checs de paiement pour un montant sup&eacute;rieur &agrave; 100&euro;. Avec des logs structur&eacute;s, vous pouvez filtrer facilement. Avec des logs non structur&eacute;s, bonne chance pour extraire les montants des messages texte !</p></section><section class="chapter"><h3 id="bonnes-pratiques-de-logging" data-toc="bonnes-pratiques-de-logging">Bonnes pratiques de logging</h3><aside class="prompt" data-type="tip" data-title="" id="uf9rb3_103"><p id="uf9rb3_107">Ne loggez pas tout, loggez l'essentiel !</p></aside><p id="uf9rb3_104">Trop de logs tue le log. Si vous enregistrez chaque ligne de code ex&eacute;cut&eacute;e, vous vous noyerez dans l'information. Voici quelques r&egrave;gles d'or :</p><ol class="list _decimal" id="uf9rb3_105" type="1"><li class="list__item" id="uf9rb3_108"><p id="uf9rb3_112"><span class="control" id="uf9rb3_113">Loggez les &eacute;v&eacute;nements m&eacute;tier importants</span>: cr&eacute;ation de compte, commande pass&eacute;e, paiement effectu&eacute;</p></li><li class="list__item" id="uf9rb3_109"><p id="uf9rb3_114"><span class="control" id="uf9rb3_115">Loggez toutes les erreurs</span>: exceptions, &eacute;checs d'appels API, timeouts</p></li><li class="list__item" id="uf9rb3_110"><p id="uf9rb3_116"><span class="control" id="uf9rb3_117">Loggez les actions sensibles</span>: connexion, modification de droits, suppression de donn&eacute;es</p></li><li class="list__item" id="uf9rb3_111"><p id="uf9rb3_118"><span class="control" id="uf9rb3_119">Ne loggez JAMAIS de donn&eacute;es sensibles</span>: mots de passe, num&eacute;ros de carte bancaire, donn&eacute;es personnelles non masqu&eacute;es</p></li></ol><div class="code-block" data-lang="php">
+// MAUVAIS : données sensibles en clair
+$logger-&gt;info('User registered', [
+    'email' =&gt; $email,
+    'password' =&gt; $password,  // DANGER !
+    'credit_card' =&gt; $card    // DANGER !
+]);
+
+// BON : données masquées ou omises
+$logger-&gt;info('User registered', [
+    'email' =&gt; $email,
+    'password_hash' =&gt; '***',  // Masqué
+    'registration_ip' =&gt; $ip,
+    'user_agent' =&gt; $userAgent
+]);
+</div></section></section><section class="chapter"><h2 id="8-2-monolog-avec-symfony" data-toc="8-2-monolog-avec-symfony">8.2 Monolog avec Symfony</h2><section class="chapter"><h3 id="l-orchestre-symphonique-du-logging" data-toc="l-orchestre-symphonique-du-logging">L'orchestre symphonique du logging</h3><p id="uf9rb3_127">Monolog, c'est comme un chef d'orchestre pour vos logs. Il coordonne diff&eacute;rents musiciens (handlers) qui jouent sur diff&eacute;rents instruments (destinations) selon la partition (configuration). Un log peut &ecirc;tre envoy&eacute; &agrave; la fois dans un fichier, vers Slack, et dans Sentry, tout &ccedil;a gr&acirc;ce &agrave; Monolog.</p></section><section class="chapter"><h3 id="installation-et-configuration-de-base" data-toc="installation-et-configuration-de-base">Installation et configuration de base</h3><p id="uf9rb3_128">Monolog est d&eacute;j&agrave; inclus avec Symfony, mais voyons comment le configurer :</p><div class="code-block" data-lang="yaml">
+# config/packages/monolog.yaml
+monolog:
+    channels:
+        # Canaux personnalisés pour organiser vos logs
+        - deprecation
+        - payment
+        - security
+
+when@dev:
+    monolog:
+        handlers:
+            # En développement : tout dans des fichiers
+            main:
+                type: stream
+                path: &quot;%kernel.logs_dir%/%kernel.environment%.log&quot;
+                level: debug
+                channels: [&quot;!event&quot;]
+            
+            console:
+                type: console
+                process_psr_3_messages: false
+                channels: [&quot;!event&quot;, &quot;!doctrine&quot;]
+
+when@prod:
+    monolog:
+        handlers:
+            # En production : stratégie différente
+            main:
+                type: fingers_crossed
+                action_level: error
+                handler: nested
+                excluded_http_codes: [404, 405]
+                buffer_size: 50
+            
+            nested:
+                type: stream
+                path: &quot;%kernel.logs_dir%/%kernel.environment%.log&quot;
+                level: debug
+                formatter: monolog.formatter.json
+            
+            # Logs critiques vers un fichier séparé
+            critical:
+                type: stream
+                path: &quot;%kernel.logs_dir%/critical.log&quot;
+                level: critical
+                formatter: monolog.formatter.json
+            
+            # Notifications Slack pour les erreurs critiques
+            slack:
+                type: slack
+                token: '%env(SLACK_WEBHOOK_URL)%'
+                channel: '#alerts'
+                level: critical
+                bot_name: 'Production Bot'
+</div></section><section class="chapter"><h3 id="les-handlers-des-destinations-multiples" data-toc="les-handlers-des-destinations-multiples">Les handlers : des destinations multiples</h3><p id="uf9rb3_130">Pensez aux handlers comme &agrave; des portes de sortie pour vos logs. Chaque porte m&egrave;ne &agrave; une destination diff&eacute;rente :</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="179px" preserveAspectRatio="none" style="width:566px;height:179px;background:#FFFFFF;" version="1.1" viewBox="0 0 566 179" width="566px" zoomAndPan="magnify"><defs/><g><!--entity app--><g id="elem_app"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="98" x="243" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="253" y="30.5352">Application</text></g><!--entity stream--><g id="elem_stream"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="122" x="7" y="120.48"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="17" y="144.0152">StreamHandler</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="56" x="17" y="160.5034">(Fichier)</text></g><!--entity slack--><g id="elem_slack"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="109" x="163.5" y="120.48"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="89" x="173.5" y="144.0152">SlackHandler</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="45" x="173.5" y="160.5034">(Slack)</text></g><!--entity sentry--><g id="elem_sentry"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="117" x="307.5" y="120.48"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="97" x="317.5" y="144.0152">SentryHandler</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="53" x="317.5" y="160.5034">(Sentry)</text></g><!--entity gelf--><g id="elem_gelf"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="101" x="459.5" y="120.48"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="81" x="469.5" y="144.0152">GelfHandler</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="63" x="469.5" y="160.5034">(Graylog)</text></g><!--link app to stream--><g id="link_app_stream"><path d="M242.84,33.41 C209.57,39.95 165.71,52.01 132,73.48 C113.17,85.48 100.2012,99.7585 88.6612,115.3385 " fill="none" id="app-to-stream" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="85.09,120.16,93.6611,115.3086,88.066,116.1421,87.2325,110.547,85.09,120.16" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="83" x="133" y="87.0484">logs DEBUG+</text></g><!--link app to slack--><g id="link_app_slack"><path d="M261.25,43.97 C250.42,51.7 239.18,61.71 232,73.48 C223.46,87.49 220.5161,99.6458 219.1561,114.2558 " fill="none" id="app-to-slack" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="218.6,120.23,223.417,111.6395,219.0634,115.2515,215.4514,110.898,218.6,120.23" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="89" x="233" y="87.0484">logs CRITICAL</text></g><!--link app to sentry--><g id="link_app_sentry"><path d="M305.92,43.76 C312.6,52.48 320.54,63.31 327,73.48 C336.57,88.56 343.3593,100.8625 350.5993,114.9625 " fill="none" id="app-to-sentry" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="353.34,120.3,352.7873,110.4667,351.0561,115.8521,345.6707,114.1209,353.34,120.3" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="82" x="337.32" y="87.0484">logs ERROR+</text></g><!--link app to gelf--><g id="link_app_gelf"><path d="M341.2,38.3 C367.97,46.08 401.03,57.71 428,73.48 C449.49,86.05 466.2035,100.5112 481.5535,115.7612 " fill="none" id="app-to-gelf" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="485.81,119.99,482.2444,110.8092,482.2629,116.466,476.6061,116.4845,485.81,119.99" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="81" x="453.65" y="87.0484">tous les logs</text></g><!--SRC=[LOv12i8m44NtFSNWIf5Um8LGjTQ28BIwSpF4iOQcIKZYehStZQsfc-4FxmtpRSkbHeCTCDLf9KcwslM2m11pA1j1IV8ZiCYq5foXuqek02sWrdDSEqFOdL0-19cxN1uvUt4og-3Q0FzqWQoDTbX7TuX_gf-cdxbX7-MGvtP1uXdTmc0lLFEL6u-InFU6DDsEdM03dbiuvBjRiOvmA36nVLLUotrsZZHydN1ULPSgdWvVF7BgRK6G3Su7]--></g></svg></div></section><section class="chapter"><h3 id="channels-organiser-vos-logs-par-th-matique" data-toc="channels-organiser-vos-logs-par-th-matique">Channels : organiser vos logs par th&eacute;matique</h3><p id="uf9rb3_132">Les channels, c'est comme avoir diff&eacute;rents cahiers pour diff&eacute;rentes mati&egrave;res &agrave; l'&eacute;cole. Un pour les maths (paiements), un pour l'histoire (audit), un pour la chimie (s&eacute;curit&eacute;).</p><div class="code-block" data-lang="php">
+namespace App\Controller;
+
+use Psr\Log\LoggerInterface;
+use Symfony\Component\HttpFoundation\Response;
+
+class PaymentController
+{
+    public function __construct(
+        // Logger principal
+        private LoggerInterface $logger,
+        // Logger spécifique au canal &quot;payment&quot;
+        private LoggerInterface $paymentLogger
+    ) {}
+    
+    public function processPayment(int $orderId): Response
+    {
+        // Log général
+        $this-&gt;logger-&gt;info('Payment process started', [
+            'order_id' =&gt; $orderId
+        ]);
+        
+        try {
+            // Logique de paiement
+            $result = $this-&gt;paymentService-&gt;charge($orderId);
+            
+            // Log métier dans le canal payment
+            $this-&gt;paymentLogger-&gt;info('Payment successful', [
+                'order_id' =&gt; $orderId,
+                'amount' =&gt; $result-&gt;getAmount(),
+                'transaction_id' =&gt; $result-&gt;getTransactionId(),
+                'payment_method' =&gt; $result-&gt;getMethod()
+            ]);
+            
+            return new Response('Payment processed');
+            
+        } catch (\Exception $e) {
+            // Log d'erreur avec contexte complet
+            $this-&gt;paymentLogger-&gt;error('Payment failed', [
+                'order_id' =&gt; $orderId,
+                'error' =&gt; $e-&gt;getMessage(),
+                'error_code' =&gt; $e-&gt;getCode(),
+                'trace' =&gt; $e-&gt;getTraceAsString()
+            ]);
+            
+            throw $e;
+        }
+    }
+}
+</div><p id="uf9rb3_134">Pour injecter un logger sp&eacute;cifique &agrave; un canal :</p><div class="code-block" data-lang="yaml">
+# config/services.yaml
+services:
+    # Configuration automatique
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # Logger pour le canal payment
+    App\Controller\PaymentController:
+        arguments:
+            $paymentLogger: '@monolog.logger.payment'
+</div></section><section class="chapter"><h3 id="processors-enrichir-vos-logs-automatiquement" data-toc="processors-enrichir-vos-logs-automatiquement">Processors : enrichir vos logs automatiquement</h3><p id="uf9rb3_136">Les processors ajoutent automatiquement des informations &agrave; tous vos logs. C'est comme avoir un assistant qui note toujours la date, l'heure et la m&eacute;t&eacute;o &agrave; c&ocirc;t&eacute; de chaque entr&eacute;e de votre journal.</p><div class="code-block" data-lang="php">
+namespace App\Logging;
+
+use Monolog\LogRecord;
+use Monolog\Processor\ProcessorInterface;
+use Symfony\Component\Security\Core\Security;
+
+/**
+ * Processeur qui ajoute automatiquement l'utilisateur courant
+ * à tous les logs
+ */
+class UserProcessor implements ProcessorInterface
+{
+    public function __construct(private Security $security)
+    {
+    }
+    
+    public function __invoke(LogRecord $record): LogRecord
+    {
+        $user = $this-&gt;security-&gt;getUser();
+        
+        if ($user) {
+            $record-&gt;extra['user'] = [
+                'id' =&gt; $user-&gt;getId(),
+                'email' =&gt; $user-&gt;getEmail(),
+                'roles' =&gt; $user-&gt;getRoles()
+            ];
+        }
+        
+        return $record;
+    }
+}
+</div><div class="code-block" data-lang="yaml">
+# config/services.yaml
+services:
+    App\Logging\UserProcessor:
+        tags:
+            - { name: monolog.processor }
+</div></section><section class="chapter"><h3 id="formatters-personnaliser-le-format-de-sortie" data-toc="formatters-personnaliser-le-format-de-sortie">Formatters : personnaliser le format de sortie</h3><p id="uf9rb3_139">Les formatters transforment vos logs en diff&eacute;rents formats. JSON est particuli&egrave;rement utile pour les outils d'analyse.</p><div class="code-block" data-lang="php">
+namespace App\Logging;
+
+use Monolog\Formatter\JsonFormatter;
+use Monolog\LogRecord;
+
+/**
+ * Formatter personnalisé qui ajoute un timestamp ISO 8601
+ * et structure les logs pour Elasticsearch
+ */
+class ElasticsearchFormatter extends JsonFormatter
+{
+    public function format(LogRecord $record): string
+    {
+        // Restructuration pour Elasticsearch
+        $formatted = [
+            '@timestamp' =&gt; $record-&gt;datetime-&gt;format('c'),
+            'level' =&gt; $record-&gt;level-&gt;getName(),
+            'message' =&gt; $record-&gt;message,
+            'context' =&gt; $record-&gt;context,
+            'extra' =&gt; $record-&gt;extra,
+            'channel' =&gt; $record-&gt;channel
+        ];
+        
+        return $this-&gt;toJson($formatted) . &quot;\n&quot;;
+    }
+}
+</div></section><section class="chapter"><h3 id="exemple-complet-syst-me-de-logging-robuste" data-toc="exemple-complet-syst-me-de-logging-robuste">Exemple complet : syst&egrave;me de logging robuste</h3><p id="uf9rb3_141">Voici un exemple r&eacute;el d'utilisation dans un service :</p><div class="code-block" data-lang="php">
+namespace App\Service;
+
+use Psr\Log\LoggerInterface;
+
+class OrderService
+{
+    public function __construct(
+        private LoggerInterface $logger,
+        private PaymentService $paymentService,
+        private InventoryService $inventoryService,
+        private NotificationService $notificationService
+    ) {}
+    
+    public function createOrder(array $items, User $user): Order
+    {
+        // Log de début avec contexte
+        $this-&gt;logger-&gt;info('Starting order creation', [
+            'user_id' =&gt; $user-&gt;getId(),
+            'items_count' =&gt; count($items),
+            'total_amount' =&gt; $this-&gt;calculateTotal($items)
+        ]);
+        
+        try {
+            // Vérification du stock
+            $this-&gt;logger-&gt;debug('Checking inventory');
+            $this-&gt;inventoryService-&gt;reserve($items);
+            
+            // Création de la commande
+            $order = new Order();
+            $order-&gt;setUser($user);
+            $order-&gt;setItems($items);
+            
+            // Traitement du paiement
+            $this-&gt;logger-&gt;info('Processing payment', [
+                'order_id' =&gt; $order-&gt;getId(),
+                'amount' =&gt; $order-&gt;getTotal()
+            ]);
+            
+            $payment = $this-&gt;paymentService-&gt;charge(
+                $order-&gt;getTotal(),
+                $user-&gt;getPaymentMethod()
+            );
+            
+            $order-&gt;setPayment($payment);
+            
+            // Envoi de la notification
+            $this-&gt;logger-&gt;debug('Sending confirmation email');
+            $this-&gt;notificationService-&gt;sendOrderConfirmation($order);
+            
+            // Log de succès
+            $this-&gt;logger-&gt;info('Order created successfully', [
+                'order_id' =&gt; $order-&gt;getId(),
+                'user_id' =&gt; $user-&gt;getId(),
+                'amount' =&gt; $order-&gt;getTotal(),
+                'payment_id' =&gt; $payment-&gt;getId()
+            ]);
+            
+            return $order;
+            
+        } catch (InsufficientStockException $e) {
+            // Erreur métier - WARNING car pas critique
+            $this-&gt;logger-&gt;warning('Insufficient stock for order', [
+                'user_id' =&gt; $user-&gt;getId(),
+                'items' =&gt; $items,
+                'error' =&gt; $e-&gt;getMessage()
+            ]);
+            
+            throw $e;
+            
+        } catch (PaymentException $e) {
+            // Échec de paiement - ERROR
+            $this-&gt;logger-&gt;error('Payment failed', [
+                'user_id' =&gt; $user-&gt;getId(),
+                'order_id' =&gt; $order-&gt;getId() ?? null,
+                'amount' =&gt; $order-&gt;getTotal(),
+                'error_code' =&gt; $e-&gt;getCode(),
+                'error_message' =&gt; $e-&gt;getMessage()
+            ]);
+            
+            // Libération du stock
+            $this-&gt;inventoryService-&gt;release($items);
+            
+            throw $e;
+            
+        } catch (\Exception $e) {
+            // Erreur inattendue - CRITICAL
+            $this-&gt;logger-&gt;critical('Unexpected error during order creation', [
+                'user_id' =&gt; $user-&gt;getId(),
+                'error' =&gt; $e-&gt;getMessage(),
+                'trace' =&gt; $e-&gt;getTraceAsString()
+            ]);
+            
+            throw $e;
+        }
+    }
+}
+</div></section></section><section class="chapter"><h2 id="8-3-logging-c-t-react" data-toc="8-3-logging-c-t-react">8.3 Logging c&ocirc;t&eacute; React</h2><section class="chapter"><h3 id="pourquoi-logger-c-t-frontend" data-toc="pourquoi-logger-c-t-frontend">Pourquoi logger c&ocirc;t&eacute; frontend ?</h3><p id="uf9rb3_148">Vous pensez peut-&ecirc;tre : &quot;Le frontend, c'est juste de l'affichage, pas besoin de logs&quot;. Erreur ! Les bugs frontend peuvent &ecirc;tre les plus difficiles &agrave; diagnostiquer. L'utilisateur voit une erreur, mais vous, vous ne voyez rien sur le serveur. Le logging frontend est votre filet de s&eacute;curit&eacute;.</p></section><section class="chapter"><h3 id="console-et-logging-en-production" data-toc="console-et-logging-en-production">Console et logging en production</h3><p id="uf9rb3_149">En d&eacute;veloppement, <code class="code" id="uf9rb3_151">console.log()</code> est votre ami. Mais en production, c'est plus compliqu&eacute; :</p><div class="code-block" data-lang="javascript">
+// utils/logger.js
+
+/**
+ * Logger personnalisé qui adapte son comportement selon l'environnement
+ */
+class Logger {
+    constructor() {
+        this.isDevelopment = process.env.NODE_ENV === 'development';
+        this.isProduction = process.env.NODE_ENV === 'production';
+    }
+    
+    /**
+     * Log de débogage - uniquement en développement
+     */
+    debug(message, context = {}) {
+        if (this.isDevelopment) {
+            console.log('[DEBUG]', message, context);
+        }
+    }
+    
+    /**
+     * Information - en développement dans la console,
+     * en production envoyé au backend
+     */
+    info(message, context = {}) {
+        if (this.isDevelopment) {
+            console.info('[INFO]', message, context);
+        } else {
+            this.sendToBackend('info', message, context);
+        }
+    }
+    
+    /**
+     * Avertissement - toujours enregistré
+     */
+    warn(message, context = {}) {
+        console.warn('[WARN]', message, context);
+        
+        if (this.isProduction) {
+            this.sendToBackend('warning', message, context);
+        }
+    }
+    
+    /**
+     * Erreur - toujours enregistrée et envoyée au backend
+     */
+    error(message, error = null, context = {}) {
+        console.error('[ERROR]', message, error, context);
+        
+        const errorContext = {
+            ...context,
+            message: message,
+            stack: error?.stack,
+            name: error?.name,
+            url: window.location.href,
+            userAgent: navigator.userAgent,
+            timestamp: new Date().toISOString()
+        };
+        
+        if (this.isProduction) {
+            this.sendToBackend('error', message, errorContext);
+        }
+    }
+    
+    /**
+     * Envoi des logs au backend
+     */
+    async sendToBackend(level, message, context) {
+        try {
+            await fetch('/api/logs', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    level,
+                    message,
+                    context,
+                    timestamp: new Date().toISOString()
+                })
+            });
+        } catch (e) {
+            // Si l'envoi échoue, on ne veut pas créer une boucle infinie
+            console.error('Failed to send log to backend:', e);
+        }
+    }
+}
+
+export const logger = new Logger();
+</div></section><section class="chapter"><h3 id="utilisation-dans-les-composants-react" data-toc="utilisation-dans-les-composants-react">Utilisation dans les composants React</h3><div class="code-block" data-lang="javascript">
+// components/ProductList.jsx
+import { useEffect, useState } from 'react';
+import { logger } from '../utils/logger';
+
+export function ProductList() {
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    
+    useEffect(() =&gt; {
+        logger.debug('ProductList component mounted');
+        loadProducts();
+        
+        return () =&gt; {
+            logger.debug('ProductList component unmounted');
+        };
+    }, []);
+    
+    const loadProducts = async () =&gt; {
+        try {
+            logger.info('Loading products');
+            
+            const response = await fetch('/api/products');
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            setProducts(data);
+            setLoading(false);
+            
+            logger.info('Products loaded successfully', {
+                count: data.length
+            });
+            
+        } catch (error) {
+            logger.error('Failed to load products', error, {
+                component: 'ProductList',
+                action: 'loadProducts'
+            });
+            
+            setLoading(false);
+        }
+    };
+    
+    const handleAddToCart = (productId) =&gt; {
+        logger.info('Product added to cart', {
+            productId,
+            component: 'ProductList'
+        });
+        
+        // Logique d'ajout au panier
+    };
+    
+    if (loading) {
+        return &lt;div&gt;Loading...&lt;/div&gt;;
+    }
+    
+    return (
+        &lt;div className=&quot;product-list&quot;&gt;
+            {products.map(product =&gt; (
+                &lt;ProductCard 
+                    key={product.id}
+                    product={product}
+                    onAddToCart={handleAddToCart}
+                /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</div></section><section class="chapter"><h3 id="error-boundary-avec-logging" data-toc="error-boundary-avec-logging">Error Boundary avec logging</h3><p id="uf9rb3_153">Les Error Boundaries React permettent de capturer les erreurs des composants enfants :</p><div class="code-block" data-lang="javascript">
+// components/ErrorBoundary.jsx
+import React from 'react';
+import { logger } from '../utils/logger';
+
+export class ErrorBoundary extends React.Component {
+    constructor(props) {
+        super(props);
+        this.state = { hasError: false, error: null };
+    }
+    
+    static getDerivedStateFromError(error) {
+        return { hasError: true, error };
+    }
+    
+    componentDidCatch(error, errorInfo) {
+        // Log de l'erreur avec le contexte complet
+        logger.error('React Error Boundary caught an error', error, {
+            componentStack: errorInfo.componentStack,
+            errorBoundary: this.props.name || 'unnamed'
+        });
+    }
+    
+    render() {
+        if (this.state.hasError) {
+            return (
+                &lt;div className=&quot;error-fallback&quot;&gt;
+                    &lt;h2&gt;Oups, quelque chose s'est mal passé&lt;/h2&gt;
+                    &lt;p&gt;
+                        Nous avons été notifiés de l'erreur 
+                        et allons la corriger rapidement.
+                    &lt;/p&gt;
+                    &lt;button 
+                        onClick={() =&gt; window.location.reload()}
+                    &gt;
+                        Recharger la page
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            );
+        }
+        
+        return this.props.children;
+    }
+}
+
+// Utilisation
+function App() {
+    return (
+        &lt;ErrorBoundary name=&quot;App&quot;&gt;
+            &lt;Header /&gt;
+            &lt;ErrorBoundary name=&quot;MainContent&quot;&gt;
+                &lt;MainContent /&gt;
+            &lt;/ErrorBoundary&gt;
+            &lt;Footer /&gt;
+        &lt;/ErrorBoundary&gt;
+    );
+}
+</div></section><section class="chapter"><h3 id="endpoint-backend-pour-recevoir-les-logs" data-toc="endpoint-backend-pour-recevoir-les-logs">Endpoint backend pour recevoir les logs</h3><div class="code-block" data-lang="php">
+namespace App\Controller\Api;
+
+use Psr\Log\LoggerInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Annotation\Route;
+
+class LogController
+{
+    #[Route('/api/logs', methods: ['POST'])]
+    public function log(
+        Request $request, 
+        LoggerInterface $logger
+    ): JsonResponse {
+        $data = json_decode($request-&gt;getContent(), true);
+        
+        $level = $data['level'] ?? 'info';
+        $message = $data['message'] ?? 'Frontend log';
+        $context = $data['context'] ?? [];
+        
+        // Enrichissement avec des données serveur
+        $context['client_ip'] = $request-&gt;getClientIp();
+        $context['user_agent'] = $request-&gt;headers-&gt;get('User-Agent');
+        $context['source'] = 'frontend';
+        
+        // Log selon le niveau
+        match($level) {
+            'debug' =&gt; $logger-&gt;debug($message, $context),
+            'info' =&gt; $logger-&gt;info($message, $context),
+            'warning' =&gt; $logger-&gt;warning($message, $context),
+            'error' =&gt; $logger-&gt;error($message, $context),
+            default =&gt; $logger-&gt;info($message, $context)
+        };
+        
+        return new JsonResponse(['status' =&gt; 'ok']);
+    }
+}
+</div></section></section><section class="chapter"><h2 id="8-4-elk-stack-elasticsearch-logstash-kibana" data-toc="8-4-elk-stack-elasticsearch-logstash-kibana">8.4 ELK Stack (Elasticsearch, Logstash, Kibana)</h2><section class="chapter"><h3 id="l-analogie-de-la-biblioth-que-g-ante" data-toc="l-analogie-de-la-biblioth-que-g-ante">L'analogie de la biblioth&egrave;que g&eacute;ante</h3><p id="uf9rb3_162">Imaginez une biblioth&egrave;que avec des millions de livres (vos logs) &eacute;parpill&eacute;s dans un d&eacute;sordre total. Impossible de trouver quoi que ce soit ! ELK, c'est comme avoir :</p><ul class="list _bullet" id="uf9rb3_163"><li class="list__item" id="uf9rb3_165"><p id="uf9rb3_168"><span class="control" id="uf9rb3_169">Logstash</span>: le biblioth&eacute;caire qui r&eacute;cup&egrave;re les livres, les nettoie, les organise</p></li><li class="list__item" id="uf9rb3_166"><p id="uf9rb3_170"><span class="control" id="uf9rb3_171">Elasticsearch</span>: le syst&egrave;me de classement ultra-rapide qui indexe tout</p></li><li class="list__item" id="uf9rb3_167"><p id="uf9rb3_172"><span class="control" id="uf9rb3_173">Kibana</span>: le moteur de recherche et les &eacute;crans tactiles qui vous permettent de tout retrouver en un clin d'&oelig;il</p></li></ul><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="564px" preserveAspectRatio="none" style="width:455px;height:564px;background:#FFFFFF;" version="1.1" viewBox="0 0 455 564" width="455px" zoomAndPan="magnify"><defs/><g><!--entity app--><g id="elem_app"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="122" x="167.5" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="177.5" y="30.5352">Application</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="102" x="177.5" y="47.0234">Symfony/React</text></g><!--entity filebeat--><g id="elem_filebeat"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="74" x="191.5" y="136.97"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="54" x="201.5" y="160.5052">Filebeat</text></g><!--entity logstash--><g id="elem_logstash"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="81" x="188" y="252.53"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="61" x="198" y="276.0652">Logstash</text></g><!--entity elastic--><g id="elem_elastic"><path d="M174.5,393.58 C174.5,383.58 228.5,383.58 228.5,383.58 C228.5,383.58 282.5,383.58 282.5,393.58 L282.5,419.0683 C282.5,429.0683 228.5,429.0683 228.5,429.0683 C228.5,429.0683 174.5,429.0683 174.5,419.0683 L174.5,393.58 " fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/><path d="M174.5,393.58 C174.5,403.58 228.5,403.58 228.5,403.58 C228.5,403.58 282.5,403.58 282.5,393.58 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="88" x="184.5" y="421.1152">Elasticsearch</text></g><!--entity kibana--><g id="elem_kibana"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="67" x="105" y="521.57"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="47" x="115" y="545.1052">Kibana</text></g><!--entity dev--><g id="elem_dev"><ellipse cx="49.5" cy="376.58" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M49.5,384.58 L49.5,411.58 M36.5,392.58 L62.5,392.58 M49.5,411.58 L36.5,426.58 M49.5,411.58 L62.5,426.58 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="87" x="6" y="441.6152">D&#233;veloppeur</text></g><g id="elem_GMN13"><path d="M303.5,250.46 L303.5,266.77 L269.44,270.77 L303.5,274.77 L303.5,291.0811 A0,0 0 0 0 303.5,291.0811 L427.5,291.0811 A0,0 0 0 0 427.5,291.0811 L427.5,260.46 L417.5,250.46 L303.5,250.46 A0,0 0 0 0 303.5,250.46 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M417.5,250.46 L417.5,260.46 L427.5,260.46 L417.5,250.46 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="103" x="309.5" y="268.0284">Parsing, filtrage,</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="96" x="309.5" y="283.3389">enrichissement</text></g><g id="elem_GMN16"><path d="M317,386.02 L317,402.33 L282.94,406.33 L317,410.33 L317,426.6411 A0,0 0 0 0 317,426.6411 L448,426.6411 A0,0 0 0 0 448,426.6411 L448,396.02 L438,386.02 L317,386.02 A0,0 0 0 0 317,386.02 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M438,386.02 L438,396.02 L448,396.02 L438,386.02 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="73" x="323" y="403.5884">Stockage et</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="110" x="323" y="418.8989">indexation rapide</text></g><!--link app to filebeat--><g id="link_app_filebeat"><path d="M228.5,60.47 C228.5,83.58 228.5,110.73 228.5,130.79 " fill="none" id="app-to-filebeat" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="228.5,136.79,232.5,127.79,228.5,131.79,224.5,127.79,228.5,136.79" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="81" x="229.5" y="103.5384">Logs fichiers</text></g><!--link filebeat to logstash--><g id="link_filebeat_logstash"><path d="M228.5,173.96 C228.5,195.29 228.5,224.88 228.5,246.15 " fill="none" id="filebeat-to-logstash" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="228.5,252.15,232.5,243.15,228.5,247.15,224.5,243.15,228.5,252.15" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="81" x="229.5" y="217.0284">Forward logs</text></g><!--link logstash to elastic--><g id="link_logstash_elastic"><path d="M228.5,289.51 C228.5,313.77 228.5,351.3 228.5,377.53 " fill="none" id="logstash-to-elastic" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="228.5,383.53,232.5,374.53,228.5,378.53,224.5,374.53,228.5,383.53" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="66" x="229.5" y="334.6484">Index logs</text></g><!--link elastic to kibana--><g id="link_elastic_kibana"><path d="M221.02,429.36 C214.37,447.14 203.53,472.28 189.5,491.57 C181.55,502.51 175.3485,509.0071 165.7585,517.2571 " fill="none" id="elastic-to-kibana" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="161.21,521.17,170.6414,518.3329,165.0004,517.9092,165.4241,512.2682,161.21,521.17" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="68" x="200.12" y="488.1384">Query logs</text></g><!--link dev to kibana--><g id="link_dev_kibana"><path d="M39.5,444.87 C37.48,460.35 38.11,477.83 46.5,491.57 C59.13,512.26 78.3229,522.4182 99.0329,529.1382 " fill="none" id="dev-to-kibana" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="104.74,530.99,97.4139,524.4075,99.9841,529.4468,94.9448,532.017,104.74,530.99" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="137" x="47.5" y="488.1384">Visualise &amp; Recherche</text></g><!--SRC=[NP71JiCm38RlUGhJ0wTDt3aWJR0Xn8HWGvouUAdRMasJACa6VIIUWnV3QRSokDN-lrgVdOkIAhO4c-Njw-BfVhq4RJ16fMBBrcF03hJhlBDaqpRrXY2GJcXhGqfD2HGBxmrhJEpikztsNULiVxKXrAa0Z83UdzChDhGZ7BFgM9m3QrV7XB4P07CiL8a9TnW9YgL89jQHCEWHeh5pFkIHTsXnIDlXKucE2r3SVNyTo3ZlQH-6kAI3Kk88y_dDv0FNa3MarWrJY6eACdMI4chbmWU6ScYfgP-XevGm3xQapv4uDJCmUad-igVGZxd8_CtUEExHiEnz2HlI3SdESdthahm6rqq2L_qU2U0PGsHRp_8cAM1DCscI3NcF6AcJuoYo9UG1_yUSpWYmJKwtyZDGaegp__2y4D1pITE47m00]--></g></svg></div></section><section class="chapter"><h3 id="architecture-elk" data-toc="architecture-elk">Architecture ELK</h3><p id="uf9rb3_174">Voici un fichier Docker Compose pour d&eacute;ployer la stack compl&egrave;te :</p><div class="code-block" data-lang="yaml">
+# docker-compose.elk.yml
+version: '3.8'
+
+services:
+    # Elasticsearch : moteur de recherche et stockage
+    elasticsearch:
+        image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+        container_name: elasticsearch
+        environment:
+            - discovery.type=single-node
+            - &quot;ES_JAVA_OPTS=-Xms512m -Xmx512m&quot;
+            - xpack.security.enabled=false
+        ports:
+            - &quot;9200:9200&quot;
+            - &quot;9300:9300&quot;
+        volumes:
+            - elasticsearch_data:/usr/share/elasticsearch/data
+        networks:
+            - elk
+
+    # Logstash : traitement des logs
+    logstash:
+        image: docker.elastic.co/logstash/logstash:8.11.0
+        container_name: logstash
+        volumes:
+            - ./logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml
+            - ./logstash/pipeline:/usr/share/logstash/pipeline
+        ports:
+            - &quot;5044:5044&quot;  # Beats
+            - &quot;5000:5000&quot;  # TCP input
+            - &quot;9600:9600&quot;  # Monitoring
+        environment:
+            - &quot;LS_JAVA_OPTS=-Xms256m -Xmx256m&quot;
+        networks:
+            - elk
+        depends_on:
+            - elasticsearch
+
+    # Kibana : interface de visualisation
+    kibana:
+        image: docker.elastic.co/kibana/kibana:8.11.0
+        container_name: kibana
+        ports:
+            - &quot;5601:5601&quot;
+        environment:
+            - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+        networks:
+            - elk
+        depends_on:
+            - elasticsearch
+
+    # Filebeat : collecte des logs fichiers
+    filebeat:
+        image: docker.elastic.co/beats/filebeat:8.11.0
+        container_name: filebeat
+        user: root
+        volumes:
+            - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml
+            - ./var/log:/var/log:ro  # Logs de l'application
+            - filebeat_data:/usr/share/filebeat/data
+        networks:
+            - elk
+        depends_on:
+            - logstash
+
+volumes:
+    elasticsearch_data:
+    filebeat_data:
+
+networks:
+    elk:
+        driver: bridge
+</div></section><section class="chapter"><h3 id="configuration-logstash" data-toc="configuration-logstash">Configuration Logstash</h3><p id="uf9rb3_176">Le pipeline Logstash d&eacute;finit comment traiter les logs :</p><div class="code-block" data-lang="ruby">
+# logstash/pipeline/symfony.conf
+
+# INPUT : d'où viennent les logs
+input {
+    # Depuis Filebeat
+    beats {
+        port =&gt; 5044
+    }
+    
+    # Ou directement en TCP
+    tcp {
+        port =&gt; 5000
+        codec =&gt; json
+    }
+}
+
+# FILTER : transformation et enrichissement
+filter {
+    # Si c'est un log JSON Symfony
+    if [type] == &quot;symfony&quot; {
+        # Parse le JSON
+        json {
+            source =&gt; &quot;message&quot;
+        }
+        
+        # Extraction du niveau de log
+        mutate {
+            add_field =&gt; { 
+                &quot;log_level&quot; =&gt; &quot;%{[context][level]}&quot; 
+            }
+        }
+        
+        # Si c'est une erreur, on extrait la stack trace
+        if [context][exception] {
+            mutate {
+                add_field =&gt; {
+                    &quot;exception_class&quot; =&gt; &quot;%{[context][exception][class]}&quot;
+                    &quot;exception_message&quot; =&gt; &quot;%{[context][exception][message]}&quot;
+                }
+            }
+        }
+        
+        # Ajout d'un timestamp parsé
+        date {
+            match =&gt; [ &quot;timestamp&quot;, &quot;ISO8601&quot; ]
+            target =&gt; &quot;@timestamp&quot;
+        }
+        
+        # Enrichissement géographique de l'IP
+        if [context][ip] {
+            geoip {
+                source =&gt; &quot;[context][ip]&quot;
+                target =&gt; &quot;geoip&quot;
+            }
+        }
+    }
+    
+    # Logs React/Frontend
+    if [type] == &quot;frontend&quot; {
+        json {
+            source =&gt; &quot;message&quot;
+        }
+        
+        # Parse du User-Agent pour extraire le navigateur
+        useragent {
+            source =&gt; &quot;[context][userAgent]&quot;
+            target =&gt; &quot;user_agent&quot;
+        }
+    }
+}
+
+# OUTPUT : où envoyer les logs traités
+output {
+    # Vers Elasticsearch
+    elasticsearch {
+        hosts =&gt; [&quot;elasticsearch:9200&quot;]
+        # Index par jour et par type
+        index =&gt; &quot;%{type}-%{+YYYY.MM.dd}&quot;
+    }
+    
+    # Aussi dans la console pour le debug
+    stdout {
+        codec =&gt; rubydebug
+    }
+}
+</div></section><section class="chapter"><h3 id="configuration-filebeat" data-toc="configuration-filebeat">Configuration Filebeat</h3><p id="uf9rb3_178">Filebeat collecte les logs des fichiers et les envoie &agrave; Logstash :</p><div class="code-block" data-lang="yaml">
+# filebeat/filebeat.yml
+filebeat.inputs:
+    # Logs Symfony
+    - type: log
+      enabled: true
+      paths:
+          - /var/log/symfony/prod.log
+      fields:
+          type: symfony
+      fields_under_root: true
+      json.keys_under_root: true
+      json.add_error_key: true
+    
+    # Logs Nginx
+    - type: log
+      enabled: true
+      paths:
+          - /var/log/nginx/access.log
+      fields:
+          type: nginx
+      fields_under_root: true
+
+# Sortie vers Logstash
+output.logstash:
+    hosts: [&quot;logstash:5044&quot;]
+
+# Ou directement vers Elasticsearch (plus simple mais moins flexible)
+# output.elasticsearch:
+#     hosts: [&quot;elasticsearch:9200&quot;]
+#     index: &quot;symfony-%{+yyyy.MM.dd}&quot;
+
+# Logging de Filebeat lui-même
+logging.level: info
+logging.to_files: true
+logging.files:
+    path: /var/log/filebeat
+    name: filebeat
+    keepfiles: 7
+</div></section><section class="chapter"><h3 id="cr-ation-de-dashboards-kibana" data-toc="cr-ation-de-dashboards-kibana">Cr&eacute;ation de dashboards Kibana</h3><p id="uf9rb3_180">Une fois les logs dans Elasticsearch, Kibana permet de cr&eacute;er des visualisations :</p><aside class="prompt" data-type="tip" data-title="" id="uf9rb3_181"><p id="uf9rb3_185"><span class="control" id="uf9rb3_186">Astuce</span>: Acc&eacute;dez &agrave; Kibana sur <code class="code" id="uf9rb3_187">http://localhost:5601</code></p></aside><p id="uf9rb3_182">Voici comment cr&eacute;er un dashboard de monitoring :</p><ol class="list _decimal" id="uf9rb3_183" type="1"><li class="list__item" id="uf9rb3_188"><p id="uf9rb3_191"><span class="control" id="uf9rb3_192">D&eacute;couverte des donn&eacute;es</span>: Menu &quot;Discover&quot; pour explorer vos logs</p></li><li class="list__item" id="uf9rb3_189"><p id="uf9rb3_193"><span class="control" id="uf9rb3_194">Cr&eacute;ation d'index pattern</span>: <code class="code" id="uf9rb3_195">symfony-*</code> pour tous les index Symfony</p></li><li class="list__item" id="uf9rb3_190"><p id="uf9rb3_196"><span class="control" id="uf9rb3_197">Cr&eacute;ation de visualisations</span>:</p></li></ol><div class="code-block" data-lang="javascript">
+// Exemple de requête Kibana pour les erreurs par heure
+{
+  &quot;query&quot;: {
+    &quot;bool&quot;: {
+      &quot;must&quot;: [
+        {
+          &quot;match&quot;: {
+            &quot;log_level&quot;: &quot;error&quot;
+          }
+        },
+        {
+          &quot;range&quot;: {
+            &quot;@timestamp&quot;: {
+              &quot;gte&quot;: &quot;now-24h&quot;,
+              &quot;lte&quot;: &quot;now&quot;
+            }
+          }
+        }
+      ]
+    }
+  },
+  &quot;aggs&quot;: {
+    &quot;errors_over_time&quot;: {
+      &quot;date_histogram&quot;: {
+        &quot;field&quot;: &quot;@timestamp&quot;,
+        &quot;interval&quot;: &quot;1h&quot;
+      }
+    }
+  }
+}
+</div></section><section class="chapter"><h3 id="alertes-avec-kibana" data-toc="alertes-avec-kibana">Alertes avec Kibana</h3><p id="uf9rb3_198">Vous pouvez cr&eacute;er des alertes pour &ecirc;tre notifi&eacute; des anomalies :</p><div class="code-block" data-lang="yaml">
+# Exemple de règle d'alerte (Kibana alerting)
+name: &quot;Too many errors&quot;
+alert_type: &quot;logs.alert.document.count&quot;
+params:
+    count:
+        comparator: &quot;&gt;&quot;
+        value: 100
+    timeSize: 5
+    timeUnit: &quot;m&quot;
+    criteria:
+        - field: &quot;log_level&quot;
+          comparator: &quot;eq&quot;
+          value: &quot;error&quot;
+actions:
+    - id: &quot;slack-alert&quot;
+      group: &quot;default&quot;
+      params:
+          message: &quot;Plus de 100 erreurs en 5 minutes !&quot;
+</div></section></section><section class="chapter"><h2 id="8-5-alternative-graylog" data-toc="8-5-alternative-graylog">8.5 Alternative : Graylog</h2><section class="chapter"><h3 id="graylog-vs-elk-le-match" data-toc="graylog-vs-elk-le-match">Graylog vs ELK : le match</h3><p id="uf9rb3_204">Graylog est une alternative &agrave; ELK, souvent consid&eacute;r&eacute;e comme plus simple &agrave; mettre en place :</p><div class="table-wrapper"><table class="wide" id="uf9rb3_205"><thead><tr class="ijRowHead" id="uf9rb3_206"><th id="uf9rb3_212"><p>Crit&egrave;re</p></th><th id="uf9rb3_213"><p>ELK</p></th><th id="uf9rb3_214"><p>Graylog</p></th></tr></thead><tbody><tr id="uf9rb3_207"><td id="uf9rb3_215"><p>Complexit&eacute;</p></td><td id="uf9rb3_216"><p>Plus complexe (3 composants)</p></td><td id="uf9rb3_217"><p>Plus simple (1 composant principal)</p></td></tr><tr id="uf9rb3_208"><td id="uf9rb3_218"><p>Performances</p></td><td id="uf9rb3_219"><p>Excellent avec gros volumes</p></td><td id="uf9rb3_220"><p>Bon pour volumes moyens</p></td></tr><tr id="uf9rb3_209"><td id="uf9rb3_221"><p>Interface</p></td><td id="uf9rb3_222"><p>Kibana (puissant mais complexe)</p></td><td id="uf9rb3_223"><p>Interface intuitive</p></td></tr><tr id="uf9rb3_210"><td id="uf9rb3_224"><p>Co&ucirc;t</p></td><td id="uf9rb3_225"><p>Gratuit (version open source)</p></td><td id="uf9rb3_226"><p>Gratuit (version open source)</p></td></tr><tr id="uf9rb3_211"><td id="uf9rb3_227"><p>Communaut&eacute;</p></td><td id="uf9rb3_228"><p>Tr&egrave;s large</p></td><td id="uf9rb3_229"><p>Moyenne</p></td></tr></tbody></table></div></section><section class="chapter"><h3 id="installation-avec-docker" data-toc="installation-avec-docker">Installation avec Docker</h3><div class="code-block" data-lang="yaml">
+# docker-compose.graylog.yml
+version: '3.8'
+
+services:
+    # MongoDB pour les métadonnées
+    mongo:
+        image: mongo:6.0
+        volumes:
+            - mongo_data:/data/db
+        networks:
+            - graylog
+
+    # Elasticsearch pour le stockage des logs
+    elasticsearch:
+        image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+        environment:
+            - http.host=0.0.0.0
+            - discovery.type=single-node
+            - &quot;ES_JAVA_OPTS=-Xms512m -Xmx512m&quot;
+        volumes:
+            - es_data:/usr/share/elasticsearch/data
+        networks:
+            - graylog
+
+    # Graylog server
+    graylog:
+        image: graylog/graylog:5.2
+        environment:
+            # Mot de passe admin (SHA2 de &quot;admin&quot;)
+            - GRAYLOG_PASSWORD_SECRET=somepasswordpepper
+            - GRAYLOG_ROOT_PASSWORD_SHA2=8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
+            - GRAYLOG_HTTP_EXTERNAL_URI=http://127.0.0.1:9000/
+        entrypoint: /usr/bin/tini -- wait-for-it elasticsearch:9200 -- /docker-entrypoint.sh
+        networks:
+            - graylog
+        depends_on:
+            - mongo
+            - elasticsearch
+        ports:
+            # Interface web
+            - 9000:9000
+            # Syslog TCP
+            - 1514:1514
+            # GELF TCP
+            - 12201:12201
+            # GELF UDP
+            - 12201:12201/udp
+        volumes:
+            - graylog_data:/usr/share/graylog/data
+
+volumes:
+    mongo_data:
+    es_data:
+    graylog_data:
+
+networks:
+    graylog:
+        driver: bridge
+</div></section><section class="chapter"><h3 id="configuration-symfony-avec-graylog" data-toc="configuration-symfony-avec-graylog">Configuration Symfony avec Graylog</h3><div class="code-block" data-lang="yaml">
+# config/packages/monolog.yaml
+when@prod:
+    monolog:
+        handlers:
+            graylog:
+                type: gelf
+                publisher:
+                    hostname: graylog
+                    port: 12201
+                formatter: monolog.formatter.gelf_message
+                level: debug
+</div></section><section class="chapter"><h3 id="cr-ation-de-streams-dans-graylog" data-toc="cr-ation-de-streams-dans-graylog">Cr&eacute;ation de Streams dans Graylog</h3><p id="uf9rb3_232">Les streams permettent de router les logs selon des r&egrave;gles :</p><div class="code-block" data-lang="json">
+{
+    &quot;title&quot;: &quot;Erreurs de paiement&quot;,
+    &quot;description&quot;: &quot;Tous les logs liés aux échecs de paiement&quot;,
+    &quot;rules&quot;: [
+        {
+            &quot;field&quot;: &quot;channel&quot;,
+            &quot;type&quot;: 1,
+            &quot;value&quot;: &quot;payment&quot;
+        },
+        {
+            &quot;field&quot;: &quot;level&quot;,
+            &quot;type&quot;: 6,
+            &quot;value&quot;: 3
+        }
+    ]
+}
+</div></section></section><section class="chapter"><h2 id="8-6-sentry-error-tracking" data-toc="8-6-sentry-error-tracking">8.6 Sentry : error tracking</h2><section class="chapter"><h3 id="sentry-le-garde-du-corps-de-votre-application" data-toc="sentry-le-garde-du-corps-de-votre-application">Sentry, le garde du corps de votre application</h3><p id="uf9rb3_241">Sentry est sp&eacute;cialis&eacute; dans le tracking d'erreurs. C'est comme avoir un garde du corps qui vous alerte d&egrave;s qu'un probl&egrave;me survient, avec tous les d&eacute;tails pour le r&eacute;soudre.</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="135px" preserveAspectRatio="none" style="width:1128px;height:135px;background:#FFFFFF;" version="1.1" viewBox="0 0 1128 135" width="1128px" zoomAndPan="magnify"><defs/><g><!--entity user--><g id="elem_user"><ellipse cx="41" cy="61.7422" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M41,69.7422 L41,96.7422 M28,77.7422 L54,77.7422 M41,96.7422 L28,111.7422 M41,96.7422 L54,111.7422 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="70" x="6" y="126.7773">Utilisateur</text></g><!--entity app--><g id="elem_app"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="118" x="153" y="68.2422"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="251" y="73.2422"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="249" y="75.2422"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="249" y="79.2422"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="168" y="101.7773">Application</text></g><!--entity sdk--><g id="elem_sdk"><rect fill="#F1F1F1" height="46.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="114" x="405" y="68.2422"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="499" y="73.2422"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="497" y="75.2422"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="497" y="79.2422"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="74" x="420" y="101.7773">Sentry SDK</text></g><!--entity sentry--><g id="elem_sentry"><path d="M755.7288,77.4147 C759.75,71.5727 764.0094,70.667 768.3866,77.0459 C771.8366,70.1252 775.8676,69.9226 780.8089,75.5723 C783.1126,69.5675 789.4856,69.0186 793.4528,73.582 C796.5502,69.2546 801.9543,69.274 804.3476,74.3939 C809.5434,69.9901 814.2607,70.2715 817.1694,77.0228 C821.6658,70.3682 826.4009,69.8458 830.6072,77.2991 C838.9338,78.4255 842.6399,85.0434 836.167,91.8316 C841.9253,99.4036 837.565,105.8697 829.1474,106.7888 C827.9246,113.4515 823.1035,114.5676 818.5166,109.9629 C815.8395,117.7356 809.5745,117.6828 804.8369,112.0684 C802.2611,118.6751 797.4539,119.417 792.7895,114.1959 C788.2863,119.2706 783.7668,120.1579 780.4255,113.0195 C774.706,117.7131 770.0112,116.6114 768.4165,108.9955 C764.9308,114.2639 760.3556,114.9726 757.0166,108.8485 C747.8528,108.0098 743.9988,100.1076 748.8207,92.3298 C744.2073,84.4009 746.0493,78.7237 755.7288,77.4147 " fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="60" x="762" y="96.7773">Sentry.io</text></g><!--entity dev--><g id="elem_dev"><ellipse cx="1078" cy="61.7422" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M1078,69.7422 L1078,96.7422 M1065,77.7422 L1091,77.7422 M1078,96.7422 L1065,111.7422 M1078,96.7422 L1091,111.7422 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="87" x="1034.5" y="126.7773">D&#233;veloppeur</text></g><g id="elem_GMN12"><path d="M554,55.8622 L554,87.4922 L519.45,91.4922 L554,95.4922 L554,127.1044 A0,0 0 0 0 554,127.1044 L712,127.1044 A0,0 0 0 0 712,127.1044 L712,65.8622 L702,55.8622 L554,55.8622 A0,0 0 0 0 554,55.8622 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M702,55.8622 L702,65.8622 L712,65.8622 L702,55.8622 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="81" x="560" y="73.4305">- Stack trace</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="93" x="560" y="88.7411">- Breadcrumbs</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="137" x="560" y="104.0516">- Contexte utilisateur</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="117" x="560" y="119.3622">- Variables locales</text></g><!--link user to app--><g id="link_user_app"><path d="M76.43,91.4922 C98.44,91.4922 121.29,91.4922 146.71,91.4922 " fill="none" id="user-to-app" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="152.71,91.4922,143.71,87.4922,147.71,91.4922,143.71,95.4922,152.71,91.4922" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="41" x="94" y="85.0605">Action</text></g><!--link app to sdk--><g id="link_app_sdk"><path d="M271.25,91.4922 C311.68,91.4922 358.93,91.4922 398.9,91.4922 " fill="none" id="app-to-sdk" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="404.9,91.4922,395.9,87.4922,399.9,91.4922,395.9,95.4922,404.9,91.4922" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="98" x="289" y="85.0605">Exception lev&#233;e</text></g><!--link sdk to sentry--><g id="link_sdk_sentry"><path d="M486.67,67.8222 C506.48,50.5622 535.95,28.5922 566.5,19.0322 C594.28,10.3422 669.93,9.6822 697.5,19.0322 C725.89,28.6622 748.1331,46.4446 765.8231,63.6846 " fill="none" id="sdk-to-sentry" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="770.12,67.8722,766.4663,58.7261,766.5392,64.3825,760.8828,64.4554,770.12,67.8722" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="129" x="567.5" y="19.8105">Envoi erreur enrichie</text></g><!--link sentry to dev--><g id="link_sentry_dev"><path d="M837.32,91.4922 C891.34,91.4922 975,91.4922 1028.3,91.4922 " fill="none" id="sentry-to-dev" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="1034.3,91.4922,1025.3,87.4922,1029.3,91.4922,1025.3,95.4922,1034.3,91.4922" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="161" x="855.25" y="85.0605">Notification (email/Slack)</text></g><!--link dev to sentry--><g id="link_dev_sentry"><path d="M1034.36,102.1322 C1016.88,105.8922 996.47,109.6422 977.75,111.4922 C940.6,115.1622 930.91,115.1022 893.75,111.4922 C875.12,109.6722 860.7019,107.2655 843.1819,103.5855 " fill="none" id="dev-to-sentry" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="837.31,102.3522,845.2956,108.1168,842.2032,103.38,846.94,100.2876,837.31,102.3522" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="82" x="894.75" y="108.0605">Investigation</text></g><!--SRC=[JP2nJWCn38RtF8Lr4mo5dG6fK0Q4n7A2tSsvhTLS73cvKtcaFaTV32T7HPT4_h_V_kEWBwBGVHKEdB7Gf1rWXYcJEYzZaaYnGBTEAR37mX8RnvHkSM-d_a2_-MWq3qVdWqp3bJomBA1L3fVGpUKyKv2Khga3pSxLQ5WzrmXuWhMlcQuMfjbWqzvEdbAL8T1yEPEhSgNBAymGPs4WLHiC59NzWSsrO3DQZha-fV3kRocuen4vFFO1_V7ULSFjmFSuKowyRrxdeXG2vVsXWEpQjW0hw8lrGb7qrEeN9HoyJkCsj_fLOg6JTKx_dzt0DohZDb2681xjTXG7g26_]--></g></svg></div></section><section class="chapter"><h3 id="installation-et-configuration-symfony" data-toc="installation-et-configuration-symfony">Installation et configuration Symfony</h3><div class="code-block" data-lang="bash">
+composer require sentry/sentry-symfony
+</div><div class="code-block" data-lang="yaml">
+# config/packages/sentry.yaml
+sentry:
+    dsn: '%env(SENTRY_DSN)%'
+    
+    # Environnement (dev, staging, prod)
+    environment: '%kernel.environment%'
+    
+    # Release pour tracker les versions
+    release: '%env(APP_VERSION)%'
+    
+    options:
+        # Taux d'échantillonnage (1.0 = 100%)
+        traces_sample_rate: 1.0
+        
+        # Profiling des performances
+        profiles_sample_rate: 0.1
+        
+        # Exclusion de certaines exceptions
+        excluded_exceptions:
+            - Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+            - Symfony\Component\Security\Core\Exception\AccessDeniedException
+        
+        # Tags automatiques
+        tags:
+            application: 'my-app'
+        
+        # Callback pour filtrer les données sensibles
+        before_send: 'App\Sentry\BeforeSendCallback'
+</div></section><section class="chapter"><h3 id="callback-pour-anonymiser-les-donn-es-sensibles" data-toc="callback-pour-anonymiser-les-donn-es-sensibles">Callback pour anonymiser les donn&eacute;es sensibles</h3><div class="code-block" data-lang="php">
+namespace App\Sentry;
+
+use Sentry\Event;
+use Sentry\EventHint;
+
+class BeforeSendCallback
+{
+    /**
+     * Filtre les données sensibles avant l'envoi à Sentry
+     */
+    public function __invoke(Event $event, EventHint $hint): ?Event
+    {
+        // Anonymisation des emails
+        if ($event-&gt;getUser()) {
+            $user = $event-&gt;getUser();
+            $user-&gt;setEmail($this-&gt;anonymizeEmail($user-&gt;getEmail()));
+        }
+        
+        // Suppression des mots de passe des breadcrumbs
+        $breadcrumbs = $event-&gt;getBreadcrumbs();
+        foreach ($breadcrumbs as $breadcrumb) {
+            $data = $breadcrumb-&gt;getMetadata();
+            if (isset($data['password'])) {
+                $data['password'] = '[FILTERED]';
+                $breadcrumb-&gt;setMetadata($data);
+            }
+        }
+        
+        return $event;
+    }
+    
+    private function anonymizeEmail(?string $email): ?string
+    {
+        if (!$email) {
+            return null;
+        }
+        
+        // exemple@domaine.com -&gt; e***e@d***e.com
+        [$local, $domain] = explode('@', $email);
+        $local = substr($local, 0, 1) . 
+                 '***' . 
+                 substr($local, -1);
+        
+        [$domainName, $tld] = explode('.', $domain);
+        $domain = substr($domainName, 0, 1) . 
+                  '***' . 
+                  substr($domainName, -1) . 
+                  '.' . $tld;
+        
+        return $local . '@' . $domain;
+    }
+}
+</div></section><section class="chapter"><h3 id="utilisation-dans-le-code" data-toc="utilisation-dans-le-code">Utilisation dans le code</h3><div class="code-block" data-lang="php">
+namespace App\Controller;
+
+use Sentry\State\Scope;
+use function Sentry\captureException;
+use function Sentry\captureMessage;
+use function Sentry\configureScope;
+
+class OrderController
+{
+    public function process(int $orderId): Response
+    {
+        // Configuration du contexte Sentry pour cette requête
+        configureScope(function (Scope $scope) use ($orderId): void {
+            $scope-&gt;setTag('order_id', $orderId);
+            $scope-&gt;setContext('order', [
+                'id' =&gt; $orderId,
+                'status' =&gt; 'processing'
+            ]);
+        });
+        
+        try {
+            // Logique métier
+            $order = $this-&gt;orderService-&gt;process($orderId);
+            
+            // Message informatif (pas une erreur)
+            captureMessage('Large order processed', [
+                'level' =&gt; 'info',
+                'extra' =&gt; [
+                    'order_id' =&gt; $orderId,
+                    'amount' =&gt; $order-&gt;getAmount()
+                ]
+            ]);
+            
+        } catch (\Exception $e) {
+            // Capture de l'exception avec contexte
+            captureException($e);
+            
+            // Ou capture avec contexte additionnel
+            configureScope(function (Scope $scope) use ($e): void {
+                $scope-&gt;setLevel('fatal');
+                $scope-&gt;setExtra('additional_info', 'Critical error');
+            });
+            
+            throw $e;
+        }
+        
+        return new Response('OK');
+    }
+}
+</div></section><section class="chapter"><h3 id="installation-c-t-react" data-toc="installation-c-t-react">Installation c&ocirc;t&eacute; React</h3><div class="code-block" data-lang="bash">
+npm install @sentry/react
+</div><div class="code-block" data-lang="javascript">
+// src/index.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import * as Sentry from '@sentry/react';
+import App from './App';
+
+// Initialisation de Sentry
+Sentry.init({
+    dsn: process.env.REACT_APP_SENTRY_DSN,
+    environment: process.env.NODE_ENV,
+    
+    // Intégrations React
+    integrations: [
+        // Routing avec React Router
+        new Sentry.BrowserTracing({
+            routingInstrumentation: Sentry.reactRouterV6Instrumentation(
+                React.useEffect,
+                useLocation,
+                useNavigationType,
+                createRoutesFromChildren,
+                matchRoutes
+            ),
+        }),
+        // Profiling des composants React
+        new Sentry.Replay({
+            maskAllText: true,
+            blockAllMedia: true,
+        }),
+    ],
+    
+    // Performance monitoring
+    tracesSampleRate: 1.0,
+    
+    // Session replay
+    replaysSessionSampleRate: 0.1,
+    replaysOnErrorSampleRate: 1.0,
+    
+    // Filtrage des erreurs
+    beforeSend(event, hint) {
+        // Ne pas envoyer les erreurs de développement
+        if (process.env.NODE_ENV === 'development') {
+            return null;
+        }
+        
+        // Filtrer certains types d'erreurs
+        if (event.exception) {
+            const error = hint.originalException;
+            if (error &amp;&amp; error.message.includes('ResizeObserver')) {
+                return null; // Erreur bénigne du navigateur
+            }
+        }
+        
+        return event;
+    }
+});
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+    &lt;React.StrictMode&gt;
+        &lt;Sentry.ErrorBoundary 
+            fallback={&lt;ErrorFallback /&gt;}
+            showDialog
+        &gt;
+            &lt;App /&gt;
+        &lt;/Sentry.ErrorBoundary&gt;
+    &lt;/React.StrictMode&gt;
+);
+</div></section><section class="chapter"><h3 id="breadcrumbs-le-fil-d-ariane" data-toc="breadcrumbs-le-fil-d-ariane">Breadcrumbs : le fil d'Ariane</h3><p id="uf9rb3_249">Les breadcrumbs sont comme les miettes de pain du Petit Poucet : ils vous montrent le chemin parcouru avant l'erreur.</p><div class="code-block" data-lang="javascript">
+// utils/analytics.js
+import * as Sentry from '@sentry/react';
+
+export function trackUserAction(action, data) {
+    // Ajout d'un breadcrumb manuel
+    Sentry.addBreadcrumb({
+        category: 'user-action',
+        message: action,
+        data: data,
+        level: 'info'
+    });
+}
+
+// Utilisation
+function ProductPage({ productId }) {
+    useEffect(() =&gt; {
+        trackUserAction('View product', { productId });
+    }, [productId]);
+    
+    const handleAddToCart = () =&gt; {
+        trackUserAction('Add to cart', { productId });
+        // Logique d'ajout
+    };
+}
+</div></section><section class="chapter"><h3 id="source-maps-pour-le-debugging" data-toc="source-maps-pour-le-debugging">Source maps pour le debugging</h3><p id="uf9rb3_251">Les source maps permettent de voir le code original (TypeScript, JSX) au lieu du code compil&eacute; :</p><div class="code-block" data-lang="javascript">
+// vite.config.js ou webpack.config.js
+import { sentryVitePlugin } from &quot;@sentry/vite-plugin&quot;;
+
+export default {
+    build: {
+        sourcemap: true,
+    },
+    plugins: [
+        sentryVitePlugin({
+            org: &quot;your-org&quot;,
+            project: &quot;your-project&quot;,
+            authToken: process.env.SENTRY_AUTH_TOKEN,
+        }),
+    ],
+};
+</div></section></section><section class="chapter"><h2 id="8-7-monitoring-applicatif-apm" data-toc="8-7-monitoring-applicatif-apm">8.7 Monitoring applicatif (APM)</h2><section class="chapter"><h3 id="apm-les-instruments-de-bord-de-votre-application" data-toc="apm-les-instruments-de-bord-de-votre-application">APM : les instruments de bord de votre application</h3><p id="uf9rb3_257">Application Performance Monitoring (APM), c'est comme avoir le tableau de bord complet d'une voiture de course : vitesse, temp&eacute;rature moteur, consommation, pression des pneus. Tout pour optimiser les performances.</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="135px" preserveAspectRatio="none" style="width:1026px;height:135px;background:#FFFFFF;" version="1.1" viewBox="0 0 1026 135" width="1026px" zoomAndPan="magnify"><defs/><g><!--entity app--><g id="elem_app"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="98" x="7" y="73.91"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="17" y="97.4452">Application</text></g><!--entity agent--><g id="elem_agent"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="95" x="293.5" y="73.91"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="75" x="303.5" y="97.4452">APM Agent</text></g><!--entity server--><g id="elem_server"><path d="M619.5,79.41 C619.5,69.41 668,69.41 668,69.41 C668,69.41 716.5,69.41 716.5,79.41 L716.5,104.8983 C716.5,114.8983 668,114.8983 668,114.8983 C668,114.8983 619.5,114.8983 619.5,104.8983 L619.5,79.41 " fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/><path d="M619.5,79.41 C619.5,89.41 668,89.41 668,89.41 C668,89.41 716.5,89.41 716.5,79.41 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="77" x="629.5" y="106.9452">APM Server</text></g><!--entity dash--><g id="elem_dash"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="95" x="925.5" y="73.91"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="75" x="935.5" y="97.4452">Dashboard</text></g><!--entity ops--><g id="elem_ops"><ellipse cx="786" cy="62.41" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M786,70.41 L786,97.41 M773,78.41 L799,78.41 M786,97.41 L773,112.41 M786,97.41 L799,112.41 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="69" x="751.5" y="127.4452">Ops Team</text></g><g id="elem_GMN11"><path d="M423,56.53 L423,88.16 L388.75,92.16 L423,96.16 L423,127.7722 A0,0 0 0 0 423,127.7722 L585,127.7722 A0,0 0 0 0 585,127.7722 L585,66.53 L575,56.53 L423,56.53 A0,0 0 0 0 423,56.53 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M575,56.53 L575,66.53 L585,66.53 L575,56.53 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="127" x="429" y="74.0984">- Temps de r&#233;ponse</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="90" x="429" y="89.4089">- Requ&#234;tes DB</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="113" x="429" y="104.7195">- Appels externes</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="141" x="429" y="120.03">- Utilisation CPU/RAM</text></g><!--link app to agent--><g id="link_app_agent"><path d="M105.32,92.16 C158.05,92.16 235.1,92.16 287.23,92.16 " fill="none" id="app-to-agent" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="293.23,92.16,284.23,88.16,288.23,92.16,284.23,96.16,293.23,92.16" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="152" x="123.25" y="85.7284">M&#233;triques automatiques</text></g><!--link agent to server--><g id="link_agent_server"><path d="M360.91,73.66 C381.53,55.89 415.57,30.21 450.5,19.7 C496.04,6 511.93,6.1 557.5,19.7 C589.81,29.35 616.8186,47.9955 637.9086,65.3655 " fill="none" id="agent-to-server" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="642.54,69.18,638.1359,60.3707,638.6805,66.0013,633.0499,66.5459,642.54,69.18" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="105" x="451.5" y="20.4784">Envoi p&#233;riodique</text></g><!--link server to dash--><g id="link_server_dash"><path d="M693.73,69.18 C715.03,51.8 746.96,29.35 779.5,19.7 C814.87,9.22 827.15,9.15 862.5,19.7 C897.67,30.2 927.4764,51.9846 948.3064,69.7646 " fill="none" id="server-to-dash" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="952.87,73.66,948.6215,64.7746,949.067,70.4139,943.4277,70.8593,952.87,73.66" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="81" x="780.5" y="20.4784">Visualisation</text></g><!--link ops to dash--><g id="link_ops_dash"><path d="M820.74,92.16 C850.1,92.16 886.46,92.16 919.06,92.16 " fill="none" id="ops-to-dash" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="925.06,92.16,916.06,88.16,920.06,92.16,916.06,96.16,925.06,92.16" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="69" x="838.5" y="85.7284">Monitoring</text></g><!--SRC=[LP11JiD034NtFeNLVSMU1LAWB2Egbh9t4vEEICRJ6QU28uLhv69u9WMLdUtthV_jzE5ye4W3DZ84yUnrhryzO-H6oNSz0_mHN5KXzAuXTU9NI0afX7zuMsFLMRd0N45BIaTAlD0znml7WbCfRzStb4v7eTWMtbe7rAX4NBs4XAzCGm4I4e0vu_fXyS1xhET9epkFRBQZoc0HSmCBD-7YPifdVn67OPwYapQBu8fCb2rDykRIIBrBvKumknjMYtSMoVaEm8lQerntKfJtwxc8Qqiws4vhR9xijiHbkkFpE7-h9Tmybe4za_k4_AaSlMNDiuEwNsDysXxkTbKDx5lCLZy0]--></g></svg></div></section><section class="chapter"><h3 id="solutions-apm-populaires" data-toc="solutions-apm-populaires">Solutions APM populaires</h3><ol class="list _decimal" id="uf9rb3_259" type="1"><li class="list__item" id="uf9rb3_260"><p id="uf9rb3_264"><span class="control" id="uf9rb3_265">Elastic APM</span> (int&eacute;gr&eacute; &agrave; la stack ELK)</p></li><li class="list__item" id="uf9rb3_261"><p id="uf9rb3_266"><span class="control" id="uf9rb3_267">New Relic</span></p></li><li class="list__item" id="uf9rb3_262"><p id="uf9rb3_268"><span class="control" id="uf9rb3_269">Datadog</span></p></li><li class="list__item" id="uf9rb3_263"><p id="uf9rb3_270"><span class="control" id="uf9rb3_271">AppDynamics</span></p></li></ol></section><section class="chapter"><h3 id="exemple-avec-elastic-apm" data-toc="exemple-avec-elastic-apm">Exemple avec Elastic APM</h3><div class="code-block" data-lang="yaml">
+# docker-compose.apm.yml
+version: '3.8'
+
+services:
+    apm-server:
+        image: docker.elastic.co/apm/apm-server:8.11.0
+        ports:
+            - &quot;8200:8200&quot;
+        environment:
+            - output.elasticsearch.hosts=[&quot;elasticsearch:9200&quot;]
+        networks:
+            - elk
+        depends_on:
+            - elasticsearch
+</div><div class="code-block" data-lang="yaml">
+# config/packages/elastic_apm.yaml
+elastic_apm:
+    app_name: 'my-symfony-app'
+    app_version: '1.0.0'
+    server_url: 'http://apm-server:8200'
+    secret_token: '%env(ELASTIC_APM_SECRET_TOKEN)%'
+    
+    # Transactions à tracker
+    transactions:
+        sample_rate: 1.0
+    
+    # Capture des erreurs
+    capture_errors: true
+    
+    # Distributed tracing
+    distributed_tracing:
+        enabled: true
+</div></section><section class="chapter"><h3 id="m-triques-business-personnalis-es" data-toc="m-triques-business-personnalis-es">M&eacute;triques business personnalis&eacute;es</h3><p id="uf9rb3_274">Au-del&agrave; des m&eacute;triques techniques, vous pouvez tracker des m&eacute;triques m&eacute;tier :</p><div class="code-block" data-lang="php">
+namespace App\Service;
+
+use Elastic\Apm\ElasticApm;
+
+class OrderService
+{
+    public function createOrder(array $items): Order
+    {
+        // Création d'une transaction APM personnalisée
+        $transaction = ElasticApm::getCurrentTransaction();
+        $transaction-&gt;setName('CreateOrder');
+        $transaction-&gt;setType('business');
+        
+        // Ajout de labels métier
+        $transaction-&gt;context()-&gt;setLabel('order_value', $this-&gt;calculateTotal($items));
+        $transaction-&gt;context()-&gt;setLabel('items_count', count($items));
+        
+        // Span pour mesurer une partie spécifique
+        $span = $transaction-&gt;beginCurrentSpan(
+            'payment_processing',
+            'payment'
+        );
+        
+        try {
+            $payment = $this-&gt;processPayment($items);
+            $span-&gt;setLabel('payment_method', $payment-&gt;getMethod());
+        } finally {
+            $span-&gt;end();
+        }
+        
+        return $order;
+    }
+}
+</div></section></section><section class="chapter"><h2 id="8-8-m-triques-et-observabilit" data-toc="8-8-m-triques-et-observabilit">8.8 M&eacute;triques et observabilit&eacute;</h2><section class="chapter"><h3 id="les-golden-signals" data-toc="les-golden-signals">Les Golden Signals</h3><p id="uf9rb3_282">Google a d&eacute;fini 4 &quot;Golden Signals&quot; pour monitorer un syst&egrave;me :</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="404px" preserveAspectRatio="none" style="width:207px;height:404px;background:#FFFFFF;" version="1.1" viewBox="0 0 207 404" width="207px" zoomAndPan="magnify"><defs/><g><!--entity latency--><g id="elem_latency"><rect fill="#ADD8E6" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="159" x="24.5" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="63" x="34.5" y="30.5352">LATENCY</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="139" x="34.5" y="47.0234">Combien de temps ?</text></g><!--entity traffic--><g id="elem_traffic"><rect fill="#ADD8E6" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="177" x="15.5" y="119.98"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="58" x="25.5" y="143.5152">TRAFFIC</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="157" x="25.5" y="160.0034">Combien de requ&#234;tes ?</text></g><!--entity errors--><g id="elem_errors"><rect fill="#ADD8E6" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="154" x="27" y="232.96"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="54" x="37" y="256.4952">ERRORS</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="134" x="37" y="272.9834">Combien d'&#233;checs ?</text></g><!--entity saturation--><g id="elem_saturation"><rect fill="#ADD8E6" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="194" x="7" y="345.93"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90" x="17" y="369.4652">SATURATION</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="174" x="17" y="385.9534">Quelle capacit&#233; restante ?</text></g><!--link latency to traffic--><!--link traffic to errors--><!--link errors to saturation--><!--SRC=[LOv1Ri9034NtEON5fYkkq2f4824X44Ewg4eNxiGa8oQUrEDPz4Zq6hbO8pNGPFKb___yVxmwxb2m1I6hoBMd5TfhBI5nLGGV17QkRdJb4sNP8mEBNLwkzyNRcOlGVZfYg0YKsYx2om8mWaSbjjzJf3JvPhCjPeZGL-f_bEwO2bukpawnjJ47SvfGJ_tDDcJl28a4YLFYb9Ul9Y-tX_sPZudySBFOeNNQtuR6EEIKHZgY9a5rWRDit0pBzyPL5V77ylanQDIPDpR_oSpv__eB]--></g></svg></div></section><section class="chapter"><h3 id="prometheus-la-collecte-de-m-triques" data-toc="prometheus-la-collecte-de-m-triques">Prometheus : la collecte de m&eacute;triques</h3><p id="uf9rb3_284">Prometheus est l'outil de r&eacute;f&eacute;rence pour collecter des m&eacute;triques :</p><div class="code-block" data-lang="yaml">
+# docker-compose.monitoring.yml
+version: '3.8'
+
+services:
+    prometheus:
+        image: prom/prometheus:latest
+        ports:
+            - &quot;9090:9090&quot;
+        volumes:
+            - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+            - prometheus_data:/prometheus
+        command:
+            - '--config.file=/etc/prometheus/prometheus.yml'
+            - '--storage.tsdb.path=/prometheus'
+        networks:
+            - monitoring
+
+    grafana:
+        image: grafana/grafana:latest
+        ports:
+            - &quot;3000:3000&quot;
+        environment:
+            - GF_SECURITY_ADMIN_PASSWORD=admin
+        volumes:
+            - grafana_data:/var/lib/grafana
+            - ./grafana/dashboards:/etc/grafana/provisioning/dashboards
+            - ./grafana/datasources:/etc/grafana/provisioning/datasources
+        networks:
+            - monitoring
+        depends_on:
+            - prometheus
+
+    # Node exporter pour les métriques système
+    node-exporter:
+        image: prom/node-exporter:latest
+        ports:
+            - &quot;9100:9100&quot;
+        networks:
+            - monitoring
+
+volumes:
+    prometheus_data:
+    grafana_data:
+
+networks:
+    monitoring:
+        driver: bridge
+</div></section><section class="chapter"><h3 id="configuration-prometheus" data-toc="configuration-prometheus">Configuration Prometheus</h3><div class="code-block" data-lang="yaml">
+# prometheus/prometheus.yml
+global:
+    scrape_interval: 15s
+    evaluation_interval: 15s
+
+# Règles d'alerting
+rule_files:
+    - 'alerts.yml'
+
+scrape_configs:
+    # Métriques de Prometheus lui-même
+    - job_name: 'prometheus'
+      static_configs:
+          - targets: ['localhost:9090']
+    
+    # Métriques système (node-exporter)
+    - job_name: 'node'
+      static_configs:
+          - targets: ['node-exporter:9100']
+    
+    # Métriques de l'application Symfony
+    - job_name: 'symfony'
+      static_configs:
+          - targets: ['app:9091']
+      metrics_path: '/metrics'
+</div></section><section class="chapter"><h3 id="exposition-de-m-triques-dans-symfony" data-toc="exposition-de-m-triques-dans-symfony">Exposition de m&eacute;triques dans Symfony</h3><div class="code-block" data-lang="bash">
+composer require artprima/prometheus-metrics-bundle
+</div><div class="code-block" data-lang="yaml">
+# config/packages/prometheus_metrics.yaml
+artprima_prometheus_metrics:
+    namespace: app
+    
+    # Métriques par défaut
+    default_metrics_enabled: true
+    
+    # Métriques personnalisées
+    metrics:
+        orders_total:
+            type: counter
+            help: 'Total number of orders'
+            labels: ['status']
+        
+        order_value:
+            type: histogram
+            help: 'Order value distribution'
+            buckets: [10, 50, 100, 500, 1000]
+        
+        active_users:
+            type: gauge
+            help: 'Number of active users'
+</div></section><section class="chapter"><h3 id="utilisation-dans-le-code_1" data-toc="utilisation-dans-le-code_1">Utilisation dans le code</h3><div class="code-block" data-lang="php">
+namespace App\Service;
+
+use Artprima\PrometheusMetricsBundle\Metrics\MetricsCollectorInterface;
+
+class OrderService
+{
+    public function __construct(
+        private MetricsCollectorInterface $metricsCollector
+    ) {}
+    
+    public function createOrder(array $items): Order
+    {
+        $order = new Order();
+        // ... création de la commande
+        
+        // Incrémentation du compteur
+        $this-&gt;metricsCollector
+            -&gt;getCounter('orders_total')
+            -&gt;inc(['status' =&gt; 'created']);
+        
+        // Enregistrement de la valeur
+        $this-&gt;metricsCollector
+            -&gt;getHistogram('order_value')
+            -&gt;observe($order-&gt;getTotal());
+        
+        return $order;
+    }
+    
+    public function updateActiveUsers(int $count): void
+    {
+        $this-&gt;metricsCollector
+            -&gt;getGauge('active_users')
+            -&gt;set($count);
+    }
+}
+</div></section><section class="chapter"><h3 id="dashboards-grafana" data-toc="dashboards-grafana">Dashboards Grafana</h3><p id="uf9rb3_290">Grafana permet de visualiser les m&eacute;triques Prometheus. Voici un exemple de configuration de datasource :</p><div class="code-block" data-lang="yaml">
+# grafana/datasources/prometheus.yml
+apiVersion: 1
+
+datasources:
+    - name: Prometheus
+      type: prometheus
+      access: proxy
+      url: http://prometheus:9090
+      isDefault: true
+</div><p id="uf9rb3_292">Exemple de requ&ecirc;te Grafana pour visualiser le nombre de requ&ecirc;tes par seconde :</p><div class="code-block" data-lang="promql">
+# Taux de requêtes par seconde sur 5 minutes
+rate(http_requests_total[5m])
+
+# Latence P95 des requêtes
+histogram_quantile(0.95, 
+  rate(http_request_duration_seconds_bucket[5m])
+)
+
+# Taux d'erreurs
+sum(rate(http_requests_total{status=~&quot;5..&quot;}[5m])) 
+/ 
+sum(rate(http_requests_total[5m]))
+</div></section></section><section class="chapter"><h2 id="8-9-alerting" data-toc="8-9-alerting">8.9 Alerting</h2><section class="chapter"><h3 id="l-art-de-bien-alerter" data-toc="l-art-de-bien-alerter">L'art de bien alerter</h3><p id="uf9rb3_298">Imaginez un d&eacute;tecteur de fum&eacute;e qui sonne toutes les 5 minutes, m&ecirc;me quand tout va bien. Au bout d'un moment, vous l'ignorez ou vous l'&eacute;teignez. C'est le danger d'un mauvais syst&egrave;me d'alerting : trop d'alertes = fatigue d'alerte = alertes ignor&eacute;es.</p></section><section class="chapter"><h3 id="r-gles-d-alerting-avec-prometheus" data-toc="r-gles-d-alerting-avec-prometheus">R&egrave;gles d'alerting avec Prometheus</h3><div class="code-block" data-lang="yaml">
+# prometheus/alerts.yml
+groups:
+    - name: app_alerts
+      interval: 30s
+      rules:
+          # Taux d'erreur trop élevé
+          - alert: HighErrorRate
+            expr: |
+                sum(rate(http_requests_total{status=~&quot;5..&quot;}[5m])) 
+                / 
+                sum(rate(http_requests_total[5m])) &gt; 0.05
+            for: 5m
+            labels:
+                severity: critical
+            annotations:
+                summary: &quot;Taux d'erreur élevé ({{ $value }})&quot;
+                description: &quot;Plus de 5% des requêtes échouent depuis 5 minutes&quot;
+          
+          # Latence trop élevée
+          - alert: HighLatency
+            expr: |
+                histogram_quantile(0.95, 
+                  rate(http_request_duration_seconds_bucket[5m])
+                ) &gt; 2
+            for: 10m
+            labels:
+                severity: warning
+            annotations:
+                summary: &quot;Latence P95 élevée ({{ $value }}s)&quot;
+                description: &quot;95% des requêtes prennent plus de 2 secondes&quot;
+          
+          # Service down
+          - alert: ServiceDown
+            expr: up == 0
+            for: 1m
+            labels:
+                severity: critical
+            annotations:
+                summary: &quot;Service {{ $labels.job }} est down&quot;
+                description: &quot;Le service ne répond plus depuis 1 minute&quot;
+          
+          # Espace disque faible
+          - alert: DiskSpaceLow
+            expr: |
+                (node_filesystem_avail_bytes / node_filesystem_size_bytes) 
+                &lt; 0.1
+            for: 5m
+            labels:
+                severity: warning
+            annotations:
+                summary: &quot;Espace disque faible ({{ $value }})&quot;
+                description: &quot;Moins de 10% d'espace disque disponible&quot;
+</div></section><section class="chapter"><h3 id="alertmanager-gestion-des-notifications" data-toc="alertmanager-gestion-des-notifications">AlertManager : gestion des notifications</h3><div class="code-block" data-lang="yaml">
+# alertmanager/alertmanager.yml
+global:
+    resolve_timeout: 5m
+    
+    # Configuration Slack
+    slack_api_url: 'YOUR_SLACK_WEBHOOK_URL'
+
+# Routes : qui reçoit quoi
+route:
+    receiver: 'default'
+    group_by: ['alertname', 'cluster', 'service']
+    group_wait: 10s
+    group_interval: 10s
+    repeat_interval: 12h
+    
+    routes:
+        # Alertes critiques : Slack + PagerDuty
+        - match:
+              severity: critical
+          receiver: 'critical-alerts'
+          continue: true
+        
+        # Alertes warning : seulement Slack
+        - match:
+              severity: warning
+          receiver: 'warning-alerts'
+
+# Receivers : comment notifier
+receivers:
+    - name: 'default'
+      email_configs:
+          - to: 'team@example.com'
+    
+    - name: 'critical-alerts'
+      slack_configs:
+          - channel: '#alerts-critical'
+            title: 'ALERTE CRITIQUE'
+            text: '{{ range .Alerts }}{{ .Annotations.description }}{{ end }}'
+            send_resolved: true
+      
+      pagerduty_configs:
+          - service_key: 'YOUR_PAGERDUTY_KEY'
+    
+    - name: 'warning-alerts'
+      slack_configs:
+          - channel: '#alerts-warning'
+            title: 'Avertissement'
+            send_resolved: true
+
+# Inhibition : éviter le spam
+inhibit_rules:
+    # Si ServiceDown, ne pas alerter sur HighErrorRate
+    - source_match:
+          alertname: 'ServiceDown'
+      target_match:
+          alertname: 'HighErrorRate'
+      equal: ['service']
+</div></section><section class="chapter"><h3 id="bonnes-pratiques-d-alerting" data-toc="bonnes-pratiques-d-alerting">Bonnes pratiques d'alerting</h3><ol class="list _decimal" id="uf9rb3_301" type="1"><li class="list__item" id="uf9rb3_303"><p id="uf9rb3_308"><span class="control" id="uf9rb3_309">Alerter sur les sympt&ocirc;mes, pas les causes</span>: &quot;Le site est lent&quot; plut&ocirc;t que &quot;CPU &agrave; 80%&quot;</p></li><li class="list__item" id="uf9rb3_304"><p id="uf9rb3_310"><span class="control" id="uf9rb3_311">D&eacute;finir des seuils pertinents</span>: bas&eacute;s sur l'impact utilisateur</p></li><li class="list__item" id="uf9rb3_305"><p id="uf9rb3_312"><span class="control" id="uf9rb3_313">&Eacute;viter le bruit</span>: regrouper, inhiber, throttler</p></li><li class="list__item" id="uf9rb3_306"><p id="uf9rb3_314"><span class="control" id="uf9rb3_315">Rendre les alertes actionnables</span>: inclure des runbooks</p></li><li class="list__item" id="uf9rb3_307"><p id="uf9rb3_316"><span class="control" id="uf9rb3_317">Tester r&eacute;guli&egrave;rement</span>: les alertes doivent fonctionner quand on en a besoin</p></li></ol><div class="code-block" data-lang="yaml">
+# Exemple d'alerte bien documentée
+- alert: DatabaseConnectionPoolExhausted
+  expr: db_connection_pool_active / db_connection_pool_max &gt; 0.9
+  for: 5m
+  labels:
+      severity: warning
+      team: backend
+  annotations:
+      summary: &quot;Pool de connexions DB presque saturé&quot;
+      description: |
+          Le pool de connexions à la base de données est utilisé à {{ $value }}%.
+          
+          Impact: Les nouvelles requêtes risquent d'être bloquées.
+          
+          Actions possibles:
+          1. Vérifier s'il y a une fuite de connexions
+          2. Analyser les requêtes longues (slow query log)
+          3. Augmenter la taille du pool si nécessaire
+          
+          Runbook: https://wiki.example.com/runbooks/db-pool
+</div></section></section><section class="chapter"><h2 id="8-10-corr-lation-et-investigation" data-toc="8-10-corr-lation-et-investigation">8.10 Corr&eacute;lation et investigation</h2><section class="chapter"><h3 id="le-d-tective-num-rique" data-toc="le-d-tective-num-rique">Le d&eacute;tective num&eacute;rique</h3><p id="uf9rb3_325">Quand un bug survient en production, vous devez &ecirc;tre un d&eacute;tective. Vous avez des indices &eacute;parpill&eacute;s : des logs ici, des m&eacute;triques l&agrave;, des traces ailleurs. La corr&eacute;lation, c'est l'art de relier tous ces indices pour reconstituer l'histoire compl&egrave;te.</p></section><section class="chapter"><h3 id="request-id-le-fil-rouge" data-toc="request-id-le-fil-rouge">Request ID : le fil rouge</h3><p id="uf9rb3_326">Un Request ID unique permet de suivre une requ&ecirc;te &agrave; travers tous les syst&egrave;mes :</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="435px" preserveAspectRatio="none" style="width:743px;height:435px;background:#FFFFFF;" version="1.1" viewBox="0 0 743 435" width="743px" zoomAndPan="magnify"><defs/><g><rect fill="#FFFFFF" height="205.1738" style="stroke:#181818;stroke-width:1.0;" width="10" x="331" y="97.1094"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="32" x2="32" y1="36.4883" y2="400.2148"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="161.5" x2="161.5" y1="36.4883" y2="400.2148"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="336" x2="336" y1="36.4883" y2="400.2148"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="525.5" x2="525.5" y1="36.4883" y2="400.2148"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="602.5" x2="602.5" y1="36.4883" y2="400.2148"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="688.5" x2="688.5" y1="36.4883" y2="400.2148"/><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="54" x="5" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="12" y="25.5352">Client</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="54" x="5" y="399.2148"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="12" y="419.75">Client</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="109" x="107.5" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="95" x="114.5" y="25.5352">Load Balancer</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="109" x="107.5" y="399.2148"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="95" x="114.5" y="419.75">Load Balancer</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="72" x="300" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="58" x="307" y="25.5352">Symfony</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="72" x="300" y="399.2148"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="58" x="307" y="419.75">Symfony</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="77" x="487.5" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="63" x="494.5" y="25.5352">Database</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="77" x="487.5" y="399.2148"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="63" x="494.5" y="419.75">Database</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="56" x="574.5" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="42" x="581.5" y="25.5352">Cache</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="56" x="574.5" y="399.2148"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="42" x="581.5" y="419.75">Cache</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="97" x="640.5" y="5"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="83" x="647.5" y="25.5352">External API</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="97" x="640.5" y="399.2148"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="83" x="647.5" y="419.75">External API</text><rect fill="#FFFFFF" height="205.1738" style="stroke:#181818;stroke-width:1.0;" width="10" x="331" y="97.1094"/><polygon fill="#181818" points="150,63.7988,160,67.7988,150,71.7988,154,67.7988" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="32" x2="156" y1="67.7988" y2="67.7988"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="106" x="39" y="63.0566">GET /orders/123</text><polygon fill="#181818" points="319,93.1094,329,97.1094,319,101.1094,323,97.1094" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="162" x2="325" y1="97.1094" y2="97.1094"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="150" x="169" y="92.3672">X-Request-ID: abc-123</text><polygon fill="#181818" points="514,122.4199,524,126.4199,514,130.4199,518,126.4199" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="341" x2="520" y1="126.4199" y2="126.4199"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="161" x="348" y="121.6777">Query (Request: abc-123)</text><polygon fill="#181818" points="352,151.7305,342,155.7305,352,159.7305,348,155.7305" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="346" x2="525" y1="155.7305" y2="155.7305"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="39" x="358" y="150.9883">Result</text><polygon fill="#181818" points="590.5,181.041,600.5,185.041,590.5,189.041,594.5,185.041" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="341" x2="596.5" y1="185.041" y2="185.041"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="148" x="348" y="180.2988">GET (Request: abc-123)</text><polygon fill="#181818" points="352,210.3516,342,214.3516,352,218.3516,348,214.3516" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="346" x2="601.5" y1="214.3516" y2="214.3516"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="72" x="358" y="209.6094">Cache miss</text><polygon fill="#181818" points="677,239.6621,687,243.6621,677,247.6621,681,243.6621" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="341" x2="683" y1="243.6621" y2="243.6621"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="156" x="348" y="238.9199">POST (Request: abc-123)</text><polygon fill="#181818" points="352,268.9727,342,272.9727,352,276.9727,348,272.9727" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="346" x2="688" y1="272.9727" y2="272.9727"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="60" x="358" y="268.2305">Response</text><polygon fill="#181818" points="173,298.2832,163,302.2832,173,306.2832,169,302.2832" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="167" x2="335" y1="302.2832" y2="302.2832"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="46" x="179" y="297.541">200 OK</text><polygon fill="#181818" points="43,327.5938,33,331.5938,43,335.5938,39,331.5938" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="37" x2="161" y1="331.5938" y2="331.5938"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="60" x="49" y="326.8516">Response</text><path d="M341,344.5938 L341,384.5938 L512,384.5938 L512,354.5938 L502,344.5938 L341,344.5938 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M502,344.5938 L502,354.5938 L512,354.5938 L502,344.5938 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="139" x="347" y="362.1621">Tous les logs incluent</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="150" x="347" y="377.4727">X-Request-ID: abc-123</text><!--SRC=[TP91Jm8n48Nl_HKJJdhOW7ZZOA903D4410vUPzi1cfHsRRl6_VUstMMp5JmqcVHxy_fcqWgjbrnMg3sCvagIzYD01poLh1hYTuC2Nb2XvcIJIfMvOjUS3qOtYRcspWKBz5YYewGGVxhdo4yjuR7AuVB7azMeu7cpIXgi96DjJ2YUGXIOmUjo3sDZ1LatVfW-id0PK9SayCzYIryrEL-i5ZF0aXTHXTpBR_JKHsQNZj0iekz7JRQ1kwwvxxndWHRP2rjojVAPGngc2tV3eiMvIze4dALpcLCOES3DUdVJADAhC9NHZWOcbqrD9nDOlp51LyEhTgHkiqCJROBCokF9WpdqUe2zgSDNe73CqO7KNDNnxy0_woOj85hz0W00]--></g></svg></div></section><section class="chapter"><h3 id="impl-mentation-dans-symfony" data-toc="impl-mentation-dans-symfony">Impl&eacute;mentation dans Symfony</h3><div class="code-block" data-lang="php">
+namespace App\EventSubscriber;
+
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
+use Symfony\Component\HttpKernel\KernelEvents;
+
+/**
+ * Ajoute un Request ID unique à chaque requête
+ */
+class RequestIdSubscriber implements EventSubscriberInterface
+{
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            KernelEvents::REQUEST =&gt; ['onKernelRequest', 1000],
+            KernelEvents::RESPONSE =&gt; ['onKernelResponse', -1000]
+        ];
+    }
+    
+    public function onKernelRequest(RequestEvent $event): void
+    {
+        if (!$event-&gt;isMainRequest()) {
+            return;
+        }
+        
+        $request = $event-&gt;getRequest();
+        
+        // Récupération ou génération du Request ID
+        $requestId = $request-&gt;headers-&gt;get('X-Request-ID') 
+                  ?? $this-&gt;generateRequestId();
+        
+        // Stockage dans les attributs de la requête
+        $request-&gt;attributes-&gt;set('request_id', $requestId);
+    }
+    
+    public function onKernelResponse(ResponseEvent $event): void
+    {
+        if (!$event-&gt;isMainRequest()) {
+            return;
+        }
+        
+        $request = $event-&gt;getRequest();
+        $response = $event-&gt;getResponse();
+        
+        // Ajout du Request ID dans la réponse
+        $requestId = $request-&gt;attributes-&gt;get('request_id');
+        $response-&gt;headers-&gt;set('X-Request-ID', $requestId);
+    }
+    
+    private function generateRequestId(): string
+    {
+        return sprintf(
+            '%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
+            mt_rand(0, 0xffff),
+            mt_rand(0, 0xffff),
+            mt_rand(0, 0xffff),
+            mt_rand(0, 0x0fff) | 0x4000,
+            mt_rand(0, 0x3fff) | 0x8000,
+            mt_rand(0, 0xffff),
+            mt_rand(0, 0xffff),
+            mt_rand(0, 0xffff)
+        );
+    }
+}
+</div></section><section class="chapter"><h3 id="processor-monolog-pour-le-request-id" data-toc="processor-monolog-pour-le-request-id">Processor Monolog pour le Request ID</h3><div class="code-block" data-lang="php">
+namespace App\Logging;
+
+use Monolog\LogRecord;
+use Monolog\Processor\ProcessorInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
+
+class RequestIdProcessor implements ProcessorInterface
+{
+    public function __construct(private RequestStack $requestStack)
+    {
+    }
+    
+    public function __invoke(LogRecord $record): LogRecord
+    {
+        $request = $this-&gt;requestStack-&gt;getCurrentRequest();
+        
+        if ($request) {
+            $record-&gt;extra['request_id'] = 
+                $request-&gt;attributes-&gt;get('request_id');
+        }
+        
+        return $record;
+    }
+}
+</div></section><section class="chapter"><h3 id="distributed-tracing-avec-jaeger" data-toc="distributed-tracing-avec-jaeger">Distributed Tracing avec Jaeger</h3><p id="uf9rb3_330">Pour les architectures microservices, le distributed tracing permet de suivre une requ&ecirc;te &agrave; travers plusieurs services :</p><div class="code-block" data-lang="yaml">
+# docker-compose.tracing.yml
+version: '3.8'
+
+services:
+    jaeger:
+        image: jaegertracing/all-in-one:latest
+        ports:
+            - &quot;5775:5775/udp&quot;  # accept zipkin.thrift
+            - &quot;6831:6831/udp&quot;  # accept jaeger.thrift
+            - &quot;6832:6832/udp&quot;  # serve configs
+            - &quot;5778:5778&quot;      # serve configs
+            - &quot;16686:16686&quot;    # UI
+            - &quot;14268:14268&quot;    # accept jaeger.thrift
+            - &quot;14250:14250&quot;    # accept model.proto
+        environment:
+            - COLLECTOR_ZIPKIN_HOST_PORT=:9411
+</div></section><section class="chapter"><h3 id="requ-tes-de-corr-lation-elasticsearch" data-toc="requ-tes-de-corr-lation-elasticsearch">Requ&ecirc;tes de corr&eacute;lation Elasticsearch</h3><p id="uf9rb3_332">Voici comment rechercher tous les &eacute;v&eacute;nements li&eacute;s &agrave; une requ&ecirc;te :</p><div class="code-block" data-lang="json">
+{
+  &quot;query&quot;: {
+    &quot;bool&quot;: {
+      &quot;must&quot;: [
+        {
+          &quot;match&quot;: {
+            &quot;extra.request_id&quot;: &quot;abc-123&quot;
+          }
+        }
+      ]
+    }
+  },
+  &quot;sort&quot;: [
+    {
+      &quot;@timestamp&quot;: {
+        &quot;order&quot;: &quot;asc&quot;
+      }
+    }
+  ]
+}
+</div></section><section class="chapter"><h3 id="post-mortem-apprendre-de-ses-erreurs" data-toc="post-mortem-apprendre-de-ses-erreurs">Post-mortem : apprendre de ses erreurs</h3><p id="uf9rb3_334">Apr&egrave;s chaque incident majeur, documentez ce qui s'est pass&eacute; :</p><div class="code-block" data-lang="markdown">
+# Post-Mortem: Panne de la base de données - 2024-02-06
+
+## Résumé
+Le 6 février 2024 à 14:32 UTC, la base de données principale est devenue 
+inaccessible pendant 27 minutes, affectant 100% des utilisateurs.
+
+## Timeline
+- **14:32**: Première alerte &quot;DatabaseConnectionFailed&quot;
+- **14:33**: Équipe ops notifiée via PagerDuty
+- **14:35**: Investigation débutée
+- **14:42**: Cause identifiée (disque plein)
+- **14:45**: Début de la purge des logs
+- **14:59**: Service restauré
+- **15:05**: Confirmation du retour à la normale
+
+## Cause racine
+Le disque de la base de données s'est retrouvé plein à cause d'une 
+accumulation de fichiers de logs WAL (Write-Ahead Logging) qui n'étaient 
+plus archivés depuis 3 jours suite à un changement de configuration.
+
+## Impact
+- **Durée**: 27 minutes
+- **Utilisateurs affectés**: 100% (environ 5000 utilisateurs actifs)
+- **Requêtes échouées**: ~45,000
+- **Revenu perdu**: Estimé à 12,000€
+
+## Ce qui a bien fonctionné
+- Alerting rapide (&lt; 1 minute)
+- Équipe mobilisée rapidement
+- Communication claire entre les équipes
+- Restauration sans perte de données
+
+## Ce qui doit être amélioré
+- Monitoring de l'espace disque (alerte trop tardive)
+- Archivage automatique des WAL logs
+- Documentation du processus de restauration
+- Tests de disaster recovery
+
+## Actions correctives
+- [ ] Mise en place d'alertes d'espace disque à 70%, 80%, 90%
+- [ ] Configuration de l'archivage automatique WAL
+- [ ] Augmentation de la taille du disque de 500GB à 1TB
+- [ ] Simulation mensuelle de pannes (chaos engineering)
+- [ ] Mise à jour du runbook de recovery
+
+## Leçons apprises
+L'absence de monitoring proactif de l'espace disque nous a coûté cher. 
+Nous devons surveiller toutes les ressources critiques, pas seulement 
+les métriques applicatives.
+</div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="uf9rb3_336">Le logging et le monitoring ne sont pas une option, c'est une n&eacute;cessit&eacute; absolue en production. C'est la diff&eacute;rence entre conduire les yeux ouverts et conduire les yeux ferm&eacute;s.</p><section class="chapter"><h3 id="ce-que-vous-avez-appris" data-toc="ce-que-vous-avez-appris">Ce que vous avez appris</h3><ul class="list _bullet" id="uf9rb3_338"><li class="list__item" id="uf9rb3_341"><p id="uf9rb3_347"><span class="control" id="uf9rb3_348">Logging structur&eacute;</span>: Comment enregistrer des logs exploitables avec Monolog</p></li><li class="list__item" id="uf9rb3_342"><p id="uf9rb3_349"><span class="control" id="uf9rb3_350">Centralisation</span>: Utilisation d'ELK ou Graylog pour agr&eacute;ger tous vos logs</p></li><li class="list__item" id="uf9rb3_343"><p id="uf9rb3_351"><span class="control" id="uf9rb3_352">Error tracking</span>: Sentry pour capturer et analyser les erreurs</p></li><li class="list__item" id="uf9rb3_344"><p id="uf9rb3_353"><span class="control" id="uf9rb3_354">M&eacute;triques</span>: Prometheus et Grafana pour surveiller les performances</p></li><li class="list__item" id="uf9rb3_345"><p id="uf9rb3_355"><span class="control" id="uf9rb3_356">Alerting</span>: Comment &ecirc;tre notifi&eacute; intelligemment des probl&egrave;mes</p></li><li class="list__item" id="uf9rb3_346"><p id="uf9rb3_357"><span class="control" id="uf9rb3_358">Corr&eacute;lation</span>: Relier logs, m&eacute;triques et traces pour investiguer efficacement</p></li></ul><p id="uf9rb3_339"><span class="control" id="uf9rb3_359">Ressources recommand&eacute;es :</span></p><ul class="list _bullet" id="uf9rb3_340"><li class="list__item" id="uf9rb3_360"><p id="uf9rb3_364">Livre : &quot;Site Reliability Engineering&quot; (Google)</p></li><li class="list__item" id="uf9rb3_361"><p id="uf9rb3_365">Livre : &quot;The Art of Monitoring&quot; (James Turnbull)</p></li><li class="list__item" id="uf9rb3_362"><p id="uf9rb3_366">Blog : Honeycomb.io blog (observability)</p></li><li class="list__item" id="uf9rb3_363"><p id="uf9rb3_367">Conf&eacute;rence : Monitorama</p></li></ul></section></section><section class="chapter"><h2 id="questions-techniques-pour-l-examen-cda" data-toc="questions-techniques-pour-l-examen-cda">Questions techniques pour l'examen CDA</h2><section class="chapter"><h3 id="question-1-niveaux-de-log" data-toc="question-1-niveaux-de-log">Question 1 : Niveaux de log</h3><p id="uf9rb3_383"><span class="control" id="uf9rb3_386">Question</span>: Quels sont les niveaux de log standards et quand les utiliser ? Donnez un exemple concret pour chaque niveau.</p><p id="uf9rb3_384"><span class="control" id="uf9rb3_387">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Les niveaux de log standards (PSR-3) sont :</p><ul class="list _bullet" id="uf9rb3_385"><li class="list__item" id="uf9rb3_388"><p id="uf9rb3_396"><span class="control" id="uf9rb3_397">DEBUG</span>: Informations d&eacute;taill&eacute;es pour le d&eacute;bogage. Ex: &quot;SQL query executed: SELECT * FROM users&quot;</p></li><li class="list__item" id="uf9rb3_389"><p id="uf9rb3_398"><span class="control" id="uf9rb3_399">INFO</span>: &Eacute;v&eacute;nements normaux int&eacute;ressants. Ex: &quot;User logged in successfully&quot;</p></li><li class="list__item" id="uf9rb3_390"><p id="uf9rb3_400"><span class="control" id="uf9rb3_401">NOTICE</span>: &Eacute;v&eacute;nements normaux mais significatifs. Ex: &quot;Email queue is growing slower than usual&quot;</p></li><li class="list__item" id="uf9rb3_391"><p id="uf9rb3_402"><span class="control" id="uf9rb3_403">WARNING</span>: Avertissements non bloquants. Ex: &quot;API response time is higher than expected (500ms)&quot;</p></li><li class="list__item" id="uf9rb3_392"><p id="uf9rb3_404"><span class="control" id="uf9rb3_405">ERROR</span>: Erreurs n&eacute;cessitant attention. Ex: &quot;Payment processing failed for order #123&quot;</p></li><li class="list__item" id="uf9rb3_393"><p id="uf9rb3_406"><span class="control" id="uf9rb3_407">CRITICAL</span>: Probl&egrave;mes graves. Ex: &quot;Database connection lost&quot;</p></li><li class="list__item" id="uf9rb3_394"><p id="uf9rb3_408"><span class="control" id="uf9rb3_409">ALERT</span>: Action imm&eacute;diate requise. Ex: &quot;Disk space critical (95% full)&quot;</p></li><li class="list__item" id="uf9rb3_395"><p id="uf9rb3_410"><span class="control" id="uf9rb3_411">EMERGENCY</span>: Syst&egrave;me inutilisable. Ex: &quot;All application servers are down&quot;</p></li></ul></section><section class="chapter"><h3 id="question-2-structured-vs-unstructured-logging" data-toc="question-2-structured-vs-unstructured-logging">Question 2 : Structured vs Unstructured logging</h3><p id="uf9rb3_412"><span class="control" id="uf9rb3_417">Question</span>: Expliquez la diff&eacute;rence entre structured et unstructured logging. Pourquoi le structured logging est-il pr&eacute;f&eacute;rable ?</p><p id="uf9rb3_413"><span class="control" id="uf9rb3_418">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ul class="list _bullet" id="uf9rb3_414"><li class="list__item" id="uf9rb3_419"><p id="uf9rb3_421"><span class="control" id="uf9rb3_422">Unstructured</span>: Texte libre, difficile &agrave; parser. Ex: <code class="code" id="uf9rb3_423">&quot;User john@example.com failed login at 14:32&quot;</code></p></li><li class="list__item" id="uf9rb3_420"><p id="uf9rb3_424"><span class="control" id="uf9rb3_425">Structured</span>: Format standardis&eacute; (JSON), facilement analysable. Ex: <code class="code" id="uf9rb3_426">{&quot;message&quot;: &quot;Login failed&quot;, &quot;user&quot;: &quot;john@example.com&quot;, &quot;timestamp&quot;: &quot;2024-02-06T14:32:00Z&quot;}</code></p></li></ul><p id="uf9rb3_415">Avantages du structured logging :</p><ol class="list _decimal" id="uf9rb3_416" type="1"><li class="list__item" id="uf9rb3_427"><p id="uf9rb3_431">Facilit&eacute; de recherche et filtrage</p></li><li class="list__item" id="uf9rb3_428"><p id="uf9rb3_432">Agr&eacute;gation et statistiques possibles</p></li><li class="list__item" id="uf9rb3_429"><p id="uf9rb3_433">Corr&eacute;lation entre &eacute;v&eacute;nements</p></li><li class="list__item" id="uf9rb3_430"><p id="uf9rb3_434">Compatible avec les outils d'analyse (ELK, Splunk)</p></li></ol></section><section class="chapter"><h3 id="question-3-monolog-handlers" data-toc="question-3-monolog-handlers">Question 3 : Monolog handlers</h3><p id="uf9rb3_435"><span class="control" id="uf9rb3_438">Question</span>: Qu'est-ce qu'un handler dans Monolog ? Citez 3 types de handlers et leurs cas d'usage.</p><p id="uf9rb3_436"><span class="control" id="uf9rb3_439">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Un handler d&eacute;termine o&ugrave; et comment les logs sont enregistr&eacute;s. Exemples :</p><ul class="list _bullet" id="uf9rb3_437"><li class="list__item" id="uf9rb3_440"><p id="uf9rb3_445"><span class="control" id="uf9rb3_446">StreamHandler</span>: &Eacute;criture dans un fichier. Usage : logs de d&eacute;veloppement</p></li><li class="list__item" id="uf9rb3_441"><p id="uf9rb3_447"><span class="control" id="uf9rb3_448">SlackHandler</span>: Envoi vers Slack. Usage : alertes critiques en temps r&eacute;el</p></li><li class="list__item" id="uf9rb3_442"><p id="uf9rb3_449"><span class="control" id="uf9rb3_450">FingersCrossedHandler</span>: N'enregistre que si un certain niveau est atteint. Usage : &eacute;viter le spam de logs en production</p></li><li class="list__item" id="uf9rb3_443"><p id="uf9rb3_451"><span class="control" id="uf9rb3_452">GelfHandler</span>: Envoi vers Graylog/Logstash. Usage : centralisation des logs</p></li><li class="list__item" id="uf9rb3_444"><p id="uf9rb3_453"><span class="control" id="uf9rb3_454">SentryHandler</span>: Envoi vers Sentry. Usage : tracking d'erreurs</p></li></ul></section><section class="chapter"><h3 id="question-4-elk-stack" data-toc="question-4-elk-stack">Question 4 : ELK Stack</h3><p id="uf9rb3_455"><span class="control" id="uf9rb3_458">Question</span>: D&eacute;crivez le r&ocirc;le de chaque composant de la stack ELK (Elasticsearch, Logstash, Kibana).</p><p id="uf9rb3_456"><span class="control" id="uf9rb3_459">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ul class="list _bullet" id="uf9rb3_457"><li class="list__item" id="uf9rb3_460"><p id="uf9rb3_464"><span class="control" id="uf9rb3_465">Elasticsearch</span>: Moteur de recherche et de stockage distribu&eacute;. Indexe les logs pour des recherches ultra-rapides.</p></li><li class="list__item" id="uf9rb3_461"><p id="uf9rb3_466"><span class="control" id="uf9rb3_467">Logstash</span>: Pipeline de traitement. Parse, filtre, enrichit et transforme les logs avant l'indexation.</p></li><li class="list__item" id="uf9rb3_462"><p id="uf9rb3_468"><span class="control" id="uf9rb3_469">Kibana</span>: Interface de visualisation et d'exploration. Permet de cr&eacute;er des dashboards, graphiques et alertes.</p></li><li class="list__item" id="uf9rb3_463"><p id="uf9rb3_470"><span class="control" id="uf9rb3_471">Beats</span> (bonus) : Agents l&eacute;gers de collecte (Filebeat, Metricbeat).</p></li></ul></section><section class="chapter"><h3 id="question-5-sentry-breadcrumbs" data-toc="question-5-sentry-breadcrumbs">Question 5 : Sentry breadcrumbs</h3><p id="uf9rb3_472"><span class="control" id="uf9rb3_478">Question</span>: Qu'est-ce qu'un breadcrumb dans Sentry et pourquoi est-ce utile ?</p><p id="uf9rb3_473"><span class="control" id="uf9rb3_479">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Les breadcrumbs sont un historique chronologique des &eacute;v&eacute;nements pr&eacute;c&eacute;dant une erreur. Ils permettent de comprendre le contexte :</p><ul class="list _bullet" id="uf9rb3_474"><li class="list__item" id="uf9rb3_480"><p id="uf9rb3_484">Navigation utilisateur</p></li><li class="list__item" id="uf9rb3_481"><p id="uf9rb3_485">Actions effectu&eacute;es</p></li><li class="list__item" id="uf9rb3_482"><p id="uf9rb3_486">Requ&ecirc;tes API</p></li><li class="list__item" id="uf9rb3_483"><p id="uf9rb3_487">Logs applicatifs</p></li></ul><p id="uf9rb3_475">Exemple : Pour une erreur &quot;Payment failed&quot;, les breadcrumbs montrent :</p><ol class="list _decimal" id="uf9rb3_476" type="1"><li class="list__item" id="uf9rb3_488"><p id="uf9rb3_493">User viewed product page</p></li><li class="list__item" id="uf9rb3_489"><p id="uf9rb3_494">User added to cart</p></li><li class="list__item" id="uf9rb3_490"><p id="uf9rb3_495">User clicked checkout</p></li><li class="list__item" id="uf9rb3_491"><p id="uf9rb3_496">Address validation passed</p></li><li class="list__item" id="uf9rb3_492"><p id="uf9rb3_497">Payment API called &rarr; ERROR</p></li></ol><p id="uf9rb3_477">Cela aide &agrave; reproduire et diagnostiquer l'erreur.</p></section><section class="chapter"><h3 id="question-6-golden-signals" data-toc="question-6-golden-signals">Question 6 : Golden Signals</h3><p id="uf9rb3_498"><span class="control" id="uf9rb3_502">Question</span>: Quels sont les 4 &quot;Golden Signals&quot; du monitoring selon Google ? Donnez un exemple de m&eacute;trique pour chacun.</p><p id="uf9rb3_499"><span class="control" id="uf9rb3_503">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ol class="list _decimal" id="uf9rb3_500" type="1"><li class="list__item" id="uf9rb3_504"><p id="uf9rb3_508"><span class="control" id="uf9rb3_509">Latency</span> (Latence) : Temps de r&eacute;ponse. Ex: P95 response time = 200ms</p></li><li class="list__item" id="uf9rb3_505"><p id="uf9rb3_510"><span class="control" id="uf9rb3_511">Traffic</span> (Trafic) : Volume de requ&ecirc;tes. Ex: 1000 req/s</p></li><li class="list__item" id="uf9rb3_506"><p id="uf9rb3_512"><span class="control" id="uf9rb3_513">Errors</span> (Erreurs) : Taux d'&eacute;chec. Ex: 0.1% error rate</p></li><li class="list__item" id="uf9rb3_507"><p id="uf9rb3_514"><span class="control" id="uf9rb3_515">Saturation</span> (Saturation) : Utilisation des ressources. Ex: CPU at 75%</p></li></ol><p id="uf9rb3_501">Ces 4 m&eacute;triques donnent une vue d'ensemble de la sant&eacute; d'un syst&egrave;me.</p></section><section class="chapter"><h3 id="question-7-prometheus-vs-logs" data-toc="question-7-prometheus-vs-logs">Question 7 : Prometheus vs logs</h3><p id="uf9rb3_516"><span class="control" id="uf9rb3_520">Question</span>: Quelle est la diff&eacute;rence entre les logs et les m&eacute;triques (Prometheus) ? Quand utiliser l'un ou l'autre ?</p><p id="uf9rb3_517"><span class="control" id="uf9rb3_521">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ul class="list _bullet" id="uf9rb3_518"><li class="list__item" id="uf9rb3_522"><p id="uf9rb3_524"><span class="control" id="uf9rb3_526">Logs</span>: &Eacute;v&eacute;nements discrets avec contexte. Ex: &quot;User X did action Y at time Z&quot;</p><ul class="list _bullet" id="uf9rb3_525"><li class="list__item" id="uf9rb3_527"><p id="uf9rb3_529">Usage : Debugging, audit, investigation d&eacute;taill&eacute;e</p></li><li class="list__item" id="uf9rb3_528"><p id="uf9rb3_530">Co&ucirc;t : Stockage important</p></li></ul></li><li class="list__item" id="uf9rb3_523"><p id="uf9rb3_531"><span class="control" id="uf9rb3_533">M&eacute;triques</span>: Valeurs num&eacute;riques agr&eacute;g&eacute;es. Ex: &quot;500 requests/second&quot;</p><ul class="list _bullet" id="uf9rb3_532"><li class="list__item" id="uf9rb3_534"><p id="uf9rb3_536">Usage : Monitoring temps r&eacute;el, alerting, tendances</p></li><li class="list__item" id="uf9rb3_535"><p id="uf9rb3_537">Co&ucirc;t : Stockage l&eacute;ger</p></li></ul></li></ul><p id="uf9rb3_519">Utiliser les deux ensemble : m&eacute;triques pour d&eacute;tecter (alertes), logs pour investiguer (pourquoi).</p></section><section class="chapter"><h3 id="question-8-request-id" data-toc="question-8-request-id">Question 8 : Request ID</h3><p id="uf9rb3_538"><span class="control" id="uf9rb3_544">Question</span>: &Agrave; quoi sert un Request ID dans une architecture distribu&eacute;e ? Comment l'impl&eacute;menter ?</p><p id="uf9rb3_539"><span class="control" id="uf9rb3_545">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Un Request ID est un identifiant unique pour suivre une requ&ecirc;te &agrave; travers tous les services.</p><p id="uf9rb3_540">Avantages :</p><ul class="list _bullet" id="uf9rb3_541"><li class="list__item" id="uf9rb3_546"><p id="uf9rb3_549">Corr&eacute;lation des logs entre services</p></li><li class="list__item" id="uf9rb3_547"><p id="uf9rb3_550">Debugging de bout en bout</p></li><li class="list__item" id="uf9rb3_548"><p id="uf9rb3_551">Mesure de latence globale</p></li></ul><p id="uf9rb3_542">Impl&eacute;mentation :</p><ol class="list _decimal" id="uf9rb3_543" type="1"><li class="list__item" id="uf9rb3_552"><p id="uf9rb3_556">G&eacute;n&eacute;rer un UUID au point d'entr&eacute;e (load balancer ou premier service)</p></li><li class="list__item" id="uf9rb3_553"><p id="uf9rb3_557">Injecter dans les headers HTTP (X-Request-ID)</p></li><li class="list__item" id="uf9rb3_554"><p id="uf9rb3_558">Logger dans tous les services avec ce Request ID</p></li><li class="list__item" id="uf9rb3_555"><p id="uf9rb3_559">Propager aux services appel&eacute;s</p></li></ol></section><section class="chapter"><h3 id="question-9-alerting-fatigue" data-toc="question-9-alerting-fatigue">Question 9 : Alerting fatigue</h3><p id="uf9rb3_560"><span class="control" id="uf9rb3_566">Question</span>: Qu'est-ce que l'alerting fatigue et comment l'&eacute;viter ?</p><p id="uf9rb3_561"><span class="control" id="uf9rb3_567">R&eacute;ponse sugg&eacute;r&eacute;e</span>: L'alerting fatigue survient quand il y a trop d'alertes, souvent non critiques, ce qui pousse les &eacute;quipes &agrave; les ignorer.</p><p id="uf9rb3_562">Cons&eacute;quences :</p><ul class="list _bullet" id="uf9rb3_563"><li class="list__item" id="uf9rb3_568"><p id="uf9rb3_571">Vraies alertes manqu&eacute;es</p></li><li class="list__item" id="uf9rb3_569"><p id="uf9rb3_572">Burn-out des &eacute;quipes</p></li><li class="list__item" id="uf9rb3_570"><p id="uf9rb3_573">D&eacute;gradation de la confiance dans le syst&egrave;me</p></li></ul><p id="uf9rb3_564">Pr&eacute;vention :</p><ol class="list _decimal" id="uf9rb3_565" type="1"><li class="list__item" id="uf9rb3_574"><p id="uf9rb3_579"><span class="control" id="uf9rb3_580">Seuils pertinents</span>: Bas&eacute;s sur l'impact utilisateur</p></li><li class="list__item" id="uf9rb3_575"><p id="uf9rb3_581"><span class="control" id="uf9rb3_582">Grouping</span>: Regrouper les alertes similaires</p></li><li class="list__item" id="uf9rb3_576"><p id="uf9rb3_583"><span class="control" id="uf9rb3_584">Inhibition</span>: Ne pas alerter sur des sympt&ocirc;mes si la cause est connue</p></li><li class="list__item" id="uf9rb3_577"><p id="uf9rb3_585"><span class="control" id="uf9rb3_586">Throttling</span>: Limiter la fr&eacute;quence des notifications</p></li><li class="list__item" id="uf9rb3_578"><p id="uf9rb3_587"><span class="control" id="uf9rb3_588">Runbooks</span>: Rendre les alertes actionnables</p></li></ol></section><section class="chapter"><h3 id="question-10-donn-es-sensibles-dans-les-logs" data-toc="question-10-donn-es-sensibles-dans-les-logs">Question 10 : Donn&eacute;es sensibles dans les logs</h3><p id="uf9rb3_589"><span class="control" id="uf9rb3_596">Question</span>: Pourquoi ne doit-on jamais logger de donn&eacute;es sensibles ? Quelles donn&eacute;es sont concern&eacute;es ?</p><p id="uf9rb3_590"><span class="control" id="uf9rb3_597">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Risques :</p><ul class="list _bullet" id="uf9rb3_591"><li class="list__item" id="uf9rb3_598"><p id="uf9rb3_602">Violation RGPD (amendes jusqu'&agrave; 4% du CA)</p></li><li class="list__item" id="uf9rb3_599"><p id="uf9rb3_603">Fuite de donn&eacute;es en cas de compromission</p></li><li class="list__item" id="uf9rb3_600"><p id="uf9rb3_604">Non-respect de PCI-DSS (paiements)</p></li><li class="list__item" id="uf9rb3_601"><p id="uf9rb3_605">Perte de confiance clients</p></li></ul><p id="uf9rb3_592">Donn&eacute;es concern&eacute;es :</p><ul class="list _bullet" id="uf9rb3_593"><li class="list__item" id="uf9rb3_606"><p id="uf9rb3_610">Mots de passe (m&ecirc;me hash&eacute;s)</p></li><li class="list__item" id="uf9rb3_607"><p id="uf9rb3_611">Num&eacute;ros de carte bancaire</p></li><li class="list__item" id="uf9rb3_608"><p id="uf9rb3_612">Donn&eacute;es de sant&eacute;</p></li><li class="list__item" id="uf9rb3_609"><p id="uf9rb3_613">Donn&eacute;es personnelles identifiables non n&eacute;cessaires</p></li></ul><p id="uf9rb3_594">Bonnes pratiques :</p><ul class="list _bullet" id="uf9rb3_595"><li class="list__item" id="uf9rb3_614"><p id="uf9rb3_618">Masquer : email &rarr; e***@d***.com</p></li><li class="list__item" id="uf9rb3_615"><p id="uf9rb3_619">Hash : ID utilisateur &rarr; SHA256(ID)</p></li><li class="list__item" id="uf9rb3_616"><p id="uf9rb3_620">Omettre : Ne jamais logger les mots de passe</p></li><li class="list__item" id="uf9rb3_617"><p id="uf9rb3_621">Filtrer : Processor Monolog ou beforeSend Sentry</p></li></ul></section><section class="chapter"><h3 id="question-11-apm" data-toc="question-11-apm">Question 11 : APM</h3><p id="uf9rb3_622"><span class="control" id="uf9rb3_629">Question</span>: Qu'est-ce que l'APM (Application Performance Monitoring) et en quoi diff&egrave;re-t-il du simple logging ?</p><p id="uf9rb3_623"><span class="control" id="uf9rb3_630">R&eacute;ponse sugg&eacute;r&eacute;e</span>: L'APM est un monitoring centr&eacute; sur les performances et l'exp&eacute;rience utilisateur.</p><p id="uf9rb3_624">Diff&eacute;rences avec le logging :</p><ul class="list _bullet" id="uf9rb3_625"><li class="list__item" id="uf9rb3_631"><p id="uf9rb3_633"><span class="control" id="uf9rb3_634">APM</span>: M&eacute;triques agr&eacute;g&eacute;es, traces distribu&eacute;es, profiling</p></li><li class="list__item" id="uf9rb3_632"><p id="uf9rb3_635"><span class="control" id="uf9rb3_636">Logs</span>: &Eacute;v&eacute;nements discrets, debugging</p></li></ul><p id="uf9rb3_626">APM fournit :</p><ul class="list _bullet" id="uf9rb3_627"><li class="list__item" id="uf9rb3_637"><p id="uf9rb3_641">Temps de r&eacute;ponse par endpoint</p></li><li class="list__item" id="uf9rb3_638"><p id="uf9rb3_642">Requ&ecirc;tes DB les plus lentes</p></li><li class="list__item" id="uf9rb3_639"><p id="uf9rb3_643">D&eacute;pendances entre services (service map)</p></li><li class="list__item" id="uf9rb3_640"><p id="uf9rb3_644">Profiling du code (flame graphs)</p></li></ul><p id="uf9rb3_628">Outils : Elastic APM, New Relic, Datadog, Dynatrace</p></section><section class="chapter"><h3 id="question-12-post-mortem" data-toc="question-12-post-mortem">Question 12 : Post-mortem</h3><p id="uf9rb3_645"><span class="control" id="uf9rb3_652">Question</span>: Qu'est-ce qu'un post-mortem et pourquoi est-il important ?</p><p id="uf9rb3_646"><span class="control" id="uf9rb3_653">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Un post-mortem est une analyse r&eacute;trospective d'un incident majeur.</p><p id="uf9rb3_647">Objectifs :</p><ul class="list _bullet" id="uf9rb3_648"><li class="list__item" id="uf9rb3_654"><p id="uf9rb3_658">Comprendre la cause racine</p></li><li class="list__item" id="uf9rb3_655"><p id="uf9rb3_659">Documenter les actions correctives</p></li><li class="list__item" id="uf9rb3_656"><p id="uf9rb3_660">Apprendre pour &eacute;viter la r&eacute;currence</p></li><li class="list__item" id="uf9rb3_657"><p id="uf9rb3_661">Partager les connaissances</p></li></ul><p id="uf9rb3_649">Structure typique :</p><ol class="list _decimal" id="uf9rb3_650" type="1"><li class="list__item" id="uf9rb3_662"><p id="uf9rb3_669">R&eacute;sum&eacute; de l'incident</p></li><li class="list__item" id="uf9rb3_663"><p id="uf9rb3_670">Timeline d&eacute;taill&eacute;e</p></li><li class="list__item" id="uf9rb3_664"><p id="uf9rb3_671">Cause racine (root cause analysis)</p></li><li class="list__item" id="uf9rb3_665"><p id="uf9rb3_672">Impact business et technique</p></li><li class="list__item" id="uf9rb3_666"><p id="uf9rb3_673">Ce qui a bien/mal fonctionn&eacute;</p></li><li class="list__item" id="uf9rb3_667"><p id="uf9rb3_674">Actions correctives avec responsables et deadlines</p></li><li class="list__item" id="uf9rb3_668"><p id="uf9rb3_675">Le&ccedil;ons apprises</p></li></ol><p id="uf9rb3_651">Principe : &quot;Blameless post-mortem&quot; (pas de recherche de coupable, focus sur l'am&eacute;lioration du syst&egrave;me).</p></section><section class="chapter"><h3 id="question-13-observability" data-toc="question-13-observability">Question 13 : Observability</h3><p id="uf9rb3_676"><span class="control" id="uf9rb3_682">Question</span>: Quelle est la diff&eacute;rence entre monitoring et observability ?</p><p id="uf9rb3_677"><span class="control" id="uf9rb3_683">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ul class="list _bullet" id="uf9rb3_678"><li class="list__item" id="uf9rb3_684"><p id="uf9rb3_686"><span class="control" id="uf9rb3_688">Monitoring</span>: Surveille des m&eacute;triques pr&eacute;d&eacute;finies connues &agrave; l'avance. Ex: &quot;Le CPU est-il &agrave; 80%?&quot;</p><ul class="list _bullet" id="uf9rb3_687"><li class="list__item" id="uf9rb3_689"><p id="uf9rb3_691">Approche r&eacute;active</p></li><li class="list__item" id="uf9rb3_690"><p id="uf9rb3_692">Questions pr&eacute;d&eacute;finies</p></li></ul></li><li class="list__item" id="uf9rb3_685"><p id="uf9rb3_693"><span class="control" id="uf9rb3_695">Observability</span>: Capacit&eacute; &agrave; comprendre l'&eacute;tat interne d'un syst&egrave;me &agrave; partir de ses outputs externes.</p><ul class="list _bullet" id="uf9rb3_694"><li class="list__item" id="uf9rb3_696"><p id="uf9rb3_698">Approche proactive</p></li><li class="list__item" id="uf9rb3_697"><p id="uf9rb3_699">Permet de r&eacute;pondre &agrave; des questions inattendues</p></li></ul></li></ul><p id="uf9rb3_679">Les 3 piliers de l'observability :</p><ol class="list _decimal" id="uf9rb3_680" type="1"><li class="list__item" id="uf9rb3_700"><p id="uf9rb3_703"><span class="control" id="uf9rb3_704">Logs</span>: &Eacute;v&eacute;nements discrets</p></li><li class="list__item" id="uf9rb3_701"><p id="uf9rb3_705"><span class="control" id="uf9rb3_706">Metrics</span>: Valeurs agr&eacute;g&eacute;es</p></li><li class="list__item" id="uf9rb3_702"><p id="uf9rb3_707"><span class="control" id="uf9rb3_708">Traces</span>: Chemins d'ex&eacute;cution</p></li></ol><p id="uf9rb3_681">L'observability permet d'investiguer des probl&egrave;mes qu'on n'avait pas anticip&eacute;s.</p></section><section class="chapter"><h3 id="question-14-log-rotation" data-toc="question-14-log-rotation">Question 14 : Log rotation</h3><p id="uf9rb3_709"><span class="control" id="uf9rb3_717">Question</span>: Qu'est-ce que la rotation des logs et pourquoi est-elle n&eacute;cessaire ?</p><p id="uf9rb3_710"><span class="control" id="uf9rb3_718">R&eacute;ponse sugg&eacute;r&eacute;e</span>: La rotation des logs consiste &agrave; archiver et supprimer r&eacute;guli&egrave;rement les anciens fichiers de logs.</p><p id="uf9rb3_711">Raisons :</p><ul class="list _bullet" id="uf9rb3_712"><li class="list__item" id="uf9rb3_719"><p id="uf9rb3_722"><span class="control" id="uf9rb3_723">Espace disque</span>: Les logs peuvent remplir le disque</p></li><li class="list__item" id="uf9rb3_720"><p id="uf9rb3_724"><span class="control" id="uf9rb3_725">Performance</span>: Fichiers trop volumineux difficiles &agrave; lire</p></li><li class="list__item" id="uf9rb3_721"><p id="uf9rb3_726"><span class="control" id="uf9rb3_727">Conformit&eacute;</span>: Limites de r&eacute;tention l&eacute;gales (RGPD: 13 mois max pour certaines donn&eacute;es)</p></li></ul><p id="uf9rb3_713">Strat&eacute;gies :</p><ul class="list _bullet" id="uf9rb3_714"><li class="list__item" id="uf9rb3_728"><p id="uf9rb3_731">Par taille : Rotation quand le fichier atteint 100MB</p></li><li class="list__item" id="uf9rb3_729"><p id="uf9rb3_732">Par temps : Rotation quotidienne/hebdomadaire</p></li><li class="list__item" id="uf9rb3_730"><p id="uf9rb3_733">Compression : gzip des anciens logs</p></li></ul><p id="uf9rb3_715">Outil Linux : <code class="code" id="uf9rb3_734">logrotate</code></p><div class="code-block" data-lang="none">
+/var/log/symfony/*.log {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+}
+</div></section><section class="chapter"><h3 id="question-15-distributed-tracing" data-toc="question-15-distributed-tracing">Question 15 : Distributed Tracing</h3><p id="uf9rb3_735"><span class="control" id="uf9rb3_744">Question</span>: Qu'est-ce que le distributed tracing et quand est-il n&eacute;cessaire ?</p><p id="uf9rb3_736"><span class="control" id="uf9rb3_745">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Le distributed tracing suit le parcours d'une requ&ecirc;te &agrave; travers plusieurs microservices.</p><p id="uf9rb3_737">Cas d'usage :</p><ul class="list _bullet" id="uf9rb3_738"><li class="list__item" id="uf9rb3_746"><p id="uf9rb3_749">Architectures microservices</p></li><li class="list__item" id="uf9rb3_747"><p id="uf9rb3_750">Appels &agrave; des services externes</p></li><li class="list__item" id="uf9rb3_748"><p id="uf9rb3_751">Debugging de latence</p></li></ul><p id="uf9rb3_739">Fonctionnement :</p><ol class="list _decimal" id="uf9rb3_740" type="1"><li class="list__item" id="uf9rb3_752"><p id="uf9rb3_756">G&eacute;n&eacute;ration d'un Trace ID unique</p></li><li class="list__item" id="uf9rb3_753"><p id="uf9rb3_757">Cr&eacute;ation de Spans (segments) pour chaque op&eacute;ration</p></li><li class="list__item" id="uf9rb3_754"><p id="uf9rb3_758">Propagation du contexte entre services</p></li><li class="list__item" id="uf9rb3_755"><p id="uf9rb3_759">Visualisation en waterfall</p></li></ol><p id="uf9rb3_741">Exemple :</p><div class="code-block" data-lang="none">
+Trace ID: abc-123
+├─ Span: API Gateway (100ms)
+   ├─ Span: Auth Service (20ms)
+   ├─ Span: User Service (30ms)
+   └─ Span: Payment Service (40ms)
+      └─ Span: External Payment API (35ms)
+</div><p id="uf9rb3_743">Outils : Jaeger, Zipkin, OpenTelemetry</p></section></section><div class="last-modified">06 mars 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-07.html" class="navigation-links__prev">Profiling et Optimisation</a><a href="module-09bis.html" class="navigation-links__next">D&eacute;ploiement Cloud (Render et Vercel)</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

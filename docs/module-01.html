@@ -1,0 +1,1720 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-06T10:51:08.673565"><title>Tests End-to-End (E2E) | Symfony Srack devops</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-pourquoi-les-tests-e2e-sont-essentiels","level":0,"title":"Introduction : Pourquoi les tests E2E sont essentiels","anchor":"#introduction-pourquoi-les-tests-e2e-sont-essentiels"},{"id":"notions-abord-es-et-correspondance-reac","level":0,"title":"Notions abordées et correspondance REAC","anchor":"#notions-abord-es-et-correspondance-reac"},{"id":"1-1-introduction-aux-tests-e2e","level":0,"title":"1.1 Introduction aux tests E2E","anchor":"#1-1-introduction-aux-tests-e2e"},{"id":"1-2-installation-et-configuration-de-cypress","level":0,"title":"1.2 Installation et configuration de Cypress","anchor":"#1-2-installation-et-configuration-de-cypress"},{"id":"1-3-criture-de-tests-cypress","level":0,"title":"1.3 Écriture de tests Cypress","anchor":"#1-3-criture-de-tests-cypress"},{"id":"1-4-sc-narios-avanc-s","level":0,"title":"1.4 Scénarios avancés","anchor":"#1-4-sc-narios-avanc-s"},{"id":"1-5-organisation-et-bonnes-pratiques","level":0,"title":"1.5 Organisation et bonnes pratiques","anchor":"#1-5-organisation-et-bonnes-pratiques"},{"id":"1-6-cypress-en-int-gration-continue","level":0,"title":"1.6 Cypress en intégration continue","anchor":"#1-6-cypress-en-int-gration-continue"},{"id":"1-7-alternative-playwright","level":0,"title":"1.7 Alternative : Playwright","anchor":"#1-7-alternative-playwright"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"questions-techniques-pour-l-examen-cda","level":0,"title":"Questions techniques pour l\u0027examen CDA","anchor":"#questions-techniques-pour-l-examen-cda"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Tests End-to-End (E2E) | Symfony Srack devops"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Symfony Srack devops Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-01.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Tests End-to-End (E2E) | Symfony Srack devops"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-01.html#webpage",
+    "url": "writerside-documentation/module-01.html",
+    "name": "Tests End-to-End (E2E) | Symfony Srack devops",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Symfony Srack devops Help"
+}</script><!-- End Schema.org --></head><body data-id="module-01" data-main-title="Tests End-to-End (E2E)" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Symfony Srack devops  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-01" id="module-01.md">Tests End-to-End (E2E)</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="uf5aee_15">&Agrave; l'issue de ce module, vous serez capable de :</p><ul class="list _bullet" id="uf5aee_16"><li class="list__item" id="uf5aee_17"><p id="uf5aee_25">Comprendre le r&ocirc;le et l'importance des tests E2E dans le cycle de d&eacute;veloppement</p></li><li class="list__item" id="uf5aee_18"><p id="uf5aee_26">Diff&eacute;rencier les tests unitaires, d'int&eacute;gration et E2E</p></li><li class="list__item" id="uf5aee_19"><p id="uf5aee_27">Installer et configurer Cypress dans un projet Symfony + React</p></li><li class="list__item" id="uf5aee_20"><p id="uf5aee_28">&Eacute;crire des tests E2E complets et maintenables</p></li><li class="list__item" id="uf5aee_21"><p id="uf5aee_29">Impl&eacute;menter des sc&eacute;narios avanc&eacute;s (mocks, authentification, formulaires)</p></li><li class="list__item" id="uf5aee_22"><p id="uf5aee_30">Organiser vos tests selon les bonnes pratiques</p></li><li class="list__item" id="uf5aee_23"><p id="uf5aee_31">Int&eacute;grer les tests E2E dans votre pipeline CI/CD</p></li><li class="list__item" id="uf5aee_24"><p id="uf5aee_32">Comparer Cypress et Playwright pour faire un choix &eacute;clair&eacute;</p></li></ul></section><section class="chapter"><h2 id="introduction-pourquoi-les-tests-e2e-sont-essentiels" data-toc="introduction-pourquoi-les-tests-e2e-sont-essentiels">Introduction : Pourquoi les tests E2E sont essentiels</h2><p id="uf5aee_33">Imaginez que vous &ecirc;tes chef cuisinier dans un restaurant. Vous avez test&eacute; chaque ingr&eacute;dient individuellement (tests unitaires), vous avez v&eacute;rifi&eacute; que vos sauces se marient bien avec vos plats (tests d'int&eacute;gration), mais avez-vous d&eacute;j&agrave; servi le plat complet &agrave; un client et observ&eacute; son exp&eacute;rience du d&eacute;but &agrave; la fin ? C'est exactement ce que font les tests E2E.</p><p id="uf5aee_34">Les tests End-to-End simulent le parcours r&eacute;el d'un utilisateur dans votre application. Ils v&eacute;rifient que toute la cha&icirc;ne fonctionne : du clic sur un bouton dans le navigateur jusqu'&agrave; l'enregistrement en base de donn&eacute;es, en passant par les appels API. C'est votre filet de s&eacute;curit&eacute; pour d&eacute;tecter les probl&egrave;mes que seul un utilisateur r&eacute;el pourrait rencontrer.</p><p id="uf5aee_35">Dans le contexte d'une application Symfony + React, les tests E2E sont particuli&egrave;rement pr&eacute;cieux car ils valident l'int&eacute;gration compl&egrave;te entre votre frontend et votre backend, chose que ni les tests unitaires ni les tests d'int&eacute;gration ne peuvent garantir seuls.</p></section><section class="chapter"><h2 id="notions-abord-es-et-correspondance-reac" data-toc="notions-abord-es-et-correspondance-reac">Notions abord&eacute;es et correspondance REAC</h2><p id="uf5aee_36">Ce module couvre les comp&eacute;tences suivantes du r&eacute;f&eacute;rentiel CDA :</p><ul class="list _bullet" id="uf5aee_37"><li class="list__item" id="uf5aee_38"><p id="uf5aee_43"><span class="control" id="uf5aee_44">D&eacute;velopper des composants d'acc&egrave;s aux donn&eacute;es</span>: Validation que les donn&eacute;es sont correctement r&eacute;cup&eacute;r&eacute;es et affich&eacute;es</p></li><li class="list__item" id="uf5aee_39"><p id="uf5aee_45"><span class="control" id="uf5aee_46">D&eacute;velopper la partie front-end d'une application web</span>: Tests des interactions utilisateur et du rendu</p></li><li class="list__item" id="uf5aee_40"><p id="uf5aee_47"><span class="control" id="uf5aee_48">D&eacute;velopper la partie back-end d'une application web</span>: Validation des endpoints API</p></li><li class="list__item" id="uf5aee_41"><p id="uf5aee_49"><span class="control" id="uf5aee_50">&Eacute;laborer et mettre en &oelig;uvre des composants</span>: Tests d'int&eacute;gration des composants dans leur environnement r&eacute;el</p></li><li class="list__item" id="uf5aee_42"><p id="uf5aee_51"><span class="control" id="uf5aee_52">Contribuer &agrave; la gestion d'un projet informatique</span>: Mise en place de tests automatis&eacute;s dans la CI/CD</p></li></ul></section><section class="chapter"><h2 id="1-1-introduction-aux-tests-e2e" data-toc="1-1-introduction-aux-tests-e2e">1.1 Introduction aux tests E2E</h2><section class="chapter"><h3 id="qu-est-ce-qu-un-test-end-to-end" data-toc="qu-est-ce-qu-un-test-end-to-end">Qu'est-ce qu'un test End-to-End ?</h3><p id="uf5aee_57">Prenons un exemple concret : vous g&eacute;rez une boutique en ligne. Un test E2E pourrait simuler ce sc&eacute;nario :</p><ol class="list _decimal" id="uf5aee_58" type="1"><li class="list__item" id="uf5aee_60"><p id="uf5aee_65">L'utilisateur arrive sur la page d'accueil</p></li><li class="list__item" id="uf5aee_61"><p id="uf5aee_66">Il recherche un produit</p></li><li class="list__item" id="uf5aee_62"><p id="uf5aee_67">Il l'ajoute au panier</p></li><li class="list__item" id="uf5aee_63"><p id="uf5aee_68">Il proc&egrave;de au paiement</p></li><li class="list__item" id="uf5aee_64"><p id="uf5aee_69">Il re&ccedil;oit une confirmation</p></li></ol><p id="uf5aee_59">Chaque &eacute;tape implique plusieurs composants : interface React, API Symfony, base de donn&eacute;es, peut-&ecirc;tre un service de paiement externe. Un test E2E v&eacute;rifie que tout ce parcours fonctionne de bout en bout.</p></section><section class="chapter"><h3 id="diff-rence-entre-les-types-de-tests" data-toc="diff-rence-entre-les-types-de-tests">Diff&eacute;rence entre les types de tests</h3><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 2425.484375 302"  class="flowchart" xmlns="http://www.w3.org/2000/svg" width="2425.484375" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M1181.094,41.476L1055.945,49.063C930.797,56.651,680.5,71.825,555.352,81.496C430.203,91.167,430.203,95.333,430.203,98.833C430.203,102.333,430.203,105.167,430.203,106.583L430.203,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_C_1" d="M1287.914,62L1287.914,66.167C1287.914,70.333,1287.914,78.667,1287.914,84.917C1287.914,91.167,1287.914,95.333,1287.914,98.833C1287.914,102.333,1287.914,105.167,1287.914,106.583L1287.914,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_D_2" d="M1394.734,41.894L1511.224,49.411C1627.714,56.929,1860.693,71.965,1977.182,81.566C2093.672,91.167,2093.672,95.333,2093.672,98.833C2093.672,102.333,2093.672,105.167,2093.672,106.583L2093.672,108"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_B1_3" d="M367.258,150.157L328.854,156.964C290.451,163.771,213.643,177.386,175.24,187.276C136.836,197.167,136.836,203.333,136.836,208.833C136.836,214.333,136.836,219.167,136.836,221.583L136.836,224"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_B2_4" d="M430.203,166L430.203,170.167C430.203,174.333,430.203,182.667,430.203,189.917C430.203,197.167,430.203,203.333,430.203,208.833C430.203,214.333,430.203,219.167,430.203,221.583L430.203,224"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_B3_5" d="M493.148,151.062L527.885,157.718C562.622,164.374,632.096,177.687,666.833,187.427C701.57,197.167,701.57,203.333,701.57,208.833C701.57,214.333,701.57,219.167,701.57,221.583L701.57,224"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_C1_6" d="M1192.242,155.61L1158.27,161.509C1124.297,167.407,1056.352,179.203,1022.379,187.185C988.406,195.167,988.406,199.333,988.406,202.833C988.406,206.333,988.406,209.167,988.406,210.583L988.406,212"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_C2_7" d="M1287.914,166L1287.914,170.167C1287.914,174.333,1287.914,182.667,1287.914,189.917C1287.914,197.167,1287.914,203.333,1287.914,208.833C1287.914,214.333,1287.914,219.167,1287.914,221.583L1287.914,224"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_C3_8" d="M1383.586,157.191L1413.22,162.826C1442.854,168.461,1502.122,179.73,1531.757,188.449C1561.391,197.167,1561.391,203.333,1561.391,208.833C1561.391,214.333,1561.391,219.167,1561.391,221.583L1561.391,224"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_D1_9" d="M2012.023,155.934L1983.844,161.778C1955.664,167.622,1899.305,179.311,1871.125,188.239C1842.945,197.167,1842.945,203.333,1842.945,208.833C1842.945,214.333,1842.945,219.167,1842.945,221.583L1842.945,224"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_D2_10" d="M2093.672,166L2093.672,170.167C2093.672,174.333,2093.672,182.667,2093.672,189.917C2093.672,197.167,2093.672,203.333,2093.672,208.833C2093.672,214.333,2093.672,219.167,2093.672,221.583L2093.672,224"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_D3_11" d="M2175.32,157.998L2198.958,163.499C2222.596,168.999,2269.872,179.999,2293.51,188.583C2317.148,197.167,2317.148,203.333,2317.148,208.833C2317.148,214.333,2317.148,219.167,2317.148,221.583L2317.148,224"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(1287.9140625, 35)" id="flowchart-A-14465" class="node default"><rect height="54" width="213.640625" y="-27" x="-106.8203125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-76.8203125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="153.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Application complète</p></span></div></foreignObject></g></g><g transform="translate(430.203125, 139)" id="flowchart-B-14466" class="node default"><rect height="54" width="125.890625" y="-27" x="-62.9453125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-32.9453125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="65.890625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Tests E2E</p></span></div></foreignObject></g></g><g transform="translate(1287.9140625, 139)" id="flowchart-C-14468" class="node default"><rect height="54" width="191.34375" y="-27" x="-95.671875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-65.671875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="131.34375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Tests d'intégration</p></span></div></foreignObject></g></g><g transform="translate(2093.671875, 139)" id="flowchart-D-14470" class="node default"><rect height="54" width="163.296875" y="-27" x="-81.6484375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-51.6484375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="103.296875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Tests unitaires</p></span></div></foreignObject></g></g><g transform="translate(136.8359375, 255)" id="flowchart-B1-14472" class="node default"><rect height="54" width="257.671875" y="-27" x="-128.8359375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-98.8359375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="197.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Simulent un utilisateur réel</p></span></div></foreignObject></g></g><g transform="translate(430.203125, 255)" id="flowchart-B2-14474" class="node default"><rect height="54" width="229.0625" y="-27" x="-114.53125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-84.53125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="169.0625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Testent tout le système</p></span></div></foreignObject></g></g><g transform="translate(701.5703125, 255)" id="flowchart-B3-14476" class="node default"><rect height="54" width="213.671875" y="-27" x="-106.8359375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-76.8359375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="153.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Lents mais exhaustifs</p></span></div></foreignObject></g></g><g transform="translate(988.40625, 255)" id="flowchart-C1-14478" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Testent plusieurs composants</p></span></div></foreignObject></g></g><g transform="translate(1287.9140625, 255)" id="flowchart-C2-14480" class="node default"><rect height="54" width="239.015625" y="-27" x="-119.5078125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-89.5078125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="179.015625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Vérifient les interactions</p></span></div></foreignObject></g></g><g transform="translate(1561.390625, 255)" id="flowchart-C3-14482" class="node default"><rect height="54" width="207.9375" y="-27" x="-103.96875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-73.96875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="147.9375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Plus rapides que E2E</p></span></div></foreignObject></g></g><g transform="translate(1842.9453125, 255)" id="flowchart-D1-14484" class="node default"><rect height="54" width="255.171875" y="-27" x="-127.5859375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-97.5859375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="195.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Testent une fonction isolée</p></span></div></foreignObject></g></g><g transform="translate(2093.671875, 255)" id="flowchart-D2-14486" class="node default"><rect height="54" width="146.28125" y="-27" x="-73.140625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-43.140625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="86.28125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Très rapides</p></span></div></foreignObject></g></g><g transform="translate(2317.1484375, 255)" id="flowchart-D3-14488" class="node default"><rect height="54" width="200.671875" y="-27" x="-100.3359375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-70.3359375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="140.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Nombreux et précis</p></span></div></foreignObject></g></g></g></g></g></svg><p id="uf5aee_71"><span class="control" id="uf5aee_77">Tests unitaires</span>: Vous testez une fonction <code class="code" id="uf5aee_78">calculateTotalPrice()</code> avec diff&eacute;rentes entr&eacute;es.</p><div class="code-block" data-lang="php">
+// Test unitaire PHP
+public function testCalculateTotalPrice(): void
+{
+    $calculator = new PriceCalculator();
+    $total = $calculator-&gt;calculateTotalPrice(100, 0.2); // prix, taxe
+    
+    $this-&gt;assertEquals(120, $total);
+}
+</div><p id="uf5aee_73"><span class="control" id="uf5aee_79">Tests d'int&eacute;gration</span>: Vous v&eacute;rifiez que votre contr&ocirc;leur Symfony communique correctement avec votre repository.</p><div class="code-block" data-lang="php">
+// Test d'intégration Symfony
+public function testCreateOrder(): void
+{
+    $client = static::createClient();
+    $client-&gt;request('POST', '/api/orders', [], [], 
+        ['CONTENT_TYPE' =&gt; 'application/json'],
+        json_encode(['productId' =&gt; 1, 'quantity' =&gt; 2])
+    );
+    
+    $this-&gt;assertResponseIsSuccessful();
+    $this-&gt;assertJsonContains(['status' =&gt; 'created']);
+}
+</div><p id="uf5aee_75"><span class="control" id="uf5aee_80">Tests E2E</span>: Vous simulez un utilisateur qui parcourt votre site, clique sur des boutons, remplit des formulaires, et vous v&eacute;rifiez que tout fonctionne dans le navigateur.</p><div class="code-block" data-lang="javascript">
+// Test E2E Cypress
+it('should complete a purchase', () =&gt; {
+  cy.visit('/');
+  cy.get('[data-testid=&quot;search-input&quot;]').type('laptop');
+  cy.get('[data-testid=&quot;product-1&quot;]').click();
+  cy.get('[data-testid=&quot;add-to-cart&quot;]').click();
+  cy.get('[data-testid=&quot;checkout&quot;]').click();
+  cy.get('[data-testid=&quot;order-confirmation&quot;]')
+    .should('contain', 'Thank you');
+});
+</div></section><section class="chapter"><h3 id="cas-d-usage-et-fonctionnalit-s-critiques-tester" data-toc="cas-d-usage-et-fonctionnalit-s-critiques-tester">Cas d'usage et fonctionnalit&eacute;s critiques &agrave; tester</h3><p id="uf5aee_81">Vous ne pouvez pas tout tester avec des tests E2E car ils sont lents et co&ucirc;teux. Concentrez-vous sur les <span class="control" id="uf5aee_91">parcours critiques</span>:</p><p id="uf5aee_82"><span class="control" id="uf5aee_92">Parcours d'authentification</span></p><ul class="list _bullet" id="uf5aee_83"><li class="list__item" id="uf5aee_93"><p id="uf5aee_96">Inscription d'un nouvel utilisateur</p></li><li class="list__item" id="uf5aee_94"><p id="uf5aee_97">Connexion et d&eacute;connexion</p></li><li class="list__item" id="uf5aee_95"><p id="uf5aee_98">R&eacute;cup&eacute;ration de mot de passe</p></li></ul><p id="uf5aee_84"><span class="control" id="uf5aee_99">Parcours m&eacute;tier principaux</span></p><ul class="list _bullet" id="uf5aee_85"><li class="list__item" id="uf5aee_100"><p id="uf5aee_103">Processus de commande complet</p></li><li class="list__item" id="uf5aee_101"><p id="uf5aee_104">Cr&eacute;ation de contenu (article, produit)</p></li><li class="list__item" id="uf5aee_102"><p id="uf5aee_105">Workflow d'approbation</p></li></ul><p id="uf5aee_86"><span class="control" id="uf5aee_106">Fonctionnalit&eacute;s complexes</span></p><ul class="list _bullet" id="uf5aee_87"><li class="list__item" id="uf5aee_107"><p id="uf5aee_110">Formulaires multi-&eacute;tapes</p></li><li class="list__item" id="uf5aee_108"><p id="uf5aee_111">Interactions en temps r&eacute;el (chat, notifications)</p></li><li class="list__item" id="uf5aee_109"><p id="uf5aee_112">Upload de fichiers avec preview</p></li></ul><p id="uf5aee_88"><span class="control" id="uf5aee_113">Sc&eacute;narios d'erreur</span></p><ul class="list _bullet" id="uf5aee_89"><li class="list__item" id="uf5aee_114"><p id="uf5aee_117">Validation de formulaire</p></li><li class="list__item" id="uf5aee_115"><p id="uf5aee_118">Gestion des erreurs r&eacute;seau</p></li><li class="list__item" id="uf5aee_116"><p id="uf5aee_119">Timeouts et retry</p></li></ul><aside class="prompt" data-type="tip" data-title="" id="uf5aee_90"><p id="uf5aee_120"><span class="control" id="uf5aee_121">Conseil</span>: Une bonne r&egrave;gle est de tester tout ce qui, s'il cassait, emp&ecirc;cherait vos utilisateurs d'accomplir leur objectif principal sur votre application.</p></aside></section><section class="chapter"><h3 id="panorama-des-outils" data-toc="panorama-des-outils">Panorama des outils</h3><section class="chapter"><h4 id="cypress" data-toc="cypress">Cypress</h4><p id="uf5aee_125"><span class="control" id="uf5aee_130">Avantages</span>:</p><ul class="list _bullet" id="uf5aee_126"><li class="list__item" id="uf5aee_131"><p id="uf5aee_136">Syntaxe simple et intuitive</p></li><li class="list__item" id="uf5aee_132"><p id="uf5aee_137">Excellente exp&eacute;rience d&eacute;veloppeur</p></li><li class="list__item" id="uf5aee_133"><p id="uf5aee_138">D&eacute;bogage facile avec time-travel</p></li><li class="list__item" id="uf5aee_134"><p id="uf5aee_139">&Eacute;cosyst&egrave;me riche</p></li><li class="list__item" id="uf5aee_135"><p id="uf5aee_140">Documentation excellente</p></li></ul><p id="uf5aee_127"><span class="control" id="uf5aee_141">Limites</span>:</p><ul class="list _bullet" id="uf5aee_128"><li class="list__item" id="uf5aee_142"><p id="uf5aee_145">Ex&eacute;cution uniquement dans Chromium (par d&eacute;faut)</p></li><li class="list__item" id="uf5aee_143"><p id="uf5aee_146">Pas de support natif multi-onglets</p></li><li class="list__item" id="uf5aee_144"><p id="uf5aee_147">Difficult&eacute;s avec les iframes complexes</p></li></ul><div class="code-block" data-lang="javascript">
+// Exemple Cypress : syntaxe claire et chainable
+cy.get('#email')
+  .type('user@example.com')
+  .should('have.value', 'user@example.com');
+</div></section><section class="chapter"><h4 id="playwright" data-toc="playwright">Playwright</h4><p id="uf5aee_148"><span class="control" id="uf5aee_153">Avantages</span>:</p><ul class="list _bullet" id="uf5aee_149"><li class="list__item" id="uf5aee_154"><p id="uf5aee_158">Support multi-navigateurs natif (Chrome, Firefox, Safari)</p></li><li class="list__item" id="uf5aee_155"><p id="uf5aee_159">Meilleure gestion du parall&eacute;lisme</p></li><li class="list__item" id="uf5aee_156"><p id="uf5aee_160">APIs modernes (async/await)</p></li><li class="list__item" id="uf5aee_157"><p id="uf5aee_161">Support mobile (iOS, Android)</p></li></ul><p id="uf5aee_150"><span class="control" id="uf5aee_162">Limites</span>:</p><ul class="list _bullet" id="uf5aee_151"><li class="list__item" id="uf5aee_163"><p id="uf5aee_165">&Eacute;cosyst&egrave;me moins mature que Cypress</p></li><li class="list__item" id="uf5aee_164"><p id="uf5aee_166">Courbe d'apprentissage l&eacute;g&egrave;rement plus raide</p></li></ul><div class="code-block" data-lang="javascript">
+// Exemple Playwright : async/await moderne
+await page.locator('#email').fill('user@example.com');
+await expect(page.locator('#email'))
+  .toHaveValue('user@example.com');
+</div></section><section class="chapter"><h4 id="selenium" data-toc="selenium">Selenium</h4><p id="uf5aee_167">Le v&eacute;t&eacute;ran des tests E2E, toujours utilis&eacute; mais progressivement remplac&eacute; par Cypress et Playwright.</p><p id="uf5aee_168"><span class="control" id="uf5aee_173">Quand utiliser Selenium</span>:</p><ul class="list _bullet" id="uf5aee_169"><li class="list__item" id="uf5aee_174"><p id="uf5aee_177">Vous avez besoin d'un support tr&egrave;s large de navigateurs anciens</p></li><li class="list__item" id="uf5aee_175"><p id="uf5aee_178">Vous avez une infrastructure Selenium Grid existante</p></li><li class="list__item" id="uf5aee_176"><p id="uf5aee_179">Vous utilisez des langages autres que JavaScript</p></li></ul><p id="uf5aee_170"><span class="control" id="uf5aee_180">Tableau comparatif</span></p><div class="table-wrapper"><table class="wide" id="uf5aee_171"><thead><tr class="ijRowHead" id="uf5aee_181"><th id="uf5aee_187"><p>Crit&egrave;re</p></th><th id="uf5aee_188"><p>Cypress</p></th><th id="uf5aee_189"><p>Playwright</p></th><th id="uf5aee_190"><p>Selenium</p></th></tr></thead><tbody><tr id="uf5aee_182"><td id="uf5aee_191"><p>Facilit&eacute; d'apprentissage</p></td><td id="uf5aee_192"><p>★★★★★</p></td><td id="uf5aee_193"><p>★★★★☆</p></td><td id="uf5aee_194"><p>★★★☆☆</p></td></tr><tr id="uf5aee_183"><td id="uf5aee_195"><p>Performance</p></td><td id="uf5aee_196"><p>★★★★☆</p></td><td id="uf5aee_197"><p>★★★★★</p></td><td id="uf5aee_198"><p>★★★☆☆</p></td></tr><tr id="uf5aee_184"><td id="uf5aee_199"><p>D&eacute;bogage</p></td><td id="uf5aee_200"><p>★★★★★</p></td><td id="uf5aee_201"><p>★★★★☆</p></td><td id="uf5aee_202"><p>★★☆☆☆</p></td></tr><tr id="uf5aee_185"><td id="uf5aee_203"><p>Multi-navigateurs</p></td><td id="uf5aee_204"><p>★★★☆☆</p></td><td id="uf5aee_205"><p>★★★★★</p></td><td id="uf5aee_206"><p>★★★★★</p></td></tr><tr id="uf5aee_186"><td id="uf5aee_207"><p>Communaut&eacute;</p></td><td id="uf5aee_208"><p>★★★★★</p></td><td id="uf5aee_209"><p>★★★★☆</p></td><td id="uf5aee_210"><p>★★★★★</p></td></tr></tbody></table></div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_172"><p id="uf5aee_211"><span class="control" id="uf5aee_212">Notre recommandation</span>: Pour un projet Symfony + React moderne, commencez avec Cypress pour sa simplicit&eacute;. Consid&eacute;rez Playwright si vous avez absolument besoin de tester sur Safari ou si la vitesse d'ex&eacute;cution parall&egrave;le est critique.</p></aside></section></section></section><section class="chapter"><h2 id="1-2-installation-et-configuration-de-cypress" data-toc="1-2-installation-et-configuration-de-cypress">1.2 Installation et configuration de Cypress</h2><section class="chapter"><h3 id="pr-requis" data-toc="pr-requis">Pr&eacute;requis</h3><p id="uf5aee_219">Avant d'installer Cypress, assurez-vous d'avoir :</p><ul class="list _bullet" id="uf5aee_220"><li class="list__item" id="uf5aee_221"><p id="uf5aee_225">Node.js &gt;= 18.x</p></li><li class="list__item" id="uf5aee_222"><p id="uf5aee_226">npm ou yarn</p></li><li class="list__item" id="uf5aee_223"><p id="uf5aee_227">Un projet Symfony fonctionnel</p></li><li class="list__item" id="uf5aee_224"><p id="uf5aee_228">Une application React qui communique avec Symfony</p></li></ul></section><section class="chapter"><h3 id="installation" data-toc="installation">Installation</h3><div class="code-block" data-lang="bash">
+# Dans le répertoire de votre projet frontend
+npm install --save-dev cypress
+
+# Ou avec yarn
+yarn add --dev cypress
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_230"><p id="uf5aee_231"><span class="control" id="uf5aee_232">Note</span>: Cypress fait environ 400 Mo. Le premier t&eacute;l&eacute;chargement peut prendre quelques minutes.</p></aside></section><section class="chapter"><h3 id="premi-re-ouverture" data-toc="premi-re-ouverture">Premi&egrave;re ouverture</h3><div class="code-block" data-lang="bash">
+npx cypress open
+</div><p id="uf5aee_234">Cette commande :</p><ol class="list _decimal" id="uf5aee_235" type="1"><li class="list__item" id="uf5aee_238"><p id="uf5aee_241">Initialise la structure de Cypress</p></li><li class="list__item" id="uf5aee_239"><p id="uf5aee_242">Cr&eacute;e les dossiers n&eacute;cessaires</p></li><li class="list__item" id="uf5aee_240"><p id="uf5aee_243">Ouvre l'interface graphique de Cypress</p></li></ol><p id="uf5aee_236">Vous verrez cette structure cr&eacute;&eacute;e automatiquement :</p><div class="code-block" data-lang="none">
+cypress/
+├── e2e/                    # Vos tests E2E
+│   └── spec.cy.js         # Exemple de test
+├── fixtures/              # Données de test (JSON, images)
+│   └── example.json
+├── support/               # Commandes personnalisées et configuration
+│   ├── commands.js        # Commandes réutilisables
+│   └── e2e.js            # Configuration globale
+└── videos/                # Vidéos des tests (générées automatiquement)
+</div></section><section class="chapter"><h3 id="configuration-de-base-cypress-config-js" data-toc="configuration-de-base-cypress-config-js">Configuration de base (cypress.config.js)</h3><p id="uf5aee_244">Cr&eacute;ons une configuration adapt&eacute;e &agrave; notre stack Symfony + React :</p><div class="code-block" data-lang="javascript">
+const { defineConfig } = require('cypress');
+
+module.exports = defineConfig({
+  e2e: {
+    // URL de base de votre application
+    baseUrl: 'http://localhost:3000',
+    
+    // Configuration de l'API backend Symfony
+    env: {
+      apiUrl: 'http://localhost:8000',
+      // Variables d'environnement personnalisées
+      testUser: {
+        email: 'test@example.com',
+        password: 'Test123!'
+      }
+    },
+    
+    // Timeout par défaut pour les commandes (4 secondes)
+    defaultCommandTimeout: 4000,
+    
+    // Timeout pour le chargement des pages
+    pageLoadTimeout: 60000,
+    
+    // Viewport par défaut (taille de la fenêtre)
+    viewportWidth: 1280,
+    viewportHeight: 720,
+    
+    // Configuration vidéo (enregistrement automatique des tests)
+    video: true,
+    videoCompression: 32,
+    
+    // Screenshots en cas d'échec
+    screenshotOnRunFailure: true,
+    
+    // Nettoyage du stockage entre les tests
+    experimentalSessionAndOrigin: true,
+    
+    setupNodeEvents(on, config) {
+      // Ici on pourra ajouter des plugins
+      return config;
+    },
+  },
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_246"><p id="uf5aee_247"><span class="control" id="uf5aee_249">Explication du contexte</span>:</p><ul class="list _bullet" id="uf5aee_248"><li class="list__item" id="uf5aee_250"><p id="uf5aee_254"><code class="code" id="uf5aee_255">baseUrl</code> pointe vers votre application React en d&eacute;veloppement</p></li><li class="list__item" id="uf5aee_251"><p id="uf5aee_256"><code class="code" id="uf5aee_257">apiUrl</code> dans <code class="code" id="uf5aee_258">env</code> permet d'acc&eacute;der &agrave; votre API Symfony</p></li><li class="list__item" id="uf5aee_252"><p id="uf5aee_259">Les timeouts sont augment&eacute;s pour g&eacute;rer les appels API</p></li><li class="list__item" id="uf5aee_253"><p id="uf5aee_260">La vid&eacute;o est activ&eacute;e pour d&eacute;boguer les &eacute;checs en CI/CD</p></li></ul></aside></section><section class="chapter"><h3 id="configuration-pour-symfony-react" data-toc="configuration-pour-symfony-react">Configuration pour Symfony + React</h3><section class="chapter"><h4 id="c-t-react-configuration-des-attributs-de-test" data-toc="c-t-react-configuration-des-attributs-de-test">C&ocirc;t&eacute; React : Configuration des attributs de test</h4><p id="uf5aee_264">Pour faciliter la s&eacute;lection des &eacute;l&eacute;ments dans vos tests, ajoutez des attributs <code class="code" id="uf5aee_267">data-testid</code>:</p><div class="code-block" data-lang="jsx">
+// Dans votre composant React
+function LoginForm() {
+  return (
+    &lt;form data-testid=&quot;login-form&quot;&gt;
+      &lt;input
+        type=&quot;email&quot;
+        name=&quot;email&quot;
+        data-testid=&quot;login-email&quot;
+        placeholder=&quot;Email&quot;
+      /&gt;
+      &lt;input
+        type=&quot;password&quot;
+        name=&quot;password&quot;
+        data-testid=&quot;login-password&quot;
+        placeholder=&quot;Mot de passe&quot;
+      /&gt;
+      &lt;button 
+        type=&quot;submit&quot; 
+        data-testid=&quot;login-submit&quot;
+      &gt;
+        Se connecter
+      &lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_266"><p id="uf5aee_268"><span class="control" id="uf5aee_269">Pourquoi <code class="code" id="uf5aee_271">data-testid</code>?</span>: Contrairement aux classes CSS ou aux IDs, les <code class="code" id="uf5aee_270">data-testid</code> sont d&eacute;di&eacute;s aux tests. Si vous changez le style, vos tests ne cassent pas.</p></aside></section><section class="chapter"><h4 id="c-t-symfony-configuration-de-l-environnement-de-test" data-toc="c-t-symfony-configuration-de-l-environnement-de-test">C&ocirc;t&eacute; Symfony : Configuration de l'environnement de test</h4><p id="uf5aee_272">Cr&eacute;ez un environnement de test d&eacute;di&eacute; dans Symfony :</p><div class="code-block" data-lang="yaml">
+# config/packages/test/framework.yaml
+framework:
+    test: true
+    session:
+        storage_factory_id: session.storage.factory.mock_file
+</div><div class="code-block" data-lang="yaml">
+# .env.test
+APP_ENV=test
+DATABASE_URL=&quot;postgresql://user:pass@127.0.0.1:5432/myapp_test&quot;
+</div></section><section class="chapter"><h4 id="script-npm-pour-lancer-les-tests" data-toc="script-npm-pour-lancer-les-tests">Script npm pour lancer les tests</h4><p id="uf5aee_275">Ajoutez ces scripts &agrave; votre <code class="code" id="uf5aee_278">package.json</code>:</p><div class="code-block" data-lang="json">
+{
+  &quot;scripts&quot;: {
+    &quot;cypress:open&quot;: &quot;cypress open&quot;,
+    &quot;cypress:run&quot;: &quot;cypress run&quot;,
+    &quot;test:e2e&quot;: &quot;start-server-and-test 
+                 'npm run dev' 
+                 http://localhost:3000 
+                 'npm run cypress:run'&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;cypress&quot;: &quot;^13.0.0&quot;,
+    &quot;start-server-and-test&quot;: &quot;^2.0.0&quot;
+  }
+}
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_277"><p id="uf5aee_279"><span class="control" id="uf5aee_280">Contexte</span>: <code class="code" id="uf5aee_281">start-server-and-test</code> d&eacute;marre votre serveur de dev, attend qu'il soit pr&ecirc;t, puis lance les tests. Pratique pour la CI/CD !</p></aside></section></section><section class="chapter"><h3 id="configuration-avanc-e-multi-environnements" data-toc="configuration-avanc-e-multi-environnements">Configuration avanc&eacute;e : multi-environnements</h3><p id="uf5aee_282">Vous pouvez avoir diff&eacute;rentes configurations selon l'environnement :</p><div class="code-block" data-lang="javascript">
+// cypress.config.js
+const { defineConfig } = require('cypress');
+
+module.exports = defineConfig({
+  e2e: {
+    baseUrl: process.env.CYPRESS_BASE_URL || 'http://localhost:3000',
+    env: {
+      apiUrl: process.env.CYPRESS_API_URL || 'http://localhost:8000',
+      environment: process.env.NODE_ENV || 'development',
+    },
+    setupNodeEvents(on, config) {
+      // Charger différentes configurations selon l'environnement
+      if (config.env.environment === 'staging') {
+        config.baseUrl = 'https://staging.myapp.com';
+        config.env.apiUrl = 'https://api.staging.myapp.com';
+      }
+      return config;
+    },
+  },
+});
+</div><p id="uf5aee_284">Puis lancez avec :</p><div class="code-block" data-lang="bash">
+CYPRESS_BASE_URL=https://staging.myapp.com npm run cypress:run
+</div></section></section><section class="chapter"><h2 id="1-3-criture-de-tests-cypress" data-toc="1-3-criture-de-tests-cypress">1.3 &Eacute;criture de tests Cypress</h2><section class="chapter"><h3 id="syntaxe-de-base-et-api-cypress" data-toc="syntaxe-de-base-et-api-cypress">Syntaxe de base et API Cypress</h3><p id="uf5aee_291">Cr&eacute;ons votre premier test r&eacute;el. Supposons que vous ayez une page de liste de produits.</p><div class="code-block" data-lang="javascript">
+// cypress/e2e/products.cy.js
+
+describe('Product List Page', () =&gt; {
+  // Cette fonction s'exécute avant chaque test
+  beforeEach(() =&gt; {
+    // Visite la page des produits
+    cy.visit('/products');
+  });
+
+  it('should display the product list', () =&gt; {
+    // Vérifie que le titre est présent
+    cy.get('h1').should('contain', 'Nos Produits');
+    
+    // Vérifie qu'au moins un produit est affiché
+    cy.get('[data-testid=&quot;product-card&quot;]')
+      .should('have.length.greaterThan', 0);
+  });
+
+  it('should filter products by category', () =&gt; {
+    // Clique sur le filtre &quot;Électronique&quot;
+    cy.get('[data-testid=&quot;filter-electronics&quot;]').click();
+    
+    // Vérifie que seuls les produits électroniques sont affichés
+    cy.get('[data-testid=&quot;product-card&quot;]').each(($product) =&gt; {
+      cy.wrap($product)
+        .find('[data-testid=&quot;product-category&quot;]')
+        .should('contain', 'Électronique');
+    });
+  });
+
+  it('should search for a product', () =&gt; {
+    // Tape dans la barre de recherche
+    cy.get('[data-testid=&quot;search-input&quot;]')
+      .type('laptop');
+    
+    // Appuie sur Entrée
+    cy.get('[data-testid=&quot;search-input&quot;]')
+      .type('{enter}');
+    
+    // Vérifie que les résultats contiennent &quot;laptop&quot;
+    cy.get('[data-testid=&quot;product-card&quot;]')
+      .first()
+      .should('contain', 'laptop');
+  });
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_293"><p id="uf5aee_294"><span class="control" id="uf5aee_296">Contexte</span>:</p><ul class="list _bullet" id="uf5aee_295"><li class="list__item" id="uf5aee_297"><p id="uf5aee_301"><code class="code" id="uf5aee_302">describe()</code> regroupe des tests li&eacute;s</p></li><li class="list__item" id="uf5aee_298"><p id="uf5aee_303"><code class="code" id="uf5aee_304">beforeEach()</code> pr&eacute;pare l'&eacute;tat avant chaque test (ici, visite la page)</p></li><li class="list__item" id="uf5aee_299"><p id="uf5aee_305"><code class="code" id="uf5aee_306">it()</code> d&eacute;finit un test individuel</p></li><li class="list__item" id="uf5aee_300"><p id="uf5aee_307">Les commandes Cypress sont chainables et asynchrones</p></li></ul></aside></section><section class="chapter"><h3 id="s-lecteurs-et-commandes-principales" data-toc="s-lecteurs-et-commandes-principales">S&eacute;lecteurs et commandes principales</h3><section class="chapter"><h4 id="s-lecteurs" data-toc="s-lecteurs">S&eacute;lecteurs</h4><p id="uf5aee_310">Cypress offre plusieurs fa&ccedil;ons de s&eacute;lectionner des &eacute;l&eacute;ments :</p><div class="code-block" data-lang="javascript">
+// Par data-testid (RECOMMANDÉ)
+cy.get('[data-testid=&quot;submit-button&quot;]');
+
+// Par sélecteur CSS
+cy.get('.btn-primary');
+cy.get('#user-profile');
+
+// Par texte visible
+cy.contains('Se connecter');
+cy.contains('button', 'Valider');
+
+// Par attribut
+cy.get('[type=&quot;email&quot;]');
+cy.get('[aria-label=&quot;Fermer&quot;]');
+
+// Combinaisons
+cy.get('form').within(() =&gt; {
+  cy.get('[data-testid=&quot;email&quot;]').type('test@example.com');
+  cy.get('[data-testid=&quot;password&quot;]').type('password');
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_312"><p id="uf5aee_313"><span class="control" id="uf5aee_314">Meilleure pratique</span>: Privil&eacute;giez <code class="code" id="uf5aee_315">data-testid</code> pour &eacute;viter que vos tests cassent quand vous changez le CSS.</p></aside></section><section class="chapter"><h4 id="commandes-principales" data-toc="commandes-principales">Commandes principales</h4><div class="code-block" data-lang="javascript">
+// Navigation
+cy.visit('/products');
+cy.go('back');
+cy.reload();
+
+// Interactions
+cy.get('[data-testid=&quot;input&quot;]').type('Hello');
+cy.get('[data-testid=&quot;input&quot;]').clear();
+cy.get('[data-testid=&quot;checkbox&quot;]').check();
+cy.get('[data-testid=&quot;checkbox&quot;]').uncheck();
+cy.get('[data-testid=&quot;select&quot;]').select('Option 1');
+cy.get('[data-testid=&quot;button&quot;]').click();
+cy.get('[data-testid=&quot;link&quot;]').click({ force: true }); // Ignore visibility
+
+// Attentes
+cy.wait(1000); // Attendre 1 seconde (à éviter si possible)
+cy.get('[data-testid=&quot;loading&quot;]').should('not.exist');
+
+// Alias (pour réutiliser)
+cy.get('[data-testid=&quot;user-name&quot;]').as('userName');
+cy.get('@userName').should('contain', 'John');
+
+// Fenêtres et alertes
+cy.window().then((win) =&gt; {
+  expect(win.localStorage.getItem('token')).to.exist;
+});
+
+cy.on('window:alert', (text) =&gt; {
+  expect(text).to.contains('Success');
+});
+</div></section></section><section class="chapter"><h3 id="assertions-et-v-rifications" data-toc="assertions-et-v-rifications">Assertions et v&eacute;rifications</h3><p id="uf5aee_317">Cypress utilise Chai pour les assertions. Voici les plus courantes :</p><div class="code-block" data-lang="javascript">
+// Existence et visibilité
+cy.get('[data-testid=&quot;modal&quot;]').should('exist');
+cy.get('[data-testid=&quot;modal&quot;]').should('not.exist');
+cy.get('[data-testid=&quot;modal&quot;]').should('be.visible');
+cy.get('[data-testid=&quot;modal&quot;]').should('be.hidden');
+
+// Contenu textuel
+cy.get('h1').should('contain', 'Welcome');
+cy.get('h1').should('have.text', 'Welcome back, John');
+
+// Attributs
+cy.get('[data-testid=&quot;link&quot;]')
+  .should('have.attr', 'href', '/products');
+cy.get('[data-testid=&quot;input&quot;]')
+  .should('have.value', 'test@example.com');
+
+// Classes CSS
+cy.get('[data-testid=&quot;button&quot;]')
+  .should('have.class', 'btn-primary');
+cy.get('[data-testid=&quot;button&quot;]')
+  .should('not.have.class', 'disabled');
+
+// Nombre d'éléments
+cy.get('[data-testid=&quot;product-card&quot;]')
+  .should('have.length', 10);
+cy.get('[data-testid=&quot;product-card&quot;]')
+  .should('have.length.greaterThan', 5);
+
+// Assertions multiples
+cy.get('[data-testid=&quot;profile&quot;]').should(($profile) =&gt; {
+  expect($profile).to.be.visible;
+  expect($profile).to.contain('John Doe');
+  expect($profile.text()).to.match(/Member since \d{4}/);
+});
+
+// Assertions sur des propriétés
+cy.get('[data-testid=&quot;checkbox&quot;]')
+  .should('be.checked');
+cy.get('[data-testid=&quot;input&quot;]')
+  .should('be.disabled');
+cy.get('[data-testid=&quot;input&quot;]')
+  .should('have.focus');
+</div></section><section class="chapter"><h3 id="gestion-des-fixtures-et-donn-es-de-test" data-toc="gestion-des-fixtures-et-donn-es-de-test">Gestion des fixtures et donn&eacute;es de test</h3><p id="uf5aee_319">Les fixtures sont des fichiers de donn&eacute;es statiques utilis&eacute;s dans vos tests.</p><div class="code-block" data-lang="json">
+// cypress/fixtures/users.json
+{
+  &quot;validUser&quot;: {
+    &quot;email&quot;: &quot;john.doe@example.com&quot;,
+    &quot;password&quot;: &quot;SecurePass123!&quot;,
+    &quot;firstName&quot;: &quot;John&quot;,
+    &quot;lastName&quot;: &quot;Doe&quot;
+  },
+  &quot;adminUser&quot;: {
+    &quot;email&quot;: &quot;admin@example.com&quot;,
+    &quot;password&quot;: &quot;AdminPass123!&quot;,
+    &quot;role&quot;: &quot;ROLE_ADMIN&quot;
+  }
+}
+</div><div class="code-block" data-lang="json">
+// cypress/fixtures/products.json
+[
+  {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Laptop Pro 15&quot;,
+    &quot;price&quot;: 1299.99,
+    &quot;category&quot;: &quot;electronics&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;name&quot;: &quot;Wireless Mouse&quot;,
+    &quot;price&quot;: 29.99,
+    &quot;category&quot;: &quot;accessories&quot;
+  }
+]
+</div><p id="uf5aee_322">Utilisation dans les tests :</p><div class="code-block" data-lang="javascript">
+describe('User Registration', () =&gt; {
+  it('should register a new user with valid data', () =&gt; {
+    // Charge les données depuis la fixture
+    cy.fixture('users').then((users) =&gt; {
+      const user = users.validUser;
+      
+      cy.visit('/register');
+      cy.get('[data-testid=&quot;first-name&quot;]').type(user.firstName);
+      cy.get('[data-testid=&quot;last-name&quot;]').type(user.lastName);
+      cy.get('[data-testid=&quot;email&quot;]').type(user.email);
+      cy.get('[data-testid=&quot;password&quot;]').type(user.password);
+      cy.get('[data-testid=&quot;submit&quot;]').click();
+      
+      cy.url().should('include', '/dashboard');
+      cy.contains(`Welcome, ${user.firstName}`).should('be.visible');
+    });
+  });
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_324"><p id="uf5aee_325"><span class="control" id="uf5aee_326">Astuce</span>: Les fixtures sont particuli&egrave;rement utiles pour les tests avec beaucoup de donn&eacute;es ou pour simuler des r&eacute;ponses API complexes.</p></aside></section><section class="chapter"><h3 id="tests-sur-l-interface-rendue" data-toc="tests-sur-l-interface-rendue">Tests sur l'interface rendue</h3><section class="chapter"><h4 id="v-rification-du-contenu" data-toc="v-rification-du-contenu">V&eacute;rification du contenu</h4><div class="code-block" data-lang="javascript">
+it('should display product details correctly', () =&gt; {
+  cy.visit('/products/1');
+  
+  // Vérification des éléments de base
+  cy.get('[data-testid=&quot;product-name&quot;]')
+    .should('contain', 'Laptop Pro 15');
+  
+  cy.get('[data-testid=&quot;product-price&quot;]')
+    .should('contain', '1 299,99 €');
+  
+  // Vérification du formatage
+  cy.get('[data-testid=&quot;product-price&quot;]')
+    .invoke('text')
+    .should('match', /\d{1,3}(\s\d{3})*,\d{2}\s€/);
+  
+  // Vérification d'images
+  cy.get('[data-testid=&quot;product-image&quot;]')
+    .should('be.visible')
+    .and('have.attr', 'src')
+    .and('include', 'laptop-pro-15');
+});
+</div></section><section class="chapter"><h4 id="v-rification-des-styles" data-toc="v-rification-des-styles">V&eacute;rification des styles</h4><div class="code-block" data-lang="javascript">
+it('should apply correct styles to buttons', () =&gt; {
+  cy.visit('/products');
+  
+  cy.get('[data-testid=&quot;add-to-cart&quot;]')
+    .should('have.css', 'background-color', 'rgb(37, 99, 235)') // blue-600
+    .and('have.css', 'color', 'rgb(255, 255, 255)') // white
+    .and('have.css', 'border-radius', '8px');
+  
+  // Test du hover (nécessite une interaction)
+  cy.get('[data-testid=&quot;add-to-cart&quot;]')
+    .trigger('mouseover')
+    .should('have.css', 'background-color', 'rgb(29, 78, 216)'); // blue-700
+});
+</div></section><section class="chapter"><h4 id="tests-de-responsive" data-toc="tests-de-responsive">Tests de responsive</h4><div class="code-block" data-lang="javascript">
+describe('Responsive Layout', () =&gt; {
+  const sizes = [
+    { device: 'mobile', width: 375, height: 667 },
+    { device: 'tablet', width: 768, height: 1024 },
+    { device: 'desktop', width: 1920, height: 1080 }
+  ];
+
+  sizes.forEach(({ device, width, height }) =&gt; {
+    it(`should display correctly on ${device}`, () =&gt; {
+      cy.viewport(width, height);
+      cy.visit('/products');
+      
+      if (device === 'mobile') {
+        // Le menu burger doit être visible
+        cy.get('[data-testid=&quot;mobile-menu-button&quot;]')
+          .should('be.visible');
+        // Le menu desktop doit être caché
+        cy.get('[data-testid=&quot;desktop-menu&quot;]')
+          .should('not.be.visible');
+      } else {
+        // Le menu desktop doit être visible
+        cy.get('[data-testid=&quot;desktop-menu&quot;]')
+          .should('be.visible');
+        // Le menu burger doit être caché
+        cy.get('[data-testid=&quot;mobile-menu-button&quot;]')
+          .should('not.exist');
+      }
+    });
+  });
+});
+</div></section><section class="chapter"><h4 id="tests-d-accessibilit-de-base" data-toc="tests-d-accessibilit-de-base">Tests d'accessibilit&eacute; de base</h4><div class="code-block" data-lang="javascript">
+it('should have proper accessibility attributes', () =&gt; {
+  cy.visit('/products');
+  
+  // Vérification des attributs ARIA
+  cy.get('[data-testid=&quot;search-input&quot;]')
+    .should('have.attr', 'aria-label', 'Rechercher un produit');
+  
+  cy.get('[data-testid=&quot;product-list&quot;]')
+    .should('have.attr', 'role', 'list');
+  
+  cy.get('[data-testid=&quot;product-card&quot;]')
+    .first()
+    .should('have.attr', 'role', 'listitem');
+  
+  // Test de la navigation au clavier
+  cy.get('[data-testid=&quot;search-input&quot;]').focus();
+  cy.focused().should('have.attr', 'data-testid', 'search-input');
+  
+  cy.focused().tab();
+  cy.focused().should('have.attr', 'data-testid', 'search-button');
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_335"><p id="uf5aee_336"><span class="control" id="uf5aee_337">Note d'accessibilit&eacute;</span>: Pour des tests d'accessibilit&eacute; plus complets, utilisez le plugin <code class="code" id="uf5aee_338">cypress-axe</code> qui int&egrave;gre l'outil Axe pour d&eacute;tecter automatiquement les probl&egrave;mes d'accessibilit&eacute;.</p></aside></section></section></section><section class="chapter"><h2 id="1-4-sc-narios-avanc-s" data-toc="1-4-sc-narios-avanc-s">1.4 Sc&eacute;narios avanc&eacute;s</h2><section class="chapter"><h3 id="mocks-et-stubs-d-api-cy-intercept" data-toc="mocks-et-stubs-d-api-cy-intercept">Mocks et stubs d'API (cy.intercept)</h3><p id="uf5aee_344">Une des fonctionnalit&eacute;s les plus puissantes de Cypress est la capacit&eacute; d'intercepter et de modifier les requ&ecirc;tes r&eacute;seau. C'est essentiel pour :</p><ul class="list _bullet" id="uf5aee_345"><li class="list__item" id="uf5aee_349"><p id="uf5aee_352">Tester les &eacute;tats d'erreur</p></li><li class="list__item" id="uf5aee_350"><p id="uf5aee_353">Acc&eacute;l&eacute;rer les tests</p></li><li class="list__item" id="uf5aee_351"><p id="uf5aee_354">Tester sans d&eacute;pendre du backend</p></li></ul><section class="chapter"><h4 id="intercepter-et-stubber-une-r-ponse" data-toc="intercepter-et-stubber-une-r-ponse">Intercepter et stubber une r&eacute;ponse</h4><div class="code-block" data-lang="javascript">
+describe('Product API Mocking', () =&gt; {
+  it('should display products from mocked API', () =&gt; {
+    // Charge les données depuis une fixture
+    cy.fixture('products.json').then((products) =&gt; {
+      // Intercepte la requête API et renvoie les données mockées
+      cy.intercept('GET', '/api/products', {
+        statusCode: 200,
+        body: products
+      }).as('getProducts');
+    });
+    
+    cy.visit('/products');
+    
+    // Attend que la requête soit terminée
+    cy.wait('@getProducts');
+    
+    // Vérifie que les produits sont affichés
+    cy.get('[data-testid=&quot;product-card&quot;]')
+      .should('have.length', 2);
+  });
+  
+  it('should handle API errors gracefully', () =&gt; {
+    // Simule une erreur serveur
+    cy.intercept('GET', '/api/products', {
+      statusCode: 500,
+      body: {
+        error: 'Internal Server Error'
+      }
+    }).as('getProductsError');
+    
+    cy.visit('/products');
+    cy.wait('@getProductsError');
+    
+    // Vérifie qu'un message d'erreur est affiché
+    cy.get('[data-testid=&quot;error-message&quot;]')
+      .should('be.visible')
+      .and('contain', 'Une erreur est survenue');
+  });
+  
+  it('should show loading state', () =&gt; {
+    // Simule une réponse lente
+    cy.intercept('GET', '/api/products', (req) =&gt; {
+      req.reply({
+        delay: 2000, // Délai de 2 secondes
+        statusCode: 200,
+        body: []
+      });
+    }).as('getProductsSlow');
+    
+    cy.visit('/products');
+    
+    // Le spinner de chargement doit être visible
+    cy.get('[data-testid=&quot;loading-spinner&quot;]')
+      .should('be.visible');
+    
+    cy.wait('@getProductsSlow');
+    
+    // Le spinner doit disparaître
+    cy.get('[data-testid=&quot;loading-spinner&quot;]')
+      .should('not.exist');
+  });
+});
+</div></section><section class="chapter"><h4 id="intercepter-et-modifier-la-requ-te" data-toc="intercepter-et-modifier-la-requ-te">Intercepter et modifier la requ&ecirc;te</h4><div class="code-block" data-lang="javascript">
+it('should add authentication header to requests', () =&gt; {
+  // Intercepte et modifie la requête
+  cy.intercept('POST', '/api/orders', (req) =&gt; {
+    // Vérifie que le header d'authentification est présent
+    expect(req.headers).to.have.property('authorization');
+    expect(req.headers.authorization)
+      .to.match(/^Bearer .+/);
+    
+    // Modifie la requête si nécessaire
+    req.body.timestamp = Date.now();
+    
+    // Laisse la requête passer
+    req.continue();
+  }).as('createOrder');
+  
+  cy.visit('/cart');
+  cy.get('[data-testid=&quot;checkout&quot;]').click();
+  
+  cy.wait('@createOrder');
+});
+</div></section><section class="chapter"><h4 id="tester-diff-rents-sc-narios-de-r-ponse" data-toc="tester-diff-rents-sc-narios-de-r-ponse">Tester diff&eacute;rents sc&eacute;narios de r&eacute;ponse</h4><div class="code-block" data-lang="javascript">
+describe('Search functionality', () =&gt; {
+  beforeEach(() =&gt; {
+    cy.visit('/products');
+  });
+
+  it('should show results when products are found', () =&gt; {
+    cy.fixture('products.json').then((products) =&gt; {
+      cy.intercept('GET', '/api/products?search=*', {
+        statusCode: 200,
+        body: products
+      }).as('searchProducts');
+    });
+    
+    cy.get('[data-testid=&quot;search-input&quot;]').type('laptop');
+    cy.wait('@searchProducts');
+    
+    cy.get('[data-testid=&quot;product-card&quot;]')
+      .should('have.length.greaterThan', 0);
+  });
+
+  it('should show &quot;no results&quot; when no products match', () =&gt; {
+    cy.intercept('GET', '/api/products?search=*', {
+      statusCode: 200,
+      body: []
+    }).as('searchProductsEmpty');
+    
+    cy.get('[data-testid=&quot;search-input&quot;]').type('xyz123');
+    cy.wait('@searchProductsEmpty');
+    
+    cy.get('[data-testid=&quot;no-results&quot;]')
+      .should('be.visible')
+      .and('contain', 'Aucun produit trouvé');
+  });
+
+  it('should handle timeout errors', () =&gt; {
+    cy.intercept('GET', '/api/products?search=*', {
+      forceNetworkError: true
+    }).as('searchProductsTimeout');
+    
+    cy.get('[data-testid=&quot;search-input&quot;]').type('laptop');
+    cy.wait('@searchProductsTimeout');
+    
+    cy.get('[data-testid=&quot;error-message&quot;]')
+      .should('contain', 'Problème de connexion');
+  });
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_358"><p id="uf5aee_359"><span class="control" id="uf5aee_360">Contexte</span>: <code class="code" id="uf5aee_361">cy.intercept</code> est extr&ecirc;mement puissant. Il permet de tester tous les cas de figure sans modifier votre code ou d&eacute;pendre d'un backend sp&eacute;cifique. C'est particuli&egrave;rement utile pour tester les &eacute;tats d'erreur qui sont difficiles &agrave; reproduire naturellement.</p></aside></section></section><section class="chapter"><h3 id="gestion-de-l-authentification-dans-les-tests" data-toc="gestion-de-l-authentification-dans-les-tests">Gestion de l'authentification dans les tests</h3><p id="uf5aee_362">L'authentification est souvent r&eacute;p&eacute;t&eacute;e dans de nombreux tests. Optimisons cela.</p><section class="chapter"><h4 id="approche-basique-viter-en-production" data-toc="approche-basique-viter-en-production">Approche basique (&agrave; &eacute;viter en production)</h4><div class="code-block" data-lang="javascript">
+it('should login and access dashboard', () =&gt; {
+  cy.visit('/login');
+  cy.get('[data-testid=&quot;email&quot;]').type('test@example.com');
+  cy.get('[data-testid=&quot;password&quot;]').type('password');
+  cy.get('[data-testid=&quot;submit&quot;]').click();
+  
+  cy.url().should('include', '/dashboard');
+});
+</div><p id="uf5aee_367"><span class="control" id="uf5aee_368">Probl&egrave;me</span>: Si vous avez 50 tests qui n&eacute;cessitent une authentification, vous allez r&eacute;p&eacute;ter cette s&eacute;quence 50 fois, ce qui ralentit consid&eacute;rablement vos tests.</p></section><section class="chapter"><h4 id="commande-personnalis-e-pour-l-authentification" data-toc="commande-personnalis-e-pour-l-authentification">Commande personnalis&eacute;e pour l'authentification</h4><div class="code-block" data-lang="javascript">
+// cypress/support/commands.js
+
+/**
+ * Commande personnalisée pour se connecter via l'UI
+ * Utilisation: cy.login('user@example.com', 'password')
+ */
+Cypress.Commands.add('login', (email, password) =&gt; {
+  cy.visit('/login');
+  cy.get('[data-testid=&quot;email&quot;]').type(email);
+  cy.get('[data-testid=&quot;password&quot;]').type(password);
+  cy.get('[data-testid=&quot;submit&quot;]').click();
+  
+  // Attend que la redirection soit terminée
+  cy.url().should('not.include', '/login');
+});
+
+/**
+ * Commande pour se connecter via l'API (plus rapide)
+ * Utilisation: cy.loginApi('user@example.com', 'password')
+ */
+Cypress.Commands.add('loginApi', (email, password) =&gt; {
+  cy.request({
+    method: 'POST',
+    url: `${Cypress.env('apiUrl')}/api/login`,
+    body: {
+      email,
+      password
+    }
+  }).then((response) =&gt; {
+    // Stocke le token dans le localStorage
+    window.localStorage.setItem('authToken', response.body.token);
+    window.localStorage.setItem('user', 
+      JSON.stringify(response.body.user)
+    );
+  });
+});
+</div><p id="uf5aee_370">Utilisation dans les tests :</p><div class="code-block" data-lang="javascript">
+describe('Dashboard Tests', () =&gt; {
+  beforeEach(() =&gt; {
+    // Login rapide via API avant chaque test
+    cy.loginApi('test@example.com', 'password');
+    cy.visit('/dashboard');
+  });
+
+  it('should display user information', () =&gt; {
+    cy.get('[data-testid=&quot;user-name&quot;]')
+      .should('contain', 'Test User');
+  });
+
+  it('should allow user to update profile', () =&gt; {
+    cy.get('[data-testid=&quot;edit-profile&quot;]').click();
+    // ... reste du test
+  });
+});
+</div></section><section class="chapter"><h4 id="authentification-avec-session-cypress-12" data-toc="authentification-avec-session-cypress-12">Authentification avec session (Cypress 12+)</h4><div class="code-block" data-lang="javascript">
+// cypress/support/commands.js
+
+Cypress.Commands.add('loginSession', (email, password) =&gt; {
+  cy.session([email, password], () =&gt; {
+    cy.visit('/login');
+    cy.get('[data-testid=&quot;email&quot;]').type(email);
+    cy.get('[data-testid=&quot;password&quot;]').type(password);
+    cy.get('[data-testid=&quot;submit&quot;]').click();
+    
+    // Attend que le token soit stocké
+    cy.window().its('localStorage.authToken').should('exist');
+  }, {
+    validate() {
+      // Vérifie que la session est toujours valide
+      cy.window().its('localStorage.authToken').should('exist');
+    }
+  });
+});
+</div><p id="uf5aee_373">Avec <code class="code" id="uf5aee_376">cy.session</code>, Cypress met en cache la session entre les tests, ce qui acc&eacute;l&egrave;re consid&eacute;rablement l'ex&eacute;cution.</p><div class="code-block" data-lang="javascript">
+describe('Dashboard Tests with Session', () =&gt; {
+  beforeEach(() =&gt; {
+    cy.loginSession('test@example.com', 'password');
+    cy.visit('/dashboard');
+  });
+
+  // Les tests suivants réutilisent la session
+  // au lieu de se reconnecter à chaque fois
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_375"><p id="uf5aee_377"><span class="control" id="uf5aee_378">Meilleure pratique</span>: Utilisez <code class="code" id="uf5aee_379">cy.session</code> pour l'authentification dans vos tests. C'est la m&eacute;thode la plus rapide et la plus fiable.</p></aside></section></section><section class="chapter"><h3 id="tests-de-formulaires-et-validations" data-toc="tests-de-formulaires-et-validations">Tests de formulaires et validations</h3><p id="uf5aee_380">Les formulaires sont au c&oelig;ur de nombreuses applications. Testons-les exhaustivement.</p><div class="code-block" data-lang="javascript">
+describe('Contact Form Validation', () =&gt; {
+  beforeEach(() =&gt; {
+    cy.visit('/contact');
+  });
+
+  it('should show validation errors for empty fields', () =&gt; {
+    // Soumet le formulaire sans remplir les champs
+    cy.get('[data-testid=&quot;submit&quot;]').click();
+    
+    // Vérifie les messages d'erreur
+    cy.get('[data-testid=&quot;name-error&quot;]')
+      .should('be.visible')
+      .and('contain', 'Le nom est obligatoire');
+    
+    cy.get('[data-testid=&quot;email-error&quot;]')
+      .should('be.visible')
+      .and('contain', &quot;L'email est obligatoire&quot;);
+    
+    cy.get('[data-testid=&quot;message-error&quot;]')
+      .should('be.visible')
+      .and('contain', 'Le message est obligatoire');
+  });
+
+  it('should validate email format', () =&gt; {
+    cy.get('[data-testid=&quot;name&quot;]').type('John Doe');
+    cy.get('[data-testid=&quot;email&quot;]').type('invalid-email');
+    cy.get('[data-testid=&quot;message&quot;]').type('Hello');
+    cy.get('[data-testid=&quot;submit&quot;]').click();
+    
+    cy.get('[data-testid=&quot;email-error&quot;]')
+      .should('be.visible')
+      .and('contain', 'Email invalide');
+  });
+
+  it('should validate message length', () =&gt; {
+    cy.get('[data-testid=&quot;name&quot;]').type('John Doe');
+    cy.get('[data-testid=&quot;email&quot;]').type('john@example.com');
+    cy.get('[data-testid=&quot;message&quot;]').type('Hi'); // Trop court
+    cy.get('[data-testid=&quot;submit&quot;]').click();
+    
+    cy.get('[data-testid=&quot;message-error&quot;]')
+      .should('be.visible')
+      .and('contain', 'minimum 10 caractères');
+  });
+
+  it('should submit successfully with valid data', () =&gt; {
+    // Mock de l'API
+    cy.intercept('POST', '/api/contact', {
+      statusCode: 200,
+      body: { success: true, message: 'Message envoyé' }
+    }).as('submitContact');
+    
+    cy.get('[data-testid=&quot;name&quot;]').type('John Doe');
+    cy.get('[data-testid=&quot;email&quot;]').type('john@example.com');
+    cy.get('[data-testid=&quot;message&quot;]')
+      .type('Ceci est un message de test valide.');
+    
+    cy.get('[data-testid=&quot;submit&quot;]').click();
+    
+    cy.wait('@submitContact');
+    
+    // Vérifie le message de succès
+    cy.get('[data-testid=&quot;success-message&quot;]')
+      .should('be.visible')
+      .and('contain', 'Message envoyé avec succès');
+    
+    // Vérifie que le formulaire est réinitialisé
+    cy.get('[data-testid=&quot;name&quot;]').should('have.value', '');
+    cy.get('[data-testid=&quot;email&quot;]').should('have.value', '');
+    cy.get('[data-testid=&quot;message&quot;]').should('have.value', '');
+  });
+
+  it('should disable submit button while sending', () =&gt; {
+    cy.intercept('POST', '/api/contact', (req) =&gt; {
+      req.reply({
+        delay: 2000,
+        statusCode: 200,
+        body: { success: true }
+      });
+    }).as('submitContactSlow');
+    
+    cy.get('[data-testid=&quot;name&quot;]').type('John Doe');
+    cy.get('[data-testid=&quot;email&quot;]').type('john@example.com');
+    cy.get('[data-testid=&quot;message&quot;]').type('Test message');
+    
+    cy.get('[data-testid=&quot;submit&quot;]').click();
+    
+    // Le bouton doit être désactivé pendant l'envoi
+    cy.get('[data-testid=&quot;submit&quot;]')
+      .should('be.disabled')
+      .and('contain', 'Envoi en cours...');
+    
+    cy.wait('@submitContactSlow');
+    
+    // Le bouton redevient actif après l'envoi
+    cy.get('[data-testid=&quot;submit&quot;]')
+      .should('not.be.disabled')
+      .and('contain', 'Envoyer');
+  });
+});
+</div></section><section class="chapter"><h3 id="tests-de-navigation-et-routing" data-toc="tests-de-navigation-et-routing">Tests de navigation et routing</h3><div class="code-block" data-lang="javascript">
+describe('Navigation and Routing', () =&gt; {
+  it('should navigate through main pages', () =&gt; {
+    cy.visit('/');
+    
+    // Page d'accueil
+    cy.url().should('eq', `${Cypress.config('baseUrl')}/`);
+    cy.get('h1').should('contain', 'Accueil');
+    
+    // Navigation vers les produits
+    cy.get('[data-testid=&quot;nav-products&quot;]').click();
+    cy.url().should('include', '/products');
+    cy.get('h1').should('contain', 'Produits');
+    
+    // Navigation vers le panier
+    cy.get('[data-testid=&quot;nav-cart&quot;]').click();
+    cy.url().should('include', '/cart');
+    cy.get('h1').should('contain', 'Panier');
+    
+    // Retour arrière
+    cy.go('back');
+    cy.url().should('include', '/products');
+  });
+
+  it('should handle protected routes', () =&gt; {
+    // Tente d'accéder à une route protégée sans être connecté
+    cy.visit('/dashboard');
+    
+    // Devrait rediriger vers la page de login
+    cy.url().should('include', '/login');
+    cy.get('[data-testid=&quot;login-message&quot;]')
+      .should('contain', 'Veuillez vous connecter');
+  });
+
+  it('should redirect after login', () =&gt; {
+    // Tente d'accéder au dashboard
+    cy.visit('/dashboard');
+    
+    // Redirigé vers login
+    cy.url().should('include', '/login');
+    
+    // Se connecte
+    cy.login('test@example.com', 'password');
+    
+    // Devrait être redirigé vers le dashboard initialement demandé
+    cy.url().should('include', '/dashboard');
+  });
+
+  it('should show 404 for unknown routes', () =&gt; {
+    cy.visit('/unknown-page', { failOnStatusCode: false });
+    
+    cy.get('[data-testid=&quot;404-page&quot;]')
+      .should('be.visible');
+    cy.get('h1').should('contain', 'Page non trouvée');
+    
+    // Lien pour retourner à l'accueil
+    cy.get('[data-testid=&quot;back-home&quot;]').click();
+    cy.url().should('eq', `${Cypress.config('baseUrl')}/`);
+  });
+});
+</div></section><section class="chapter"><h3 id="gestion-des-appels-asynchrones" data-toc="gestion-des-appels-asynchrones">Gestion des appels asynchrones</h3><div class="code-block" data-lang="javascript">
+describe('Asynchronous Operations', () =&gt; {
+  it('should wait for data to load', () =&gt; {
+    cy.intercept('GET', '/api/products', (req) =&gt; {
+      req.reply({
+        delay: 1000,
+        body: [{ id: 1, name: 'Product 1' }]
+      });
+    }).as('getProducts');
+    
+    cy.visit('/products');
+    
+    // Cypress attend automatiquement
+    cy.wait('@getProducts');
+    
+    // Les données doivent être affichées
+    cy.get('[data-testid=&quot;product-card&quot;]')
+      .should('have.length', 1);
+  });
+
+  it('should handle sequential API calls', () =&gt; {
+    // Premier appel : récupérer l'utilisateur
+    cy.intercept('GET', '/api/user', {
+      body: { id: 1, name: 'John' }
+    }).as('getUser');
+    
+    // Deuxième appel : récupérer les commandes de l'utilisateur
+    cy.intercept('GET', '/api/users/1/orders', {
+      body: [{ id: 101, total: 50.00 }]
+    }).as('getOrders');
+    
+    cy.visit('/profile');
+    
+    // Attend les deux appels dans l'ordre
+    cy.wait('@getUser');
+    cy.wait('@getOrders');
+    
+    cy.get('[data-testid=&quot;user-name&quot;]')
+      .should('contain', 'John');
+    cy.get('[data-testid=&quot;order-card&quot;]')
+      .should('have.length', 1);
+  });
+
+  it('should handle parallel API calls', () =&gt; {
+    cy.intercept('GET', '/api/products').as('getProducts');
+    cy.intercept('GET', '/api/categories').as('getCategories');
+    cy.intercept('GET', '/api/promotions').as('getPromotions');
+    
+    cy.visit('/home');
+    
+    // Attend tous les appels (dans n'importe quel ordre)
+    cy.wait(['@getProducts', '@getCategories', '@getPromotions']);
+    
+    cy.get('[data-testid=&quot;products-section&quot;]')
+      .should('be.visible');
+    cy.get('[data-testid=&quot;categories-section&quot;]')
+      .should('be.visible');
+    cy.get('[data-testid=&quot;promotions-section&quot;]')
+      .should('be.visible');
+  });
+
+  it('should retry failed requests', () =&gt; {
+    let attemptCount = 0;
+    
+    cy.intercept('GET', '/api/products', (req) =&gt; {
+      attemptCount++;
+      
+      if (attemptCount &lt; 3) {
+        // Simule un échec les 2 premières fois
+        req.reply({
+          statusCode: 500,
+          body: { error: 'Server Error' }
+        });
+      } else {
+        // Succès la 3ème fois
+        req.reply({
+          statusCode: 200,
+          body: [{ id: 1, name: 'Product 1' }]
+        });
+      }
+    }).as('getProducts');
+    
+    cy.visit('/products');
+    
+    // Le composant React devrait réessayer automatiquement
+    cy.wait('@getProducts');
+    cy.wait('@getProducts');
+    cy.wait('@getProducts');
+    
+    // Finalement, les données sont affichées
+    cy.get('[data-testid=&quot;product-card&quot;]')
+      .should('have.length', 1);
+  });
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_384"><p id="uf5aee_385"><span class="control" id="uf5aee_386">Point important</span>: Cypress attend automatiquement que les &eacute;l&eacute;ments existent et soient visibles. Vous n'avez g&eacute;n&eacute;ralement pas besoin d'ajouter des <code class="code" id="uf5aee_387">cy.wait()</code> explicites, sauf pour les appels r&eacute;seau avec <code class="code" id="uf5aee_388">cy.intercept</code>.</p></aside></section></section><section class="chapter"><h2 id="1-5-organisation-et-bonnes-pratiques" data-toc="1-5-organisation-et-bonnes-pratiques">1.5 Organisation et bonnes pratiques</h2><section class="chapter"><h3 id="structure-des-fichiers-de-test" data-toc="structure-des-fichiers-de-test">Structure des fichiers de test</h3><p id="uf5aee_394">Une bonne organisation facilite la maintenance. Voici une structure recommand&eacute;e :</p><div class="code-block" data-lang="none">
+cypress/
+├── e2e/
+│   ├── auth/
+│   │   ├── login.cy.js
+│   │   ├── register.cy.js
+│   │   └── password-reset.cy.js
+│   ├── products/
+│   │   ├── product-list.cy.js
+│   │   ├── product-detail.cy.js
+│   │   └── product-search.cy.js
+│   ├── cart/
+│   │   ├── add-to-cart.cy.js
+│   │   └── checkout.cy.js
+│   └── admin/
+│       ├── user-management.cy.js
+│       └── product-management.cy.js
+├── fixtures/
+│   ├── users.json
+│   ├── products.json
+│   └── orders.json
+├── support/
+│   ├── commands/
+│   │   ├── auth-commands.js
+│   │   ├── cart-commands.js
+│   │   └── api-commands.js
+│   ├── page-objects/
+│   │   ├── LoginPage.js
+│   │   ├── ProductListPage.js
+│   │   └── CheckoutPage.js
+│   ├── commands.js
+│   └── e2e.js
+└── plugins/
+    └── index.js
+</div></section><section class="chapter"><h3 id="page-object-model" data-toc="page-object-model">Page Object Model</h3><p id="uf5aee_396">Le Page Object Model (POM) est un pattern qui encapsule les interactions avec une page dans une classe. Cela rend vos tests plus lisibles et maintenables.</p><p id="uf5aee_397"><span class="control" id="uf5aee_406">Sans POM (approche directe)</span>:</p><div class="code-block" data-lang="javascript">
+it('should login successfully', () =&gt; {
+  cy.visit('/login');
+  cy.get('[data-testid=&quot;email&quot;]').type('test@example.com');
+  cy.get('[data-testid=&quot;password&quot;]').type('password');
+  cy.get('[data-testid=&quot;submit&quot;]').click();
+  cy.url().should('include', '/dashboard');
+});
+</div><p id="uf5aee_399"><span class="control" id="uf5aee_407">Avec POM</span>:</p><div class="code-block" data-lang="javascript">
+// cypress/support/page-objects/LoginPage.js
+
+class LoginPage {
+  // Sélecteurs
+  get emailInput() {
+    return cy.get('[data-testid=&quot;email&quot;]');
+  }
+  
+  get passwordInput() {
+    return cy.get('[data-testid=&quot;password&quot;]');
+  }
+  
+  get submitButton() {
+    return cy.get('[data-testid=&quot;submit&quot;]');
+  }
+  
+  get errorMessage() {
+    return cy.get('[data-testid=&quot;error-message&quot;]');
+  }
+  
+  // Actions
+  visit() {
+    cy.visit('/login');
+  }
+  
+  fillEmail(email) {
+    this.emailInput.clear().type(email);
+    return this; // Permet le chaînage
+  }
+  
+  fillPassword(password) {
+    this.passwordInput.clear().type(password);
+    return this;
+  }
+  
+  submit() {
+    this.submitButton.click();
+    return this;
+  }
+  
+  login(email, password) {
+    this.fillEmail(email);
+    this.fillPassword(password);
+    this.submit();
+    return this;
+  }
+  
+  // Assertions
+  shouldShowError(message) {
+    this.errorMessage.should('be.visible')
+      .and('contain', message);
+    return this;
+  }
+  
+  shouldRedirectToDashboard() {
+    cy.url().should('include', '/dashboard');
+    return this;
+  }
+}
+
+export default LoginPage;
+</div><p id="uf5aee_401">Utilisation dans les tests :</p><div class="code-block" data-lang="javascript">
+// cypress/e2e/auth/login.cy.js
+
+import LoginPage from '../../support/page-objects/LoginPage';
+
+describe('Login Tests', () =&gt; {
+  const loginPage = new LoginPage();
+
+  beforeEach(() =&gt; {
+    loginPage.visit();
+  });
+
+  it('should login successfully with valid credentials', () =&gt; {
+    loginPage
+      .login('test@example.com', 'password')
+      .shouldRedirectToDashboard();
+  });
+
+  it('should show error with invalid credentials', () =&gt; {
+    loginPage
+      .login('wrong@example.com', 'wrongpassword')
+      .shouldShowError('Email ou mot de passe incorrect');
+  });
+
+  it('should show error for empty email', () =&gt; {
+    loginPage
+      .fillPassword('password')
+      .submit()
+      .shouldShowError('Email obligatoire');
+  });
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_403"><p id="uf5aee_408"><span class="control" id="uf5aee_410">Avantages du POM</span>:</p><ul class="list _bullet" id="uf5aee_409"><li class="list__item" id="uf5aee_411"><p id="uf5aee_415">Tests plus lisibles (langage m&eacute;tier)</p></li><li class="list__item" id="uf5aee_412"><p id="uf5aee_416">Maintenance simplifi&eacute;e (un changement de s&eacute;lecteur = un seul endroit &agrave; modifier)</p></li><li class="list__item" id="uf5aee_413"><p id="uf5aee_417">R&eacute;utilisation du code</p></li><li class="list__item" id="uf5aee_414"><p id="uf5aee_418">Meilleure s&eacute;paration des responsabilit&eacute;s</p></li></ul></aside><p id="uf5aee_404"><span class="control" id="uf5aee_419">Exemple plus complet : Page de liste de produits</span></p><div class="code-block" data-lang="javascript">
+// cypress/support/page-objects/ProductListPage.js
+
+class ProductListPage {
+  visit() {
+    cy.visit('/products');
+    return this;
+  }
+  
+  getProductCards() {
+    return cy.get('[data-testid=&quot;product-card&quot;]');
+  }
+  
+  getProductByName(name) {
+    return this.getProductCards()
+      .contains('[data-testid=&quot;product-name&quot;]', name)
+      .parents('[data-testid=&quot;product-card&quot;]');
+  }
+  
+  searchProduct(query) {
+    cy.get('[data-testid=&quot;search-input&quot;]')
+      .clear()
+      .type(query);
+    return this;
+  }
+  
+  filterByCategory(category) {
+    cy.get('[data-testid=&quot;filter-category&quot;]')
+      .select(category);
+    return this;
+  }
+  
+  sortBy(option) {
+    cy.get('[data-testid=&quot;sort-select&quot;]')
+      .select(option);
+    return this;
+  }
+  
+  addToCart(productName) {
+    this.getProductByName(productName)
+      .find('[data-testid=&quot;add-to-cart&quot;]')
+      .click();
+    return this;
+  }
+  
+  shouldHaveProductCount(count) {
+    this.getProductCards()
+      .should('have.length', count);
+    return this;
+  }
+  
+  shouldShowProduct(name) {
+    this.getProductByName(name)
+      .should('be.visible');
+    return this;
+  }
+  
+  shouldShowNoResults() {
+    cy.get('[data-testid=&quot;no-results&quot;]')
+      .should('be.visible');
+    return this;
+  }
+}
+
+export default ProductListPage;
+</div></section><section class="chapter"><h3 id="custom-commands-et-helpers" data-toc="custom-commands-et-helpers">Custom commands et helpers</h3><p id="uf5aee_420">Les custom commands sont des fonctions r&eacute;utilisables que vous pouvez appeler dans tous vos tests.</p><div class="code-block" data-lang="javascript">
+// cypress/support/commands/auth-commands.js
+
+/**
+ * Connexion via l'interface utilisateur
+ */
+Cypress.Commands.add('loginUI', (email, password) =&gt; {
+  cy.visit('/login');
+  cy.get('[data-testid=&quot;email&quot;]').type(email);
+  cy.get('[data-testid=&quot;password&quot;]').type(password);
+  cy.get('[data-testid=&quot;submit&quot;]').click();
+  cy.url().should('not.include', '/login');
+});
+
+/**
+ * Connexion via API (plus rapide pour les tests)
+ */
+Cypress.Commands.add('loginAPI', (email, password) =&gt; {
+  cy.request({
+    method: 'POST',
+    url: `${Cypress.env('apiUrl')}/api/login`,
+    body: { email, password }
+  }).then((response) =&gt; {
+    window.localStorage.setItem('authToken', response.body.token);
+    window.localStorage.setItem('user', 
+      JSON.stringify(response.body.user)
+    );
+  });
+});
+
+/**
+ * Déconnexion
+ */
+Cypress.Commands.add('logout', () =&gt; {
+  cy.window().then((win) =&gt; {
+    win.localStorage.removeItem('authToken');
+    win.localStorage.removeItem('user');
+  });
+  cy.visit('/');
+});
+
+/**
+ * Vérifie qu'un utilisateur est connecté
+ */
+Cypress.Commands.add('shouldBeLoggedIn', () =&gt; {
+  cy.window().its('localStorage.authToken').should('exist');
+  cy.get('[data-testid=&quot;user-menu&quot;]').should('be.visible');
+});
+
+/**
+ * Vérifie qu'un utilisateur n'est pas connecté
+ */
+Cypress.Commands.add('shouldNotBeLoggedIn', () =&gt; {
+  cy.window().its('localStorage.authToken').should('not.exist');
+  cy.get('[data-testid=&quot;login-button&quot;]').should('be.visible');
+});
+</div><div class="code-block" data-lang="javascript">
+// cypress/support/commands/cart-commands.js
+
+/**
+ * Ajoute un produit au panier
+ */
+Cypress.Commands.add('addToCart', (productId, quantity = 1) =&gt; {
+  cy.request({
+    method: 'POST',
+    url: `${Cypress.env('apiUrl')}/api/cart/items`,
+    headers: {
+      'Authorization': `Bearer ${
+        window.localStorage.getItem('authToken')
+      }`
+    },
+    body: { productId, quantity }
+  });
+});
+
+/**
+ * Vide le panier
+ */
+Cypress.Commands.add('clearCart', () =&gt; {
+  cy.request({
+    method: 'DELETE',
+    url: `${Cypress.env('apiUrl')}/api/cart`,
+    headers: {
+      'Authorization': `Bearer ${
+        window.localStorage.getItem('authToken')
+      }`
+    }
+  });
+});
+
+/**
+ * Vérifie le nombre d'articles dans le panier
+ */
+Cypress.Commands.add('shouldHaveCartItemCount', (count) =&gt; {
+  cy.get('[data-testid=&quot;cart-count&quot;]')
+    .should('contain', count.toString());
+});
+</div><p id="uf5aee_423">Chargement des commandes :</p><div class="code-block" data-lang="javascript">
+// cypress/support/commands.js
+
+import './commands/auth-commands';
+import './commands/cart-commands';
+import './commands/api-commands';
+</div><p id="uf5aee_425">Utilisation :</p><div class="code-block" data-lang="javascript">
+describe('Shopping Cart', () =&gt; {
+  beforeEach(() =&gt; {
+    cy.loginAPI('test@example.com', 'password');
+    cy.clearCart();
+    cy.visit('/products');
+  });
+
+  it('should add product to cart', () =&gt; {
+    cy.get('[data-testid=&quot;product-1&quot;]')
+      .find('[data-testid=&quot;add-to-cart&quot;]')
+      .click();
+    
+    cy.shouldHaveCartItemCount(1);
+  });
+});
+</div></section><section class="chapter"><h3 id="parallel-testing-et-optimisation" data-toc="parallel-testing-et-optimisation">Parallel testing et optimisation</h3><p id="uf5aee_427"><span class="control" id="uf5aee_433">Configuration pour les tests parall&egrave;les</span>:</p><div class="code-block" data-lang="json">
+// package.json
+{
+  &quot;scripts&quot;: {
+    &quot;test:e2e:parallel&quot;: &quot;cypress run --parallel --record --key YOUR_KEY&quot;
+  }
+}
+</div><p id="uf5aee_429">Pour ex&eacute;cuter en parall&egrave;le, vous avez besoin de :</p><ol class="list _decimal" id="uf5aee_430" type="1"><li class="list__item" id="uf5aee_434"><p id="uf5aee_436">Un compte Cypress Dashboard</p></li><li class="list__item" id="uf5aee_435"><p id="uf5aee_437">Plusieurs runners (machines ou conteneurs)</p></li></ol><p id="uf5aee_431"><span class="control" id="uf5aee_438">Optimisation des tests</span>:</p><div class="code-block" data-lang="javascript">
+// cypress.config.js
+module.exports = defineConfig({
+  e2e: {
+    // Ne pas attendre les animations
+    animationDistanceThreshold: 50,
+    
+    // Réduire les timeouts si votre app est rapide
+    defaultCommandTimeout: 3000,
+    
+    // Désactiver les vidéos en dev (uniquement en CI)
+    video: process.env.CI ? true : false,
+    
+    // Exclure certains tests en local
+    specPattern: process.env.CI 
+      ? 'cypress/e2e/**/*.cy.js'
+      : 'cypress/e2e/**/!(slow-tests).cy.js'
+  }
+});
+</div></section><section class="chapter"><h3 id="tests-visuels-et-snapshots" data-toc="tests-visuels-et-snapshots">Tests visuels et snapshots</h3><p id="uf5aee_439">Cypress n'a pas de syst&egrave;me de snapshot int&eacute;gr&eacute; comme Jest, mais vous pouvez utiliser des plugins.</p><p id="uf5aee_440"><span class="control" id="uf5aee_449">Installation</span>:</p><div class="code-block" data-lang="bash">
+npm install --save-dev @percy/cypress
+</div><p id="uf5aee_442"><span class="control" id="uf5aee_450">Configuration</span>:</p><div class="code-block" data-lang="javascript">
+// cypress/support/e2e.js
+import '@percy/cypress';
+</div><p id="uf5aee_444"><span class="control" id="uf5aee_451">Utilisation</span>:</p><div class="code-block" data-lang="javascript">
+describe('Visual Regression Tests', () =&gt; {
+  it('should match homepage snapshot', () =&gt; {
+    cy.visit('/');
+    cy.percySnapshot('Homepage');
+  });
+
+  it('should match product page snapshot', () =&gt; {
+    cy.visit('/products/1');
+    cy.percySnapshot('Product Page');
+  });
+});
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_446"><p id="uf5aee_452"><span class="control" id="uf5aee_453">Alternative</span>: Pour une solution simple sans service externe, vous pouvez utiliser <code class="code" id="uf5aee_454">cypress-image-snapshot</code> qui compare des screenshots localement.</p></aside><div class="code-block" data-lang="bash">
+npm install --save-dev cypress-image-snapshot
+</div><div class="code-block" data-lang="javascript">
+// cypress/support/e2e.js
+import 'cypress-image-snapshot/command';
+
+// cypress/e2e/visual.cy.js
+it('should match visual snapshot', () =&gt; {
+  cy.visit('/');
+  cy.matchImageSnapshot('homepage');
+});
+</div></section></section><section class="chapter"><h2 id="1-6-cypress-en-int-gration-continue" data-toc="1-6-cypress-en-int-gration-continue">1.6 Cypress en int&eacute;gration continue</h2><section class="chapter"><h3 id="ex-cution-dans-docker" data-toc="ex-cution-dans-docker">Ex&eacute;cution dans Docker</h3><p id="uf5aee_459">Cr&eacute;ez un Dockerfile pour ex&eacute;cuter Cypress :</p><div class="code-block" data-lang="dockerfile">
+# cypress.dockerfile
+FROM cypress/included:13.6.0
+
+WORKDIR /app
+
+# Copie les fichiers de dépendances
+COPY package.json package-lock.json ./
+
+# Installe les dépendances
+RUN npm ci
+
+# Copie le code source
+COPY . .
+
+# Commande par défaut
+CMD [&quot;npx&quot;, &quot;cypress&quot;, &quot;run&quot;]
+</div><p id="uf5aee_461"><span class="control" id="uf5aee_465">docker-compose.yml</span>:</p><div class="code-block" data-lang="yaml">
+version: '3.8'
+
+services:
+  # Votre application React
+  frontend:
+    build: ./frontend
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      - REACT_APP_API_URL=http://backend:8000
+
+  # Votre API Symfony
+  backend:
+    build: ./backend
+    ports:
+      - &quot;8000:8000&quot;
+    depends_on:
+      - database
+
+  database:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: myapp_test
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+
+  # Tests Cypress
+  cypress:
+    build:
+      context: ./frontend
+      dockerfile: cypress.dockerfile
+    depends_on:
+      - frontend
+      - backend
+    environment:
+      - CYPRESS_BASE_URL=http://frontend:3000
+      - CYPRESS_API_URL=http://backend:8000
+    volumes:
+      - ./frontend/cypress:/app/cypress
+      - ./frontend/cypress/videos:/app/cypress/videos
+      - ./frontend/cypress/screenshots:/app/cypress/screenshots
+</div><p id="uf5aee_463">Ex&eacute;cution :</p><div class="code-block" data-lang="bash">
+# Lance tous les services
+docker-compose up -d frontend backend database
+
+# Attend que les services soient prêts
+sleep 10
+
+# Lance les tests Cypress
+docker-compose run cypress
+</div></section><section class="chapter"><h3 id="int-gration-avec-github-actions" data-toc="int-gration-avec-github-actions">Int&eacute;gration avec GitHub Actions</h3><div class="code-block" data-lang="yaml">
+# .github/workflows/e2e-tests.yml
+name: E2E Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: myapp_test
+          POSTGRES_USER: user
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5432:5432
+        options: &gt;-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Frontend
+        run: npm run build
+
+      - name: Start Backend
+        run: |
+          cd backend
+          composer install
+          php bin/console doctrine:migrations:migrate --no-interaction
+          php -S localhost:8000 -t public &amp;
+        env:
+          DATABASE_URL: postgresql://user:password@localhost:5432/myapp_test
+
+      - name: Run Cypress tests
+        uses: cypress-io/github-action@v6
+        with:
+          start: npm run dev
+          wait-on: 'http://localhost:3000'
+          wait-on-timeout: 120
+          browser: chrome
+          record: true
+        env:
+          CYPRESS_BASE_URL: http://localhost:3000
+          CYPRESS_API_URL: http://localhost:8000
+          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
+
+      - name: Upload Cypress videos
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-videos
+          path: cypress/videos
+          retention-days: 7
+
+      - name: Upload Cypress screenshots
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          retention-days: 7
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_467"><p id="uf5aee_468"><span class="control" id="uf5aee_470">Contexte</span>:</p><ul class="list _bullet" id="uf5aee_469"><li class="list__item" id="uf5aee_471"><p id="uf5aee_475"><code class="code" id="uf5aee_476">services</code> d&eacute;marre PostgreSQL pour les tests</p></li><li class="list__item" id="uf5aee_472"><p id="uf5aee_477"><code class="code" id="uf5aee_478">wait-on</code> attend que l'application soit pr&ecirc;te</p></li><li class="list__item" id="uf5aee_473"><p id="uf5aee_479"><code class="code" id="uf5aee_480">if: always()</code> pour les vid&eacute;os : upload m&ecirc;me si les tests r&eacute;ussissent</p></li><li class="list__item" id="uf5aee_474"><p id="uf5aee_481"><code class="code" id="uf5aee_482">if: failure()</code> pour les screenshots : upload uniquement en cas d'&eacute;chec</p></li></ul></aside></section><section class="chapter"><h3 id="gestion-des-rapports-et-vid-os" data-toc="gestion-des-rapports-et-vid-os">Gestion des rapports et vid&eacute;os</h3><p id="uf5aee_483"><span class="control" id="uf5aee_488">Configuration des rapports HTML</span>:</p><div class="code-block" data-lang="bash">
+npm install --save-dev mochawesome mochawesome-merge mochawesome-report-generator
+</div><div class="code-block" data-lang="javascript">
+// cypress.config.js
+module.exports = defineConfig({
+  e2e: {
+    reporter: 'mochawesome',
+    reporterOptions: {
+      reportDir: 'cypress/reports',
+      overwrite: false,
+      html: true,
+      json: true,
+      charts: true
+    }
+  }
+});
+</div><p id="uf5aee_486"><span class="control" id="uf5aee_489">Script pour fusionner les rapports</span>:</p><div class="code-block" data-lang="json">
+{
+  &quot;scripts&quot;: {
+    &quot;test:e2e&quot;: &quot;cypress run&quot;,
+    &quot;test:report&quot;: &quot;mochawesome-merge cypress/reports/*.json &gt; cypress/reports/report.json &amp;&amp; marge cypress/reports/report.json -o cypress/reports/html&quot;
+  }
+}
+</div></section><section class="chapter"><h3 id="dashboard-cypress" data-toc="dashboard-cypress">Dashboard Cypress</h3><p id="uf5aee_490">Le Cypress Dashboard est un service cloud qui offre :</p><ul class="list _bullet" id="uf5aee_491"><li class="list__item" id="uf5aee_497"><p id="uf5aee_501">Enregistrement des tests</p></li><li class="list__item" id="uf5aee_498"><p id="uf5aee_502">Historique des ex&eacute;cutions</p></li><li class="list__item" id="uf5aee_499"><p id="uf5aee_503">Tests parall&egrave;les</p></li><li class="list__item" id="uf5aee_500"><p id="uf5aee_504">Analytics</p></li></ul><p id="uf5aee_492"><span class="control" id="uf5aee_505">Configuration</span>:</p><div class="code-block" data-lang="bash">
+npx cypress run --record --key YOUR_PROJECT_KEY
+</div><div class="code-block" data-lang="javascript">
+// cypress.config.js
+module.exports = defineConfig({
+  projectId: 'abc123', // Votre Project ID du Dashboard
+  e2e: {
+    // ... autres configs
+  }
+});
+</div><p id="uf5aee_495">Dans GitHub Actions :</p><div class="code-block" data-lang="yaml">
+- name: Run Cypress with Dashboard
+  uses: cypress-io/github-action@v6
+  with:
+    record: true
+  env:
+    CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
+</div></section></section><section class="chapter"><h2 id="1-7-alternative-playwright" data-toc="1-7-alternative-playwright">1.7 Alternative : Playwright</h2><section class="chapter"><h3 id="diff-rences-avec-cypress" data-toc="diff-rences-avec-cypress">Diff&eacute;rences avec Cypress</h3><div class="table-wrapper"><table class="wide" id="uf5aee_509"><thead><tr class="ijRowHead" id="uf5aee_510"><th id="uf5aee_518"><p>Aspect</p></th><th id="uf5aee_519"><p>Cypress</p></th><th id="uf5aee_520"><p>Playwright</p></th></tr></thead><tbody><tr id="uf5aee_511"><td id="uf5aee_521"><p><span class="control" id="uf5aee_524">Architecture</span></p></td><td id="uf5aee_522"><p>S'ex&eacute;cute dans le navigateur</p></td><td id="uf5aee_523"><p>S'ex&eacute;cute hors du navigateur</p></td></tr><tr id="uf5aee_512"><td id="uf5aee_525"><p><span class="control" id="uf5aee_528">Multi-navigateurs</span></p></td><td id="uf5aee_526"><p>Chrome, Edge, Firefox (limit&eacute;), Electron</p></td><td id="uf5aee_527"><p>Chrome, Firefox, Safari, Edge</p></td></tr><tr id="uf5aee_513"><td id="uf5aee_529"><p><span class="control" id="uf5aee_532">Parall&eacute;lisme</span></p></td><td id="uf5aee_530"><p>Requiert Dashboard</p></td><td id="uf5aee_531"><p>Natif et gratuit</p></td></tr><tr id="uf5aee_514"><td id="uf5aee_533"><p><span class="control" id="uf5aee_536">APIs</span></p></td><td id="uf5aee_534"><p>Syntaxe cha&icirc;n&eacute;e</p></td><td id="uf5aee_535"><p>async/await moderne</p></td></tr><tr id="uf5aee_515"><td id="uf5aee_537"><p><span class="control" id="uf5aee_540">Debugging</span></p></td><td id="uf5aee_538"><p>Excellent (Time Travel)</p></td><td id="uf5aee_539"><p>Bon (Traces, Videos)</p></td></tr><tr id="uf5aee_516"><td id="uf5aee_541"><p><span class="control" id="uf5aee_544">Mobile</span></p></td><td id="uf5aee_542"><p>Emulation basique</p></td><td id="uf5aee_543"><p>Vrai mobile (iOS, Android)</p></td></tr><tr id="uf5aee_517"><td id="uf5aee_545"><p><span class="control" id="uf5aee_548">Courbe d'apprentissage</span></p></td><td id="uf5aee_546"><p>Facile</p></td><td id="uf5aee_547"><p>Moyenne</p></td></tr></tbody></table></div></section><section class="chapter"><h3 id="installation-et-configuration" data-toc="installation-et-configuration">Installation et configuration</h3><div class="code-block" data-lang="bash">
+npm init playwright@latest
+</div><p id="uf5aee_550">Cette commande :</p><ol class="list _decimal" id="uf5aee_551" type="1"><li class="list__item" id="uf5aee_555"><p id="uf5aee_558">Installe Playwright</p></li><li class="list__item" id="uf5aee_556"><p id="uf5aee_559">Cr&eacute;e la structure de base</p></li><li class="list__item" id="uf5aee_557"><p id="uf5aee_560">Configure les navigateurs</p></li></ol><div class="code-block" data-lang="none">
+tests/
+├── example.spec.ts
+playwright.config.ts
+</div><p id="uf5aee_553"><span class="control" id="uf5aee_561">Configuration de base</span>:</p><div class="code-block" data-lang="ts">
+// playwright.config.ts
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  
+  // Timeout par test
+  timeout: 30000,
+  
+  // Nombre de retries en cas d'échec
+  retries: process.env.CI ? 2 : 0,
+  
+  // Workers (tests en parallèle)
+  workers: process.env.CI ? 1 : undefined,
+  
+  // Reporter
+  reporter: 'html',
+  
+  use: {
+    // URL de base
+    baseURL: 'http://localhost:3000',
+    
+    // Trace en cas d'échec
+    trace: 'on-first-retry',
+    
+    // Screenshots
+    screenshot: 'only-on-failure',
+    
+    // Vidéos
+    video: 'retain-on-failure',
+  },
+
+  // Configuration des projets (navigateurs)
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
+    // Tests mobiles
+    {
+      name: 'Mobile Chrome',
+      use: { ...devices['Pixel 5'] },
+    },
+  ],
+
+  // Serveur de dev
+  webServer: {
+    command: 'npm run dev',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+  },
+});
+</div></section><section class="chapter"><h3 id="exemples-de-migration-de-tests" data-toc="exemples-de-migration-de-tests">Exemples de migration de tests</h3><p id="uf5aee_562"><span class="control" id="uf5aee_573">Cypress</span>:</p><div class="code-block" data-lang="javascript">
+describe('Product List', () =&gt; {
+  beforeEach(() =&gt; {
+    cy.visit('/products');
+  });
+
+  it('should display products', () =&gt; {
+    cy.get('[data-testid=&quot;product-card&quot;]')
+      .should('have.length.greaterThan', 0);
+    
+    cy.get('[data-testid=&quot;product-card&quot;]')
+      .first()
+      .should('contain', 'Laptop');
+  });
+
+  it('should add product to cart', () =&gt; {
+    cy.get('[data-testid=&quot;product-1&quot;]')
+      .find('[data-testid=&quot;add-to-cart&quot;]')
+      .click();
+    
+    cy.get('[data-testid=&quot;cart-count&quot;]')
+      .should('contain', '1');
+  });
+});
+</div><p id="uf5aee_564"><span class="control" id="uf5aee_574">Playwright (&eacute;quivalent)</span>:</p><div class="code-block" data-lang="ts">
+import { test, expect } from '@playwright/test';
+
+test.describe('Product List', () =&gt; {
+  test.beforeEach(async ({ page }) =&gt; {
+    await page.goto('/products');
+  });
+
+  test('should display products', async ({ page }) =&gt; {
+    const productCards = page.locator('[data-testid=&quot;product-card&quot;]');
+    
+    await expect(productCards).not.toHaveCount(0);
+    
+    await expect(productCards.first())
+      .toContainText('Laptop');
+  });
+
+  test('should add product to cart', async ({ page }) =&gt; {
+    const product = page.locator('[data-testid=&quot;product-1&quot;]');
+    const addButton = product.locator('[data-testid=&quot;add-to-cart&quot;]');
+    
+    await addButton.click();
+    
+    const cartCount = page.locator('[data-testid=&quot;cart-count&quot;]');
+    await expect(cartCount).toContainText('1');
+  });
+});
+</div><p id="uf5aee_566"><span class="control" id="uf5aee_575">Points cl&eacute;s de la migration</span>:</p><ol class="list _decimal" id="uf5aee_567" type="1"><li class="list__item" id="uf5aee_576"><p id="uf5aee_580"><span class="control" id="uf5aee_581">async/await</span>: Toutes les op&eacute;rations sont asynchrones</p></li><li class="list__item" id="uf5aee_577"><p id="uf5aee_582"><span class="control" id="uf5aee_583">Locators</span>: Au lieu de <code class="code" id="uf5aee_584">cy.get()</code>, utilisez <code class="code" id="uf5aee_585">page.locator()</code></p></li><li class="list__item" id="uf5aee_578"><p id="uf5aee_586"><span class="control" id="uf5aee_587">Assertions</span>: <code class="code" id="uf5aee_588">expect(locator).to...</code> devient <code class="code" id="uf5aee_589">await expect(locator).to...</code></p></li><li class="list__item" id="uf5aee_579"><p id="uf5aee_590"><span class="control" id="uf5aee_591">Page fixture</span>: Playwright injecte automatiquement <code class="code" id="uf5aee_592">{ page }</code></p></li></ol><p id="uf5aee_568"><span class="control" id="uf5aee_593">Gestion des requ&ecirc;tes r&eacute;seau</span>:</p><div class="code-block" data-lang="ts">
+// Cypress
+cy.intercept('GET', '/api/products', { fixture: 'products.json' }).as('getProducts');
+cy.wait('@getProducts');
+
+// Playwright
+await page.route('/api/products', async route =&gt; {
+  const products = await fs.readFile('fixtures/products.json', 'utf-8');
+  await route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: products
+  });
+});
+</div><p id="uf5aee_570"><span class="control" id="uf5aee_594">Authentification</span>:</p><div class="code-block" data-lang="ts">
+// Playwright: sauvegarde de la session
+import { test as setup } from '@playwright/test';
+
+setup('authenticate', async ({ page }) =&gt; {
+  await page.goto('/login');
+  await page.fill('[data-testid=&quot;email&quot;]', 'test@example.com');
+  await page.fill('[data-testid=&quot;password&quot;]', 'password');
+  await page.click('[data-testid=&quot;submit&quot;]');
+  
+  // Sauvegarde le state (cookies, localStorage)
+  await page.context().storageState({ 
+    path: 'playwright/.auth/user.json' 
+  });
+});
+
+// Utilisation dans les tests
+test.use({ storageState: 'playwright/.auth/user.json' });
+</div><aside class="prompt" data-type="tip" data-title="" id="uf5aee_572"><p id="uf5aee_595"><span class="control" id="uf5aee_596">Conseil</span>: Si vous d&eacute;marrez un nouveau projet et que vous avez besoin de tester sur Safari ou de vrais appareils mobiles, Playwright est un excellent choix. Si vous pr&eacute;f&eacute;rez la simplicit&eacute; et une excellente exp&eacute;rience d&eacute;veloppeur, Cypress reste une valeur s&ucirc;re.</p></aside></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="uf5aee_597">Vous avez maintenant une compr&eacute;hension solide des tests End-to-End avec Cypress. Vous savez :</p><ul class="list _bullet" id="uf5aee_598"><li class="list__item" id="uf5aee_608"><p id="uf5aee_615"><span class="control" id="uf5aee_616">Pourquoi</span> les tests E2E sont essentiels pour garantir la qualit&eacute; de votre application</p></li><li class="list__item" id="uf5aee_609"><p id="uf5aee_617"><span class="control" id="uf5aee_618">Comment</span> installer et configurer Cypress dans un projet Symfony + React</p></li><li class="list__item" id="uf5aee_610"><p id="uf5aee_619"><span class="control" id="uf5aee_620">Comment</span> &eacute;crire des tests clairs, maintenables et exhaustifs</p></li><li class="list__item" id="uf5aee_611"><p id="uf5aee_621"><span class="control" id="uf5aee_622">Comment</span> g&eacute;rer des sc&eacute;narios complexes (authentification, API, formulaires)</p></li><li class="list__item" id="uf5aee_612"><p id="uf5aee_623"><span class="control" id="uf5aee_624">Comment</span> organiser vos tests selon les meilleures pratiques</p></li><li class="list__item" id="uf5aee_613"><p id="uf5aee_625"><span class="control" id="uf5aee_626">Comment</span> int&eacute;grer Cypress dans votre pipeline CI/CD</p></li><li class="list__item" id="uf5aee_614"><p id="uf5aee_627"><span class="control" id="uf5aee_628">Quand</span> consid&eacute;rer Playwright comme alternative</p></li></ul><p id="uf5aee_599"><span class="control" id="uf5aee_629">Ressources officielles</span>:</p><ul class="list _bullet" id="uf5aee_600"><li class="list__item" id="uf5aee_630"><p id="uf5aee_633"><a href="https://docs.cypress.io" id="uf5aee_634" data-external="true" rel="noopener noreferrer" target="_blank">Documentation Cypress</a></p></li><li class="list__item" id="uf5aee_631"><p id="uf5aee_635"><a href="https://playwright.dev" id="uf5aee_636" data-external="true" rel="noopener noreferrer" target="_blank">Documentation Playwright</a></p></li><li class="list__item" id="uf5aee_632"><p id="uf5aee_637"><a href="https://github.com/cypress-io/cypress-realworld-app" id="uf5aee_638" data-external="true" rel="noopener noreferrer" target="_blank">Cypress Real World App</a> - Application exemple compl&egrave;te</p></li></ul><p id="uf5aee_601"><span class="control" id="uf5aee_639">Plugins Cypress utiles</span>:</p><ul class="list _bullet" id="uf5aee_602"><li class="list__item" id="uf5aee_640"><p id="uf5aee_644"><code class="code" id="uf5aee_645">@testing-library/cypress</code> - Query methods de Testing Library</p></li><li class="list__item" id="uf5aee_641"><p id="uf5aee_646"><code class="code" id="uf5aee_647">cypress-axe</code> - Tests d'accessibilit&eacute; automatis&eacute;s</p></li><li class="list__item" id="uf5aee_642"><p id="uf5aee_648"><code class="code" id="uf5aee_649">cypress-file-upload</code> - Upload de fichiers simplifi&eacute;</p></li><li class="list__item" id="uf5aee_643"><p id="uf5aee_650"><code class="code" id="uf5aee_651">cypress-drag-drop</code> - Simulation de drag &amp; drop</p></li></ul><p id="uf5aee_603"><span class="control" id="uf5aee_652">Bonnes pratiques &agrave; retenir</span>:</p><ol class="list _decimal" id="uf5aee_604" type="1"><li class="list__item" id="uf5aee_653"><p id="uf5aee_659">Testez les parcours critiques, pas tout</p></li><li class="list__item" id="uf5aee_654"><p id="uf5aee_660">Utilisez <code class="code" id="uf5aee_661">data-testid</code> pour les s&eacute;lecteurs</p></li><li class="list__item" id="uf5aee_655"><p id="uf5aee_662">Privil&eacute;giez l'authentification via API pour gagner du temps</p></li><li class="list__item" id="uf5aee_656"><p id="uf5aee_663">Organisez vos tests avec le Page Object Model</p></li><li class="list__item" id="uf5aee_657"><p id="uf5aee_664">Mockez les APIs externes pour des tests stables</p></li><li class="list__item" id="uf5aee_658"><p id="uf5aee_665">Int&eacute;grez les tests dans votre CI/CD d&egrave;s le d&eacute;but</p></li></ol><p id="uf5aee_605"><span class="control" id="uf5aee_666">Prochaines &eacute;tapes</span>:</p><ul class="list _bullet" id="uf5aee_606"><li class="list__item" id="uf5aee_667"><p id="uf5aee_670">Pratiquez en &eacute;crivant des tests pour votre projet actuel</p></li><li class="list__item" id="uf5aee_668"><p id="uf5aee_671">Explorez le BDD avec Behat (Module 2) pour une approche encore plus orient&eacute;e m&eacute;tier</p></li><li class="list__item" id="uf5aee_669"><p id="uf5aee_672">Automatisez l'ex&eacute;cution de vos tests dans Docker et GitHub Actions</p></li></ul><p id="uf5aee_607">Les tests E2E sont un investissement. Ils prennent du temps &agrave; &eacute;crire, mais ils vous font gagner beaucoup de temps en d&eacute;tectant les bugs avant qu'ils n'arrivent en production. Ils donnent confiance &agrave; votre &eacute;quipe pour livrer des features rapidement et sans crainte.</p></section><section class="chapter"><h2 id="questions-techniques-pour-l-examen-cda" data-toc="questions-techniques-pour-l-examen-cda">Questions techniques pour l'examen CDA</h2><section class="chapter"><h3 id="question-1-diff-rence-entre-types-de-tests" data-toc="question-1-diff-rence-entre-types-de-tests">Question 1 : Diff&eacute;rence entre types de tests</h3><p id="uf5aee_688"><span class="control" id="uf5aee_692">Question</span>: Expliquez la diff&eacute;rence entre tests unitaires, tests d'int&eacute;gration et tests E2E. Dans quel cas utiliseriez-vous chaque type ?</p><p id="uf5aee_689"><span class="control" id="uf5aee_693">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ul class="list _bullet" id="uf5aee_690"><li class="list__item" id="uf5aee_694"><p id="uf5aee_697"><span class="control" id="uf5aee_698">Tests unitaires</span>: Testent une fonction ou une classe isol&eacute;e. Tr&egrave;s rapides, nombreux. Exemple : tester une fonction de calcul de prix.</p></li><li class="list__item" id="uf5aee_695"><p id="uf5aee_699"><span class="control" id="uf5aee_700">Tests d'int&eacute;gration</span>: Testent l'interaction entre plusieurs composants. Exemple : tester qu'un contr&ocirc;leur Symfony communique bien avec un repository.</p></li><li class="list__item" id="uf5aee_696"><p id="uf5aee_701"><span class="control" id="uf5aee_702">Tests E2E</span>: Simulent un utilisateur r&eacute;el dans le navigateur, testent toute la cha&icirc;ne. Plus lents mais garantissent que tout fonctionne ensemble. Exemple : tester un parcours d'achat complet.</p></li></ul><p id="uf5aee_691">On utilise une pyramide de tests : beaucoup de tests unitaires &agrave; la base, moins de tests d'int&eacute;gration, et quelques tests E2E critiques au sommet.</p></section><section class="chapter"><h3 id="question-2-s-lecteurs-dans-cypress" data-toc="question-2-s-lecteurs-dans-cypress">Question 2 : S&eacute;lecteurs dans Cypress</h3><p id="uf5aee_703"><span class="control" id="uf5aee_706">Question</span>: Quels sont les diff&eacute;rents types de s&eacute;lecteurs disponibles dans Cypress ? Lequel recommandez-vous et pourquoi ?</p><p id="uf5aee_704"><span class="control" id="uf5aee_707">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Cypress supporte les s&eacute;lecteurs CSS (<code class="code" id="uf5aee_708">cy.get('.class')</code>), par attribut (<code class="code" id="uf5aee_709">cy.get('[type=&quot;email&quot;]')</code>), par texte (<code class="code" id="uf5aee_710">cy.contains('Login')</code>), et par data attributes (<code class="code" id="uf5aee_711">cy.get('[data-testid=&quot;submit&quot;]')</code>).</p><p id="uf5aee_705">Je recommande les attributs <code class="code" id="uf5aee_712">data-testid</code> car ils sont d&eacute;di&eacute;s aux tests et ne d&eacute;pendent pas du style ou de la structure HTML. Si on change le CSS de notre application, les tests ne cassent pas. C'est plus maintenable.</p></section><section class="chapter"><h3 id="question-3-cy-intercept" data-toc="question-3-cy-intercept">Question 3 : cy.intercept</h3><p id="uf5aee_713"><span class="control" id="uf5aee_719">Question</span>: &Agrave; quoi sert <code class="code" id="uf5aee_720">cy.intercept</code>? Donnez un exemple d'utilisation.</p><p id="uf5aee_714"><span class="control" id="uf5aee_721">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <code class="code" id="uf5aee_722">cy.intercept</code> permet d'intercepter et de modifier les requ&ecirc;tes HTTP. On peut :</p><ol class="list _decimal" id="uf5aee_715" type="1"><li class="list__item" id="uf5aee_723"><p id="uf5aee_727">Stubber des r&eacute;ponses pour tester sans backend</p></li><li class="list__item" id="uf5aee_724"><p id="uf5aee_728">Simuler des erreurs pour tester la gestion d'erreurs</p></li><li class="list__item" id="uf5aee_725"><p id="uf5aee_729">Ajouter des d&eacute;lais pour tester les &eacute;tats de chargement</p></li><li class="list__item" id="uf5aee_726"><p id="uf5aee_730">V&eacute;rifier qu'une requ&ecirc;te a bien &eacute;t&eacute; envoy&eacute;e</p></li></ol><p id="uf5aee_716">Exemple :</p><div class="code-block" data-lang="javascript">
+cy.intercept('GET', '/api/products', {
+  statusCode: 500,
+  body: { error: 'Server Error' }
+}).as('getProducts');
+</div><p id="uf5aee_718">Cela permet de tester que l'application affiche bien un message d'erreur quand l'API &eacute;choue.</p></section><section class="chapter"><h3 id="question-4-authentification-dans-les-tests" data-toc="question-4-authentification-dans-les-tests">Question 4 : Authentification dans les tests</h3><p id="uf5aee_731"><span class="control" id="uf5aee_735">Question</span>: Pourquoi est-il recommand&eacute; de se connecter via API plut&ocirc;t que via l'interface dans les tests E2E ?</p><p id="uf5aee_732"><span class="control" id="uf5aee_736">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Se connecter via l'interface (remplir le formulaire, cliquer sur submit) est lent. Si on a 50 tests qui n&eacute;cessitent une authentification, on va r&eacute;p&eacute;ter cette action 50 fois, ce qui rallonge consid&eacute;rablement le temps d'ex&eacute;cution.</p><p id="uf5aee_733">En se connectant via API (<code class="code" id="uf5aee_737">cy.request</code>), on obtient directement le token d'authentification et on le stocke dans localStorage. C'est beaucoup plus rapide. On ne teste l'interface de login qu'une seule fois dans un test d&eacute;di&eacute;.</p><p id="uf5aee_734">On peut aussi utiliser <code class="code" id="uf5aee_738">cy.session</code> qui met en cache la session entre les tests, ce qui est encore plus performant.</p></section><section class="chapter"><h3 id="question-5-page-object-model" data-toc="question-5-page-object-model">Question 5 : Page Object Model</h3><p id="uf5aee_739"><span class="control" id="uf5aee_743">Question</span>: Qu'est-ce que le Page Object Model ? Quels sont ses avantages ?</p><p id="uf5aee_740"><span class="control" id="uf5aee_744">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Le Page Object Model (POM) est un pattern qui encapsule les interactions avec une page dans une classe ou un objet. Au lieu d'avoir des s&eacute;lecteurs &eacute;parpill&eacute;s dans tous les tests, on centralise les s&eacute;lecteurs et les actions dans un seul endroit.</p><p id="uf5aee_741">Avantages :</p><ol class="list _decimal" id="uf5aee_742" type="1"><li class="list__item" id="uf5aee_745"><p id="uf5aee_749"><span class="control" id="uf5aee_750">Maintenabilit&eacute;</span>: Si un s&eacute;lecteur change, on le modifie &agrave; un seul endroit</p></li><li class="list__item" id="uf5aee_746"><p id="uf5aee_751"><span class="control" id="uf5aee_752">Lisibilit&eacute;</span>: Les tests utilisent un langage m&eacute;tier (ex: <code class="code" id="uf5aee_753">loginPage.login(email, password)</code>)</p></li><li class="list__item" id="uf5aee_747"><p id="uf5aee_754"><span class="control" id="uf5aee_755">R&eacute;utilisabilit&eacute;</span>: Les actions sont partag&eacute;es entre tous les tests</p></li><li class="list__item" id="uf5aee_748"><p id="uf5aee_756"><span class="control" id="uf5aee_757">S&eacute;paration des responsabilit&eacute;s</span>: La logique de test est s&eacute;par&eacute;e de l'impl&eacute;mentation UI</p></li></ol></section><section class="chapter"><h3 id="question-6-tests-et-ci-cd" data-toc="question-6-tests-et-ci-cd">Question 6 : Tests et CI/CD</h3><p id="uf5aee_758"><span class="control" id="uf5aee_763">Question</span>: Comment int&eacute;greriez-vous des tests Cypress dans un pipeline CI/CD GitHub Actions ?</p><p id="uf5aee_759"><span class="control" id="uf5aee_764">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Pour int&eacute;grer Cypress dans GitHub Actions :</p><ol class="list _decimal" id="uf5aee_760" type="1"><li class="list__item" id="uf5aee_765"><p id="uf5aee_771">Cr&eacute;er un workflow <code class="code" id="uf5aee_772">.github/workflows/e2e.yml</code></p></li><li class="list__item" id="uf5aee_766"><p id="uf5aee_773">Installer Node.js et les d&eacute;pendances</p></li><li class="list__item" id="uf5aee_767"><p id="uf5aee_774">D&eacute;marrer les services n&eacute;cessaires (backend, database)</p></li><li class="list__item" id="uf5aee_768"><p id="uf5aee_775">Utiliser <code class="code" id="uf5aee_776">cypress-io/github-action</code> qui g&egrave;re le d&eacute;marrage du serveur et l'attente</p></li><li class="list__item" id="uf5aee_769"><p id="uf5aee_777">Uploader les vid&eacute;os et screenshots en artifacts pour d&eacute;boguer les &eacute;checs</p></li><li class="list__item" id="uf5aee_770"><p id="uf5aee_778">Optionnellement, utiliser le Cypress Dashboard pour l'historique et le parall&eacute;lisme</p></li></ol><p id="uf5aee_761">Configuration importante :</p><ul class="list _bullet" id="uf5aee_762"><li class="list__item" id="uf5aee_779"><p id="uf5aee_782">Utiliser des services Docker pour la database</p></li><li class="list__item" id="uf5aee_780"><p id="uf5aee_783">Attendre que l'application soit pr&ecirc;te avec <code class="code" id="uf5aee_784">wait-on</code></p></li><li class="list__item" id="uf5aee_781"><p id="uf5aee_785">Sauvegarder les artifacts uniquement en cas d'&eacute;chec pour &eacute;conomiser l'espace</p></li></ul></section><section class="chapter"><h3 id="question-7-fixtures" data-toc="question-7-fixtures">Question 7 : Fixtures</h3><p id="uf5aee_786"><span class="control" id="uf5aee_793">Question</span>: Que sont les fixtures dans Cypress ? Donnez un exemple d'utilisation.</p><p id="uf5aee_787"><span class="control" id="uf5aee_794">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Les fixtures sont des fichiers de donn&eacute;es statiques (g&eacute;n&eacute;ralement JSON) utilis&eacute;s dans les tests. Elles permettent de :</p><ol class="list _decimal" id="uf5aee_788" type="1"><li class="list__item" id="uf5aee_795"><p id="uf5aee_798">Avoir des donn&eacute;es de test r&eacute;utilisables</p></li><li class="list__item" id="uf5aee_796"><p id="uf5aee_799">Mocker des r&eacute;ponses API complexes</p></li><li class="list__item" id="uf5aee_797"><p id="uf5aee_800">Remplir des formulaires avec des donn&eacute;es coh&eacute;rentes</p></li></ol><p id="uf5aee_789">Exemple :</p><div class="code-block" data-lang="javascript">
+// cypress/fixtures/user.json
+{ &quot;email&quot;: &quot;test@example.com&quot;, &quot;password&quot;: &quot;password123&quot; }
+
+// Dans le test
+cy.fixture('user').then(user =&gt; {
+  cy.get('[data-testid=&quot;email&quot;]').type(user.email);
+});
+</div><p id="uf5aee_791">Ou pour mocker une API :</p><div class="code-block" data-lang="javascript">
+cy.intercept('GET', '/api/users', { fixture: 'users.json' });
+</div></section><section class="chapter"><h3 id="question-8-assertions" data-toc="question-8-assertions">Question 8 : Assertions</h3><p id="uf5aee_801"><span class="control" id="uf5aee_806">Question</span>: Quelles sont les assertions les plus courantes dans Cypress ? Donnez des exemples.</p><p id="uf5aee_802"><span class="control" id="uf5aee_807">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Assertions courantes :</p><ul class="list _bullet" id="uf5aee_803"><li class="list__item" id="uf5aee_808"><p id="uf5aee_815"><code class="code" id="uf5aee_816">should('exist')</code>/<code class="code" id="uf5aee_817">should('not.exist')</code> - V&eacute;rifie l'existence</p></li><li class="list__item" id="uf5aee_809"><p id="uf5aee_818"><code class="code" id="uf5aee_819">should('be.visible')</code>/<code class="code" id="uf5aee_820">should('be.hidden')</code> - Visibilit&eacute;</p></li><li class="list__item" id="uf5aee_810"><p id="uf5aee_821"><code class="code" id="uf5aee_822">should('contain', 'text')</code> - Contenu textuel</p></li><li class="list__item" id="uf5aee_811"><p id="uf5aee_823"><code class="code" id="uf5aee_824">should('have.value', 'value')</code> - Valeur d'un input</p></li><li class="list__item" id="uf5aee_812"><p id="uf5aee_825"><code class="code" id="uf5aee_826">should('have.class', 'active')</code> - Pr&eacute;sence d'une classe</p></li><li class="list__item" id="uf5aee_813"><p id="uf5aee_827"><code class="code" id="uf5aee_828">should('have.length', 5)</code> - Nombre d'&eacute;l&eacute;ments</p></li><li class="list__item" id="uf5aee_814"><p id="uf5aee_829"><code class="code" id="uf5aee_830">should('have.attr', 'href', '/link')</code> - Attributs</p></li></ul><p id="uf5aee_804">Exemple complet :</p><div class="code-block" data-lang="javascript">
+cy.get('[data-testid=&quot;submit&quot;]')
+  .should('be.visible')
+  .and('not.be.disabled')
+  .and('have.class', 'btn-primary');
+</div></section><section class="chapter"><h3 id="question-9-gestion-des-timeouts" data-toc="question-9-gestion-des-timeouts">Question 9 : Gestion des timeouts</h3><p id="uf5aee_831"><span class="control" id="uf5aee_839">Question</span>: Comment g&eacute;rer les timeouts dans Cypress ? Quand augmenter les timeouts ?</p><p id="uf5aee_832"><span class="control" id="uf5aee_840">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Cypress a plusieurs types de timeouts :</p><ul class="list _bullet" id="uf5aee_833"><li class="list__item" id="uf5aee_841"><p id="uf5aee_844"><code class="code" id="uf5aee_845">defaultCommandTimeout</code> (4s par d&eacute;faut) : Pour les commandes</p></li><li class="list__item" id="uf5aee_842"><p id="uf5aee_846"><code class="code" id="uf5aee_847">pageLoadTimeout</code> (60s par d&eacute;faut) : Pour le chargement des pages</p></li><li class="list__item" id="uf5aee_843"><p id="uf5aee_848"><code class="code" id="uf5aee_849">requestTimeout</code> (5s par d&eacute;faut) : Pour les requ&ecirc;tes HTTP</p></li></ul><p id="uf5aee_834">On peut augmenter les timeouts :</p><ol class="list _decimal" id="uf5aee_835" type="1"><li class="list__item" id="uf5aee_850"><p id="uf5aee_852">Globalement dans <code class="code" id="uf5aee_853">cypress.config.js</code></p></li><li class="list__item" id="uf5aee_851"><p id="uf5aee_854">Pour une commande sp&eacute;cifique : <code class="code" id="uf5aee_855">cy.get(..., { timeout: 10000 })</code></p></li></ol><p id="uf5aee_836">On augmente les timeouts quand :</p><ul class="list _bullet" id="uf5aee_837"><li class="list__item" id="uf5aee_856"><p id="uf5aee_859">L'application est lente en CI/CD</p></li><li class="list__item" id="uf5aee_857"><p id="uf5aee_860">On a des appels API longs</p></li><li class="list__item" id="uf5aee_858"><p id="uf5aee_861">On charge beaucoup de donn&eacute;es</p></li></ul><p id="uf5aee_838">Mais attention : des timeouts longs masquent souvent des probl&egrave;mes de performance. Il vaut mieux optimiser l'application que d'augmenter aveugl&eacute;ment les timeouts.</p></section><section class="chapter"><h3 id="question-10-cypress-vs-playwright" data-toc="question-10-cypress-vs-playwright">Question 10 : Cypress vs Playwright</h3><p id="uf5aee_862"><span class="control" id="uf5aee_869">Question</span>: Quelles sont les principales diff&eacute;rences entre Cypress et Playwright ? Dans quel contexte choisiriez-vous l'un ou l'autre ?</p><p id="uf5aee_863"><span class="control" id="uf5aee_870">R&eacute;ponse sugg&eacute;r&eacute;e</span>: <span class="control" id="uf5aee_871">Cypress</span>:</p><ul class="list _bullet" id="uf5aee_864"><li class="list__item" id="uf5aee_872"><p id="uf5aee_877">S'ex&eacute;cute dans le navigateur</p></li><li class="list__item" id="uf5aee_873"><p id="uf5aee_878">Excellente exp&eacute;rience d&eacute;veloppeur (Time Travel, d&eacute;bogage facile)</p></li><li class="list__item" id="uf5aee_874"><p id="uf5aee_879">Syntaxe simple et intuitive</p></li><li class="list__item" id="uf5aee_875"><p id="uf5aee_880">Limit&eacute; sur le multi-navigateurs (principalement Chrome)</p></li><li class="list__item" id="uf5aee_876"><p id="uf5aee_881">Meilleur pour d&eacute;buter</p></li></ul><p id="uf5aee_865"><span class="control" id="uf5aee_882">Playwright</span>:</p><ul class="list _bullet" id="uf5aee_866"><li class="list__item" id="uf5aee_883"><p id="uf5aee_888">S'ex&eacute;cute hors du navigateur</p></li><li class="list__item" id="uf5aee_884"><p id="uf5aee_889">Support natif multi-navigateurs (Chrome, Firefox, Safari)</p></li><li class="list__item" id="uf5aee_885"><p id="uf5aee_890">Parall&eacute;lisme gratuit et performant</p></li><li class="list__item" id="uf5aee_886"><p id="uf5aee_891">Support mobile natif</p></li><li class="list__item" id="uf5aee_887"><p id="uf5aee_892">async/await moderne mais courbe d'apprentissage plus raide</p></li></ul><p id="uf5aee_867"><span class="control" id="uf5aee_893">Choisir Cypress</span>: Projets web modernes, &eacute;quipe d&eacute;butante en tests E2E, focus sur Chrome/Edge.</p><p id="uf5aee_868"><span class="control" id="uf5aee_894">Choisir Playwright</span>: Besoin de tester sur Safari, tests sur vrais appareils mobiles, besoin de vitesse maximale avec parall&eacute;lisme.</p></section><section class="chapter"><h3 id="question-11-custom-commands" data-toc="question-11-custom-commands">Question 11 : Custom commands</h3><p id="uf5aee_895"><span class="control" id="uf5aee_900">Question</span>: Qu'est-ce qu'une custom command dans Cypress ? Donnez un exemple.</p><p id="uf5aee_896"><span class="control" id="uf5aee_901">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Une custom command est une fonction r&eacute;utilisable qu'on ajoute &agrave; Cypress pour simplifier les tests. On la d&eacute;clare dans <code class="code" id="uf5aee_902">cypress/support/commands.js</code> avec <code class="code" id="uf5aee_903">Cypress.Commands.add()</code>.</p><p id="uf5aee_897">Exemple :</p><div class="code-block" data-lang="javascript">
+Cypress.Commands.add('login', (email, password) =&gt; {
+  cy.visit('/login');
+  cy.get('[data-testid=&quot;email&quot;]').type(email);
+  cy.get('[data-testid=&quot;password&quot;]').type(password);
+  cy.get('[data-testid=&quot;submit&quot;]').click();
+});
+
+// Utilisation dans les tests
+cy.login('test@example.com', 'password');
+</div><p id="uf5aee_899">Avantages : DRY (Don't Repeat Yourself), code plus lisible, maintenance simplifi&eacute;e.</p></section><section class="chapter"><h3 id="question-12-tests-parall-les" data-toc="question-12-tests-parall-les">Question 12 : Tests parall&egrave;les</h3><p id="uf5aee_904"><span class="control" id="uf5aee_911">Question</span>: Comment fonctionne l'ex&eacute;cution parall&egrave;le des tests dans Cypress ? Quels sont les avantages ?</p><p id="uf5aee_905"><span class="control" id="uf5aee_912">R&eacute;ponse sugg&eacute;r&eacute;e</span>: L'ex&eacute;cution parall&egrave;le dans Cypress n&eacute;cessite :</p><ol class="list _decimal" id="uf5aee_906" type="1"><li class="list__item" id="uf5aee_913"><p id="uf5aee_916">Le Cypress Dashboard (service payant)</p></li><li class="list__item" id="uf5aee_914"><p id="uf5aee_917">Plusieurs runners (machines ou conteneurs)</p></li><li class="list__item" id="uf5aee_915"><p id="uf5aee_918">L'option <code class="code" id="uf5aee_919">--parallel</code> dans la commande</p></li></ol><p id="uf5aee_907">Fonctionnement : Le Dashboard r&eacute;partit intelligemment les tests entre les runners en fonction de la dur&eacute;e historique de chaque test, pour &eacute;quilibrer la charge.</p><p id="uf5aee_908">Avantages :</p><ul class="list _bullet" id="uf5aee_909"><li class="list__item" id="uf5aee_920"><p id="uf5aee_923">R&eacute;duction drastique du temps d'ex&eacute;cution (ex: 30 min &rarr; 10 min avec 3 runners)</p></li><li class="list__item" id="uf5aee_921"><p id="uf5aee_924">Feedback plus rapide en CI/CD</p></li><li class="list__item" id="uf5aee_922"><p id="uf5aee_925">D&eacute;tection plus rapide des bugs</p></li></ul><p id="uf5aee_910">Alternative : Playwright offre le parall&eacute;lisme gratuitement et nativement sans service externe.</p></section><section class="chapter"><h3 id="question-13-debugging" data-toc="question-13-debugging">Question 13 : Debugging</h3><p id="uf5aee_926"><span class="control" id="uf5aee_930">Question</span>: Quelles sont les techniques de d&eacute;bogage dans Cypress ?</p><p id="uf5aee_927"><span class="control" id="uf5aee_931">R&eacute;ponse sugg&eacute;r&eacute;e</span>: Techniques de d&eacute;bogage :</p><ol class="list _decimal" id="uf5aee_928" type="1"><li class="list__item" id="uf5aee_932"><p id="uf5aee_939"><span class="control" id="uf5aee_940">Time Travel</span>: Dans l'UI Cypress, on peut voir l'&eacute;tat de l'application &agrave; chaque &eacute;tape</p></li><li class="list__item" id="uf5aee_933"><p id="uf5aee_941"><span class="control" id="uf5aee_942">cy.pause()</span>: Met en pause l'ex&eacute;cution, permet de naviguer dans le temps</p></li><li class="list__item" id="uf5aee_934"><p id="uf5aee_943"><span class="control" id="uf5aee_944">cy.debug()</span>: Affiche les informations de d&eacute;bogage dans la console</p></li><li class="list__item" id="uf5aee_935"><p id="uf5aee_945"><span class="control" id="uf5aee_946">Screenshots et vid&eacute;os</span>: Automatiquement g&eacute;n&eacute;r&eacute;s en cas d'&eacute;chec</p></li><li class="list__item" id="uf5aee_936"><p id="uf5aee_947"><span class="control" id="uf5aee_948">Console logs</span>: <code class="code" id="uf5aee_949">cy.log('Message')</code> pour tracer l'ex&eacute;cution</p></li><li class="list__item" id="uf5aee_937"><p id="uf5aee_950"><span class="control" id="uf5aee_951">Breakpoints</span>: Utiliser <code class="code" id="uf5aee_952">debugger</code> dans le code de test</p></li><li class="list__item" id="uf5aee_938"><p id="uf5aee_953"><span class="control" id="uf5aee_955">.then() avec console.log</span>:</p><div class="code-block" data-lang="javascript">
+cy.get('[data-testid=&quot;element&quot;]').then($el =&gt; {
+  console.log($el); // Inspecte l'élément
+});
+</div></li></ol><p id="uf5aee_929">La force de Cypress est son interface visuelle qui permet de voir exactement ce qui s'est pass&eacute;.</p></section><section class="chapter"><h3 id="question-14-tests-de-responsive" data-toc="question-14-tests-de-responsive">Question 14 : Tests de responsive</h3><p id="uf5aee_956"><span class="control" id="uf5aee_962">Question</span>: Comment tester le responsive design dans Cypress ?</p><p id="uf5aee_957"><span class="control" id="uf5aee_963">R&eacute;ponse sugg&eacute;r&eacute;e</span>: On utilise <code class="code" id="uf5aee_964">cy.viewport()</code> pour changer la taille de la fen&ecirc;tre :</p><div class="code-block" data-lang="javascript">
+describe('Responsive Tests', () =&gt; {
+  const sizes = [
+    { device: 'mobile', width: 375, height: 667 },
+    { device: 'tablet', width: 768, height: 1024 },
+    { device: 'desktop', width: 1920, height: 1080 }
+  ];
+
+  sizes.forEach(({ device, width, height }) =&gt; {
+    it(`works on ${device}`, () =&gt; {
+      cy.viewport(width, height);
+      cy.visit('/');
+      // Tests spécifiques selon la taille
+    });
+  });
+});
+</div><p id="uf5aee_959">On peut aussi utiliser les presets Cypress :</p><div class="code-block" data-lang="javascript">
+cy.viewport('iphone-x');
+cy.viewport('ipad-2');
+</div><p id="uf5aee_961">On v&eacute;rifie que certains &eacute;l&eacute;ments sont visibles/cach&eacute;s selon la taille, que le menu burger appara&icirc;t sur mobile, etc.</p></section><section class="chapter"><h3 id="question-15-bonnes-pratiques" data-toc="question-15-bonnes-pratiques">Question 15 : Bonnes pratiques</h3><p id="uf5aee_965"><span class="control" id="uf5aee_968">Question</span>: Quelles sont les bonnes pratiques &agrave; suivre lors de l'&eacute;criture de tests E2E avec Cypress ?</p><p id="uf5aee_966"><span class="control" id="uf5aee_969">R&eacute;ponse sugg&eacute;r&eacute;e</span>:</p><ol class="list _decimal" id="uf5aee_967" type="1"><li class="list__item" id="uf5aee_970"><p id="uf5aee_982"><span class="control" id="uf5aee_983">S&eacute;lecteurs</span>: Utiliser <code class="code" id="uf5aee_984">data-testid</code>, pas de classes CSS</p></li><li class="list__item" id="uf5aee_971"><p id="uf5aee_985"><span class="control" id="uf5aee_986">Isolation</span>: Chaque test doit &ecirc;tre ind&eacute;pendant</p></li><li class="list__item" id="uf5aee_972"><p id="uf5aee_987"><span class="control" id="uf5aee_988">Donn&eacute;es</span>: Nettoyer/pr&eacute;parer les donn&eacute;es avant chaque test</p></li><li class="list__item" id="uf5aee_973"><p id="uf5aee_989"><span class="control" id="uf5aee_990">Attentes</span>: Ne pas utiliser <code class="code" id="uf5aee_991">cy.wait(1000)</code>, laisser Cypress attendre automatiquement</p></li><li class="list__item" id="uf5aee_974"><p id="uf5aee_992"><span class="control" id="uf5aee_993">Organisation</span>: Utiliser le Page Object Model pour la maintenabilit&eacute;</p></li><li class="list__item" id="uf5aee_975"><p id="uf5aee_994"><span class="control" id="uf5aee_995">Authentification</span>: Se connecter via API, pas via UI (sauf pour tester le login)</p></li><li class="list__item" id="uf5aee_976"><p id="uf5aee_996"><span class="control" id="uf5aee_997">Mocks</span>: Mocker les APIs externes pour des tests stables</p></li><li class="list__item" id="uf5aee_977"><p id="uf5aee_998"><span class="control" id="uf5aee_999">Focus</span>: Tester les parcours critiques, pas tout</p></li><li class="list__item" id="uf5aee_978"><p id="uf5aee_1000"><span class="control" id="uf5aee_1001">CI/CD</span>: Int&eacute;grer les tests d&egrave;s le d&eacute;but du projet</p></li><li class="list__item" id="uf5aee_979"><p id="uf5aee_1002"><span class="control" id="uf5aee_1003">Documentation</span>: Nommer clairement les tests (it('should allow user to checkout'))</p></li><li class="list__item" id="uf5aee_980"><p id="uf5aee_1004"><span class="control" id="uf5aee_1005">Parall&eacute;lisme</span>: Utiliser l'ex&eacute;cution parall&egrave;le pour gagner du temps</p></li><li class="list__item" id="uf5aee_981"><p id="uf5aee_1006"><span class="control" id="uf5aee_1007">Vid&eacute;os</span>: Les garder en cas d'&eacute;chec uniquement pour &eacute;conomiser l'espace</p></li></ol></section></section><div class="last-modified">06 février 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-02.html" class="navigation-links__next">Testing Avanc&eacute; avec BDD (Behat)</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>

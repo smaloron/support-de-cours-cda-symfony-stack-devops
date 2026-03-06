@@ -1,0 +1,1290 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-03-06T10:51:08.674305"><title>Profiling et Optimisation | Symfony Srack devops</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-pourquoi-le-profiling-est-il-essentiel","level":0,"title":"Introduction : Pourquoi le profiling est-il essentiel ?","anchor":"#introduction-pourquoi-le-profiling-est-il-essentiel"},{"id":"notions-abord-es-et-correspondance-reac","level":0,"title":"Notions abordées et correspondance REAC","anchor":"#notions-abord-es-et-correspondance-reac"},{"id":"7-1-introduction-au-profiling","level":0,"title":"7.1 Introduction au profiling","anchor":"#7-1-introduction-au-profiling"},{"id":"7-2-blackfire-profiling-de-production","level":0,"title":"7.2 Blackfire : profiling de production","anchor":"#7-2-blackfire-profiling-de-production"},{"id":"7-3-xdebug-profiling-en-d-veloppement","level":0,"title":"7.3 Xdebug : profiling en développement","anchor":"#7-3-xdebug-profiling-en-d-veloppement"},{"id":"7-4-symfony-debug-toolbar-et-profiler","level":0,"title":"7.4 Symfony Debug Toolbar et Profiler","anchor":"#7-4-symfony-debug-toolbar-et-profiler"},{"id":"7-5-optimisation-backend-symfony","level":0,"title":"7.5 Optimisation backend (Symfony)","anchor":"#7-5-optimisation-backend-symfony"},{"id":"7-6-profiling-frontend-react","level":0,"title":"7.6 Profiling frontend (React)","anchor":"#7-6-profiling-frontend-react"},{"id":"7-7-optimisation-frontend-avanc-e","level":0,"title":"7.7 Optimisation frontend avancée","anchor":"#7-7-optimisation-frontend-avanc-e"},{"id":"7-8-optimisation-de-la-base-de-donn-es","level":0,"title":"7.8 Optimisation de la base de données","anchor":"#7-8-optimisation-de-la-base-de-donn-es"},{"id":"7-9-monitoring-continu-des-performances","level":0,"title":"7.9 Monitoring continu des performances","anchor":"#7-9-monitoring-continu-des-performances"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"questions-techniques-pour-l-examen-cda","level":0,"title":"Questions techniques pour l\u0027examen CDA","anchor":"#questions-techniques-pour-l-examen-cda"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Profiling et Optimisation | Symfony Srack devops"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="Symfony Srack devops Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-07.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Profiling et Optimisation | Symfony Srack devops"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-07.html#webpage",
+    "url": "writerside-documentation/module-07.html",
+    "name": "Profiling et Optimisation | Symfony Srack devops",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "Symfony Srack devops Help"
+}</script><!-- End Schema.org --></head><body data-id="module-07" data-main-title="Profiling et Optimisation" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>Symfony Srack devops  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-07" id="module-07.md">Profiling et Optimisation</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="uf94bk_17">&Agrave; l'issue de ce module, vous serez capables de :</p><ul class="list _bullet" id="uf94bk_18"><li class="list__item" id="uf94bk_19"><p id="uf94bk_27">Comprendre les principes du profiling et identifier les goulots d'&eacute;tranglement dans une application</p></li><li class="list__item" id="uf94bk_20"><p id="uf94bk_28">Utiliser Blackfire pour analyser les performances en production</p></li><li class="list__item" id="uf94bk_21"><p id="uf94bk_29">Configurer et utiliser Xdebug pour le profiling en d&eacute;veloppement</p></li><li class="list__item" id="uf94bk_22"><p id="uf94bk_30">Exploiter le Symfony Profiler pour diagnostiquer les probl&egrave;mes de performance</p></li><li class="list__item" id="uf94bk_23"><p id="uf94bk_31">Optimiser le code backend (Symfony) et les requ&ecirc;tes base de donn&eacute;es</p></li><li class="list__item" id="uf94bk_24"><p id="uf94bk_32">Profiler et optimiser une application React</p></li><li class="list__item" id="uf94bk_25"><p id="uf94bk_33">Mettre en place un monitoring continu des performances</p></li><li class="list__item" id="uf94bk_26"><p id="uf94bk_34">Appliquer les bonnes pratiques d'optimisation web</p></li></ul></section><section class="chapter"><h2 id="introduction-pourquoi-le-profiling-est-il-essentiel" data-toc="introduction-pourquoi-le-profiling-est-il-essentiel">Introduction : Pourquoi le profiling est-il essentiel ?</h2><p id="uf94bk_35">Imaginez que vous construisez une voiture de course. Vous pourriez vous contenter de la faire rouler et esp&eacute;rer qu'elle soit rapide. Mais un vrai ing&eacute;nieur va installer des capteurs partout : sur le moteur, les freins, les pneus, la transmission. Il va mesurer, analyser, comprendre o&ugrave; l'&eacute;nergie est gaspill&eacute;e, o&ugrave; les frottements ralentissent la voiture. C'est exactement ce qu'est le profiling pour votre application web.</p><p id="uf94bk_36">Le profiling, c'est l'art de mesurer les performances de votre application pour comprendre <span class="control" id="uf94bk_40">o&ugrave;</span> elle perd du temps et <span class="control" id="uf94bk_41">pourquoi</span>. Sans profiling, vous optimisez &agrave; l'aveugle. Avec le profiling, vous prenez des d&eacute;cisions bas&eacute;es sur des donn&eacute;es r&eacute;elles.</p><aside class="prompt" data-type="tip" data-title="" id="uf94bk_37"><p id="uf94bk_42"><span class="control" id="uf94bk_43">Pensez-y comme un diagnostic m&eacute;dical</span>: avant de prescrire un traitement, un m&eacute;decin fait des examens. Avant d'optimiser, vous devez profiler.</p></aside><p id="uf94bk_38">Dans le monde professionnel, les performances sont critiques :</p><ul class="list _bullet" id="uf94bk_39"><li class="list__item" id="uf94bk_44"><p id="uf94bk_48"><span class="control" id="uf94bk_49">L'exp&eacute;rience utilisateur</span>: Chaque seconde de chargement suppl&eacute;mentaire fait fuir des utilisateurs</p></li><li class="list__item" id="uf94bk_45"><p id="uf94bk_50"><span class="control" id="uf94bk_51">Le r&eacute;f&eacute;rencement</span>: Google p&eacute;nalise les sites lents</p></li><li class="list__item" id="uf94bk_46"><p id="uf94bk_52"><span class="control" id="uf94bk_53">Les co&ucirc;ts</span>: Une application inefficace consomme plus de ressources serveur</p></li><li class="list__item" id="uf94bk_47"><p id="uf94bk_54"><span class="control" id="uf94bk_55">La scalabilit&eacute;</span>: Une application mal optimis&eacute;e ne supportera pas la mont&eacute;e en charge</p></li></ul></section><section class="chapter"><h2 id="notions-abord-es-et-correspondance-reac" data-toc="notions-abord-es-et-correspondance-reac">Notions abord&eacute;es et correspondance REAC</h2><p id="uf94bk_56">Ce module couvre les comp&eacute;tences suivantes du r&eacute;f&eacute;rentiel CDA :</p><div class="table-wrapper"><table class="wide" id="uf94bk_57"><thead><tr class="ijRowHead" id="uf94bk_59"><th id="uf94bk_66"><p>Notion</p></th><th id="uf94bk_67"><p>Comp&eacute;tence REAC</p></th><th id="uf94bk_68"><p>Niveau</p></th></tr></thead><tbody><tr id="uf94bk_60"><td id="uf94bk_69"><p>Profiling et analyse de performance</p></td><td id="uf94bk_70"><p>Optimiser les performances d'une application</p></td><td id="uf94bk_71"><p>Ma&icirc;trise</p></td></tr><tr id="uf94bk_61"><td id="uf94bk_72"><p>Outils de profiling (Blackfire, Xdebug)</p></td><td id="uf94bk_73"><p>Utiliser des outils de d&eacute;veloppement</p></td><td id="uf94bk_74"><p>Ma&icirc;trise</p></td></tr><tr id="uf94bk_62"><td id="uf94bk_75"><p>Optimisation backend Symfony</p></td><td id="uf94bk_76"><p>D&eacute;velopper des composants d'acc&egrave;s aux donn&eacute;es</p></td><td id="uf94bk_77"><p>Ma&icirc;trise</p></td></tr><tr id="uf94bk_63"><td id="uf94bk_78"><p>Optimisation frontend React</p></td><td id="uf94bk_79"><p>D&eacute;velopper une interface utilisateur</p></td><td id="uf94bk_80"><p>Ma&icirc;trise</p></td></tr><tr id="uf94bk_64"><td id="uf94bk_81"><p>Optimisation base de donn&eacute;es</p></td><td id="uf94bk_82"><p>Optimiser les acc&egrave;s aux donn&eacute;es</p></td><td id="uf94bk_83"><p>Ma&icirc;trise</p></td></tr><tr id="uf94bk_65"><td id="uf94bk_84"><p>Monitoring et observabilit&eacute;</p></td><td id="uf94bk_85"><p>Assurer le suivi de production</p></td><td id="uf94bk_86"><p>Pratique</p></td></tr></tbody></table></div></section><section class="chapter"><h2 id="7-1-introduction-au-profiling" data-toc="7-1-introduction-au-profiling">7.1 Introduction au profiling</h2><section class="chapter"><h3 id="qu-est-ce-que-le-profiling" data-toc="qu-est-ce-que-le-profiling">Qu'est-ce que le profiling ?</h3><p id="uf94bk_92">Imaginez que vous cherchez &agrave; &eacute;conomiser de l'&eacute;lectricit&eacute; chez vous. Vous pourriez deviner que c'est le chauffage, ou peut-&ecirc;tre le frigo. Mais sans un wattm&egrave;tre pour mesurer la consommation de chaque appareil, vous ne saurez jamais vraiment. Le profiling, c'est votre wattm&egrave;tre pour le code.</p><p id="uf94bk_93"><span class="control" id="uf94bk_95">Le profiling</span> est le processus de mesure des performances d'une application pendant son ex&eacute;cution. Il permet de r&eacute;pondre &agrave; des questions cruciales :</p><ul class="list _bullet" id="uf94bk_94"><li class="list__item" id="uf94bk_96"><p id="uf94bk_100">Quelles fonctions consomment le plus de temps CPU ?</p></li><li class="list__item" id="uf94bk_97"><p id="uf94bk_101">Quelles requ&ecirc;tes SQL sont les plus lentes ?</p></li><li class="list__item" id="uf94bk_98"><p id="uf94bk_102">O&ugrave; la m&eacute;moire est-elle allou&eacute;e et lib&eacute;r&eacute;e ?</p></li><li class="list__item" id="uf94bk_99"><p id="uf94bk_103">Quels sont les goulots d'&eacute;tranglement ?</p></li></ul></section><section class="chapter"><h3 id="m-triques-cl-s-surveiller" data-toc="m-triques-cl-s-surveiller">M&eacute;triques cl&eacute;s &agrave; surveiller</h3><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="250px" preserveAspectRatio="none" style="width:705px;height:250px;background:#FFFFFF;" version="1.1" viewBox="0 0 705 250" width="705px" zoomAndPan="magnify"><defs/><g><!--cluster M?triques de Performance--><g id="cluster_M&#233;triques de Performance"><path d="M33,71.62 L223,71.62 A3.75,3.75 0 0 1 225.5,74.12 L232.5,94.1083 L696,94.1083 A2.5,2.5 0 0 1 698.5,96.6083 L698.5,156.61 A2.5,2.5 0 0 1 696,159.11 L33,159.11 A2.5,2.5 0 0 1 30.5,156.61 L30.5,74.12 A2.5,2.5 0 0 1 33,71.62 " fill="none" style="stroke:#000000;stroke-width:1.5;"/><line style="stroke:#000000;stroke-width:1.5;" x1="30.5" x2="232.5" y1="94.1083" y2="94.1083"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="189" x="34.5" y="87.1552">M&#233;triques de Performance</text></g><!--entity cpu--><g id="elem_cpu"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="98" x="46.5" y="106.62"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="56.5" y="130.1552">Temps CPU</text></g><!--entity mem--><g id="elem_mem"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="80" x="179.5" y="106.62"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="60" x="189.5" y="130.1552">M&#233;moire</text></g><!--entity io--><g id="elem_io"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="93" x="295" y="106.62"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="73" x="305" y="130.1552">I/O Disque</text></g><!--entity db--><g id="elem_db"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="105" x="423" y="106.62"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="85" x="433" y="130.1552">Requ&#234;tes DB</text></g><!--entity net--><g id="elem_net"><rect fill="#F1F1F1" height="36.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="119" x="563" y="106.62"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="99" x="573" y="130.1552">Temps R&#233;seau</text></g><g id="elem_GMN8"><path d="M6,203.11 L6,243.7311 A0,0 0 0 0 6,243.7311 L185,243.7311 A0,0 0 0 0 185,243.7311 L185,213.11 L175,203.11 L99.5,203.11 L95.5,143.57 L91.5,203.11 L6,203.11 A0,0 0 0 0 6,203.11 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M175,203.11 L175,213.11 L185,213.11 L175,203.11 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="158" x="12" y="220.6784">Temps processeur utilis&#233;</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="101" x="12" y="235.9889">par l'application</text></g><g id="elem_GMN11"><path d="M12.5,6 L12.5,46.6211 L212.5,46.6211 L212.5,16 L202.5,6 L12.5,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M202.5,6 L202.5,16 L212.5,16 L202.5,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="143" x="18.5" y="23.5684">RAM allou&#233;e et utilis&#233;e</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="179" x="18.5" y="38.8789">D&#233;tection de fuites m&#233;moire</text></g><g id="elem_GMN14"><path d="M248,6 L248,46.6211 A0,0 0 0 0 248,46.6211 L337.5,46.6211 L341.5,106.3 L345.5,46.6211 L435,46.6211 A0,0 0 0 0 435,46.6211 L435,16 L425,6 L248,6 A0,0 0 0 0 248,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M425,6 L425,16 L435,16 L425,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="166" x="254" y="23.5684">Lectures/&#233;critures fichiers</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="77" x="254" y="38.8789">Acc&#232;s cache</text></g><g id="elem_GMN17"><path d="M470.5,6 L470.5,46.6211 A0,0 0 0 0 470.5,46.6211 L551.26,46.6211 L493.69,106.3 L559.26,46.6211 L680.5,46.6211 A0,0 0 0 0 680.5,46.6211 L680.5,16 L670.5,6 L470.5,6 A0,0 0 0 0 470.5,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M670.5,6 L670.5,16 L680.5,16 L670.5,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="189" x="476.5" y="23.5684">Nombre et dur&#233;e des requ&#234;tes</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="90" x="476.5" y="38.8789">Probl&#232;me N+1</text></g><g id="elem_GMN20"><path d="M549.5,203.11 L549.5,243.7311 A0,0 0 0 0 549.5,243.7311 L695.5,243.7311 A0,0 0 0 0 695.5,243.7311 L695.5,213.11 L685.5,203.11 L626.5,203.11 L622.5,143.57 L618.5,203.11 L549.5,203.11 A0,0 0 0 0 549.5,203.11 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M685.5,203.11 L685.5,213.11 L695.5,213.11 L685.5,203.11 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="125" x="555.5" y="220.6784">Appels API externes</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="93" x="555.5" y="235.9889">Latence r&#233;seau</text></g><!--link GMN11 to mem--><g id="link_GMN11_mem"><path d="M140.86,47.08 C147.79,52.24 155.06,57.96 161.5,63.62 C176.77,77.04 192.68,93.8 203.97,106.23 " fill="none" id="GMN11-mem" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[TP71IWCn48Rl-nI37Znu41-XjWY2rgNgIJnaixCrDCcaamGKyNrSNsDVp4bQAmZTK_XdycNcsxWnFYXM3ZIvG1vzUaZl5e5H9-NN5fjuQEcKtgoPik_dP8dXzBf-JHEaeDO89tVJcDXiCqRe4LhaWTWfh_44FXg0vqTq8SAyVNe15K67N4AvvCWmrioXAzdDnJqiJ1HIJGsLS8NRF7qdWI-kQjntVz3LD4PKkUOUK_FPD9uIGaSfaGCQzi_jkWEJnXWnC-Hah8dJA3LP4-oP2i4QhP8Xtw3leM3si4IXa7P3hcPteAobF8q8c0uWbDf2H8X1GHGHGpPbQhTVz0YrBdahjp9Zl9X6pQOUOJ3wrI17AS-qdhx4dDAlnp1Lof9SntMgFdEPhnSE__gJXfQfizENGrYUN_ud_Jah9kNL4D16cBKtW6y9sLV4hKeelnPuP_u0-G40]--></g></svg></div></section><section class="chapter"><h3 id="profiling-vs-debugging" data-toc="profiling-vs-debugging">Profiling vs Debugging</h3><aside class="prompt" data-type="tip" data-title="" id="uf94bk_105"><p id="uf94bk_107"><span class="control" id="uf94bk_108">L'analogie du d&eacute;tective</span>: Le debugging, c'est chercher un coupable sp&eacute;cifique (un bug). Le profiling, c'est faire une enqu&ecirc;te compl&egrave;te pour comprendre le comportement g&eacute;n&eacute;ral du syst&egrave;me.</p></aside><div class="table-wrapper"><table class="wide" id="uf94bk_106"><thead><tr class="ijRowHead" id="uf94bk_109"><th id="uf94bk_114"><p>Profiling</p></th><th id="uf94bk_115"><p>Debugging</p></th></tr></thead><tbody><tr id="uf94bk_110"><td id="uf94bk_116"><p>Mesure les performances globales</p></td><td id="uf94bk_117"><p>Recherche un bug sp&eacute;cifique</p></td></tr><tr id="uf94bk_111"><td id="uf94bk_118"><p>Fonctionne sur du code qui &quot;marche&quot;</p></td><td id="uf94bk_119"><p>Fonctionne sur du code qui &quot;plante&quot;</p></td></tr><tr id="uf94bk_112"><td id="uf94bk_120"><p>Analyse quantitative</p></td><td id="uf94bk_121"><p>Analyse qualitative</p></td></tr><tr id="uf94bk_113"><td id="uf94bk_122"><p>Vue d'ensemble</p></td><td id="uf94bk_123"><p>Vue cibl&eacute;e</p></td></tr></tbody></table></div></section><section class="chapter"><h3 id="m-thodologie-de-profiling" data-toc="m-thodologie-de-profiling">M&eacute;thodologie de profiling</h3><p id="uf94bk_124">Suivez toujours cette approche en 5 &eacute;tapes :</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 365.40625 1024.015625" height="1024.015625" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="365.40625" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M227.406,86L227.406,90.167C227.406,94.333,227.406,102.667,227.406,108.917C227.406,115.167,227.406,119.333,227.406,122.833C227.406,126.333,227.406,129.167,227.406,130.583L227.406,132"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M172.924,214L167.104,218.167C161.283,222.333,149.641,230.667,143.821,236.917C138,243.167,138,247.333,138,250.833C138,254.333,138,257.167,138,258.583L138,260"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M138,342L138,346.167C138,350.333,138,358.667,138,364.917C138,371.167,138,375.333,138,378.833C138,382.333,138,385.167,138,386.583L138,388"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M138,470L138,474.167C138,478.333,138,486.667,138,492.917C138,499.167,138,503.333,138,506.833C138,510.333,138,513.167,138,514.583L138,516"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_4" d="M138,598L138,602.167C138,606.333,138,614.667,141.678,624.773C145.356,634.879,152.712,646.757,159.716,658.069C166.721,669.381,173.375,680.126,176.702,685.498L180.029,690.871"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_B_5" d="M273.678,694.271L280.867,682.393C288.056,670.514,302.434,646.757,309.623,624.212C316.813,601.667,316.813,580.333,316.813,559C316.813,537.667,316.813,516.333,316.813,495C316.813,473.667,316.813,452.333,316.813,431C316.813,409.667,316.813,388.333,316.813,367C316.813,345.667,316.813,324.333,316.813,303C316.813,281.667,316.813,260.333,313.902,247.583C310.992,234.833,305.171,230.667,299.892,226.888C294.614,223.109,289.877,219.719,287.509,218.024L285.141,216.328"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_G_6" d="M227.906,888.516L227.823,894.599C227.74,900.682,227.573,912.849,227.49,922.016C227.406,931.182,227.406,937.349,227.406,942.849C227.406,948.349,227.406,953.182,227.406,955.599L227.406,958.016"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(316.8125, 431)" class="edgeLabel"><g transform="translate(-13.8125, -12)" class="label"><foreignObject height="24" width="27.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non</p></span></div></foreignObject></g></g><g transform="translate(227.40625, 925.015625)" class="edgeLabel"><g transform="translate(-12.0859375, -12)" class="label"><foreignObject height="24" width="24.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Oui</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(227.40625, 47)" id="flowchart-A-14563" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#e1f5ff !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Unsupported markdown: list</span></div></foreignObject></g></g><g transform="translate(227.40625, 175)" id="flowchart-B-14564" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#fff4e1 !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Unsupported markdown: list</span></div></foreignObject></g></g><g transform="translate(138, 303)" id="flowchart-C-14566" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#ffe1f0 !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Unsupported markdown: list</span></div></foreignObject></g></g><g transform="translate(138, 431)" id="flowchart-D-14568" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#e1ffe7 !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Unsupported markdown: list</span></div></foreignObject></g></g><g transform="translate(138, 559)" id="flowchart-E-14570" class="node default"><rect height="78" width="260" y="-39" x="-130" data-et="node" data-id="abc" style="fill:#e1f5ff !important" class="basic label-container"></rect><g transform="translate(-100, -24)" style="" class="label"><rect></rect><foreignObject height="48" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Unsupported markdown: list</span></div></foreignObject></g></g><g transform="translate(227.40625, 768.0078125)" id="flowchart-F-14572" class="node default"><polygon transform="translate(-120.0078125,120.0078125)" class="label-container" points="120.0078125,0 240.015625,-120.0078125 120.0078125,-240.015625 0,-120.0078125"></polygon><g transform="translate(-93.0078125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="186.015625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Performance acceptable ?</p></span></div></foreignObject></g></g><g transform="translate(227.40625, 989.015625)" id="flowchart-G-14576" class="node default"><rect height="54" width="117.734375" y="-27" x="-58.8671875" data-et="node" data-id="abc" style="fill:#90EE90 !important" class="basic label-container"></rect><g transform="translate(-28.8671875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="57.734375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Terminé</p></span></div></foreignObject></g></g></g></g></g></svg><aside class="prompt" data-type="tip" data-title="" id="uf94bk_126"><p id="uf94bk_127"><span class="control" id="uf94bk_128">R&egrave;gle d'or</span>: Ne jamais optimiser sans mesurer avant et apr&egrave;s. L'optimisation pr&eacute;matur&eacute;e est la racine de tous les maux.</p></aside></section><section class="chapter"><h3 id="quand-profiler" data-toc="quand-profiler">Quand profiler ?</h3><p id="uf94bk_129"><span class="control" id="uf94bk_132">Signes qu'il est temps de profiler :</span></p><ul class="list _bullet" id="uf94bk_130"><li class="list__item" id="uf94bk_133"><p id="uf94bk_139">Les utilisateurs se plaignent de lenteurs</p></li><li class="list__item" id="uf94bk_134"><p id="uf94bk_140">Les temps de r&eacute;ponse d&eacute;passent 500ms</p></li><li class="list__item" id="uf94bk_135"><p id="uf94bk_141">Le serveur utilise 100% CPU sans raison apparente</p></li><li class="list__item" id="uf94bk_136"><p id="uf94bk_142">La m&eacute;moire augmente continuellement (fuite m&eacute;moire)</p></li><li class="list__item" id="uf94bk_137"><p id="uf94bk_143">Avant une mise en production majeure</p></li><li class="list__item" id="uf94bk_138"><p id="uf94bk_144">R&eacute;guli&egrave;rement, dans le cadre du monitoring continu</p></li></ul></section></section><section class="chapter"><h2 id="7-2-blackfire-profiling-de-production" data-toc="7-2-blackfire-profiling-de-production">7.2 Blackfire : profiling de production</h2><section class="chapter"><h3 id="qu-est-ce-que-blackfire" data-toc="qu-est-ce-que-blackfire">Qu'est-ce que Blackfire ?</h3><p id="uf94bk_151">Imaginez un expert m&eacute;dical qui peut faire un scanner complet de votre application <span class="control" id="uf94bk_153">en production</span>, sans la ralentir pour les autres utilisateurs, et qui vous donne un rapport d&eacute;taill&eacute; avec des recommandations. C'est Blackfire.</p><p id="uf94bk_152">Blackfire est un outil de profiling <span class="control" id="uf94bk_154">safe en production</span> d&eacute;velopp&eacute; par SensioLabs (cr&eacute;ateurs de Symfony). Contrairement &agrave; Xdebug qui ralentit &eacute;norm&eacute;ment l'application, Blackfire n'a qu'un impact minime.</p></section><section class="chapter"><h3 id="installation-et-configuration" data-toc="installation-et-configuration">Installation et configuration</h3><section class="chapter"><h4 id="tape-1-installation-de-l-extension-php" data-toc="tape-1-installation-de-l-extension-php">&Eacute;tape 1 : Installation de l'extension PHP</h4><div class="code-block" data-lang="bash">
+# Installation de l'extension Blackfire PHP
+# (nécessite un compte sur blackfire.io)
+wget -O - https://packages.blackfire.io/gpg.key | \
+    sudo apt-key add -
+    
+echo &quot;deb http://packages.blackfire.io/debian any main&quot; | \
+    sudo tee /etc/apt/sources.list.d/blackfire.list
+
+sudo apt-get update
+sudo apt-get install blackfire-agent blackfire-php
+</div></section><section class="chapter"><h4 id="tape-2-configuration" data-toc="tape-2-configuration">&Eacute;tape 2 : Configuration</h4><div class="code-block" data-lang="ini">
+; php.ini - Configuration Blackfire
+; L'extension est activée mais n'impacte pas les performances
+; jusqu'à ce qu'un profil soit demandé
+
+extension=blackfire.so
+blackfire.agent_socket = tcp://127.0.0.1:8307
+</div></section><section class="chapter"><h4 id="tape-3-configuration-de-l-agent" data-toc="tape-3-configuration-de-l-agent">&Eacute;tape 3 : Configuration de l'agent</h4><div class="code-block" data-lang="yaml">
+# /etc/blackfire/agent - Fichiers de configuration
+# Remplacer avec vos credentials Blackfire
+
+server-id: votre-server-id
+server-token: votre-server-token
+log-level: 1
+</div><aside class="prompt" data-type="tip" data-title="" id="uf94bk_161"><p id="uf94bk_162"><span class="control" id="uf94bk_163">Note importante</span>: Blackfire fonctionne avec un mod&egrave;le freemium. Le plan gratuit permet 25 profils par mois, suffisant pour d&eacute;buter.</p></aside></section></section><section class="chapter"><h3 id="cr-er-votre-premier-profil" data-toc="cr-er-votre-premier-profil">Cr&eacute;er votre premier profil</h3><section class="chapter"><h4 id="depuis-le-navigateur-avec-l-extension" data-toc="depuis-le-navigateur-avec-l-extension">Depuis le navigateur avec l'extension</h4><div class="code-block" data-lang="bash">
+# 1. Installer l'extension Chrome/Firefox Blackfire
+# 2. Cliquer sur l'icône Blackfire dans la barre d'outils
+# 3. Naviguer sur la page à profiler
+# 4. Le profil s'ouvre automatiquement
+</div></section><section class="chapter"><h4 id="depuis-la-ligne-de-commande" data-toc="depuis-la-ligne-de-commande">Depuis la ligne de commande</h4><div class="code-block" data-lang="bash">
+# Profiler une requête HTTP
+blackfire curl https://votre-app.com/page-lente
+
+# Profiler un script PHP
+blackfire run php bin/console app:import-data
+
+# Comparer deux profils
+blackfire curl https://votre-app.com/api/users &gt; profile1.json
+# ... faire des modifications ...
+blackfire curl https://votre-app.com/api/users &gt; profile2.json
+blackfire compare profile1.json profile2.json
+</div></section></section><section class="chapter"><h3 id="lecture-d-un-flamegraph" data-toc="lecture-d-un-flamegraph">Lecture d'un flamegraph</h3><p id="uf94bk_168">Le flamegraph est LA visualisation cl&eacute; de Blackfire. Imaginez-le comme une carte thermique de votre code.</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="360px" preserveAspectRatio="none" style="width:776px;height:360px;background:#FFFFFF;" version="1.1" viewBox="0 0 776 360" width="776px" zoomAndPan="magnify"><defs/><g><!--cluster kernel--><g id="cluster_kernel"><rect fill="none" height="269.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="763" x="7" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="166" x="305.5" y="22.5352">kernel.request (100ms)</text></g><!--cluster controller--><g id="cluster_controller"><rect fill="#FF6B6B" height="202.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="362" x="31" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="37" x="193.5" y="65.5352">&#171;hot&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="128" x="148" y="82.0234">Controller (60ms)</text></g><!--cluster repo--><g id="cluster_repo"><rect fill="#FF6B6B" height="119.98" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="184" x="55" y="109"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="37" x="128.5" y="124.5352">&#171;hot&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="168" x="63" y="141.0234">Repository::find (40ms)</text></g><!--entity firewall--><g id="elem_firewall"><rect fill="#FFA500" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="125" x="411.5" y="160"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="52" x="448" y="183.5352">&#171;warm&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="105" x="421.5" y="200.0234">Firewall (30ms)</text></g><!--entity response--><g id="elem_response"><rect fill="#4ECDC4" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="182" x="572" y="160"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="43" x="641.5" y="183.5352">&#171;cool&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="162" x="582" y="200.0234">kernel.response (10ms)</text></g><!--entity render--><g id="elem_render"><rect fill="#FFA500" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="121" x="255.5" y="160"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="52" x="290" y="183.5352">&#171;warm&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="101" x="265.5" y="200.0234">Render (20ms)</text></g><!--entity sql--><g id="elem_sql"><rect fill="#FF6B6B" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="143" x="73.5" y="160"/><text fill="#000000" font-family="sans-serif" font-size="14" font-style="italic" lengthAdjust="spacing" textLength="37" x="126.5" y="183.5352">&#171;hot&#187;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="123" x="83.5" y="200.0234">Query SQL (35ms)</text></g><g id="elem_GMN9"><path d="M59,292.98 L59,353.6226 A0,0 0 0 0 59,353.6226 L231,353.6226 A0,0 0 0 0 231,353.6226 L231,302.98 L221,292.98 L149,292.98 L145,213.16 L141,292.98 L59,292.98 A0,0 0 0 0 59,292.98 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M221,292.98 L221,302.98 L231,302.98 L221,292.98 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="118" x="65" y="310.5484">HOTSPOT d&#233;tect&#233; !</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="151" x="65" y="325.8589">35ms sur 100ms totaux</text><text fill="#000000" font-family="sans-serif" font-size="17" font-weight="bold" lengthAdjust="spacing" textLength="123" x="65" y="345.0366">35% du temps</text></g><!--SRC=[RP7TJi9048Nl-nGZngJUcAgb5mH9fDfuOO88Bx2s0pPiTyhiDaWC3yHpy69kVmHIkfTxpZTpPaQlKfKB5XamnaQefKJuTS2-iOXNIwP29I59uk7mcyne1DTH58o3SRTb8pYhFSzzp-lsn4IozFYluKleEpl7ENNkhP0LoZl6TO7QW7llUPc-xO7GK4jDk3CaIXatGafm7sllCOQ55etOXa9IXabAP723VwmUq5BnIQtRjUXFp4cdXdWx62nIbO3hNzHWwpcZMnMc1V8MPjDtcxhVHlLQ7hbTTt-LbCaVBWVcId9EQDToTKvAOxdTXczkKl6rMDv5aK7u8cCe0reqiTucyzd7P0x9OMziwSCUhknlEGJeWg4w61WoelYn_qzMkO6a08DPhXqR3iggVm00]--></g></svg></div><p id="uf94bk_170"><span class="control" id="uf94bk_172">Comment lire un flamegraph :</span></p><ol class="list _decimal" id="uf94bk_171" type="1"><li class="list__item" id="uf94bk_173"><p id="uf94bk_177"><span class="control" id="uf94bk_178">Largeur</span> = temps pass&eacute; (plus large = plus lent)</p></li><li class="list__item" id="uf94bk_174"><p id="uf94bk_179"><span class="control" id="uf94bk_180">Hauteur</span> = profondeur de la stack (appels imbriqu&eacute;s)</p></li><li class="list__item" id="uf94bk_175"><p id="uf94bk_181"><span class="control" id="uf94bk_182">Couleur</span> = intensit&eacute; (rouge = hotspot)</p></li><li class="list__item" id="uf94bk_176"><p id="uf94bk_183"><span class="control" id="uf94bk_184">Ordre</span> = pas important (alphab&eacute;tique)</p></li></ol></section><section class="chapter"><h3 id="exemple-concret-optimiser-un-endpoint-api" data-toc="exemple-concret-optimiser-un-endpoint-api">Exemple concret : optimiser un endpoint API</h3><p id="uf94bk_185">Imaginons un endpoint <code class="code" id="uf94bk_190">/api/products</code> qui liste les produits. Voici l'histoire d'une optimisation guid&eacute;e par Blackfire.</p><section class="chapter"><h4 id="situation-initiale" data-toc="situation-initiale">Situation initiale</h4><div class="code-block" data-lang="php">
+// src/Controller/ProductController.php
+
+namespace App\Controller;
+
+use App\Repository\ProductRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\Routing\Annotation\Route;
+
+class ProductController extends AbstractController
+{
+    #[Route('/api/products', methods: ['GET'])]
+    public function list(ProductRepository $productRepository): JsonResponse
+    {
+        // Récupération de tous les produits
+        $products = $productRepository-&gt;findAll();
+        
+        $data = [];
+        foreach ($products as $product) {
+            $data[] = [
+                'id' =&gt; $product-&gt;getId(),
+                'name' =&gt; $product-&gt;getName(),
+                'price' =&gt; $product-&gt;getPrice(),
+                // PROBLÈME : Lazy loading ici !
+                'category' =&gt; $product-&gt;getCategory()-&gt;getName(),
+                // PROBLÈME : Requête par produit !
+                'reviews_count' =&gt; count($product-&gt;getReviews()),
+            ];
+        }
+        
+        return $this-&gt;json($data);
+    }
+}
+</div></section><section class="chapter"><h4 id="analyse-blackfire-premier-profil" data-toc="analyse-blackfire-premier-profil">Analyse Blackfire : Premier profil</h4><p id="uf94bk_192"><span class="control" id="uf94bk_196">R&eacute;sultats :</span></p><ul class="list _bullet" id="uf94bk_193"><li class="list__item" id="uf94bk_197"><p id="uf94bk_200">Temps total : <span class="control" id="uf94bk_201">2.5 secondes</span> pour 100 produits</p></li><li class="list__item" id="uf94bk_198"><p id="uf94bk_202">203 requ&ecirc;tes SQL (Probl&egrave;me N+1 !)</p></li><li class="list__item" id="uf94bk_199"><p id="uf94bk_203">80% du temps pass&eacute; dans les requ&ecirc;tes SQL</p></li></ul><div class="code-block" data-lang="none">
+# Timeline Blackfire simplifié
+├── Controller::list (2500ms)
+    ├── ProductRepository::findAll (50ms, 1 requête)
+    └── foreach loop (2450ms)
+        ├── Product::getCategory (1200ms, 100 requêtes) ← HOTSPOT
+        └── Product::getReviews (1250ms, 100 requêtes) ← HOTSPOT
+</div><aside class="prompt" data-type="tip" data-title="" id="uf94bk_195"><p id="uf94bk_204"><span class="control" id="uf94bk_205">L'analogie du supermarch&eacute;</span>: Vous avez une liste de courses, mais au lieu de tout prendre d'un coup, vous retournez au magasin pour chaque article. C'est exactement le probl&egrave;me N+1.</p></aside></section><section class="chapter"><h4 id="solution-eager-loading" data-toc="solution-eager-loading">Solution : Eager Loading</h4><div class="code-block" data-lang="php">
+// src/Repository/ProductRepository.php
+
+namespace App\Repository;
+
+use App\Entity\Product;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+
+class ProductRepository extends ServiceEntityRepository
+{
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, Product::class);
+    }
+    
+    /**
+     * Récupère tous les produits avec leurs relations
+     * en une seule requête optimisée
+     */
+    public function findAllWithRelations(): array
+    {
+        return $this-&gt;createQueryBuilder('p')
+            // JOIN pour charger la catégorie immédiatement
+            -&gt;leftJoin('p.category', 'c')
+            -&gt;addSelect('c')
+            // JOIN pour charger les avis immédiatement
+            -&gt;leftJoin('p.reviews', 'r')
+            -&gt;addSelect('r')
+            // Optimisation : grouper pour éviter les doublons
+            -&gt;groupBy('p.id')
+            -&gt;getQuery()
+            -&gt;getResult();
+    }
+}
+</div><div class="code-block" data-lang="php">
+// src/Controller/ProductController.php (modifié)
+
+public function list(ProductRepository $productRepository): JsonResponse
+{
+    // Utilisation de la méthode optimisée
+    $products = $productRepository-&gt;findAllWithRelations();
+    
+    $data = [];
+    foreach ($products as $product) {
+        $data[] = [
+            'id' =&gt; $product-&gt;getId(),
+            'name' =&gt; $product-&gt;getName(),
+            'price' =&gt; $product-&gt;getPrice(),
+            // Plus de lazy loading : données déjà en mémoire
+            'category' =&gt; $product-&gt;getCategory()-&gt;getName(),
+            'reviews_count' =&gt; count($product-&gt;getReviews()),
+        ];
+    }
+    
+    return $this-&gt;json($data);
+}
+</div></section><section class="chapter"><h4 id="nouveau-profil-blackfire" data-toc="nouveau-profil-blackfire">Nouveau profil Blackfire</h4><div class="code-block" data-lang="bash">
+# Comparer avant/après
+blackfire compare before.json after.json
+</div><p id="uf94bk_209"><span class="control" id="uf94bk_212">R&eacute;sultats apr&egrave;s optimisation :</span></p><ul class="list _bullet" id="uf94bk_210"><li class="list__item" id="uf94bk_213"><p id="uf94bk_216">Temps total : <span class="control" id="uf94bk_217">180ms</span> (gain de <span class="control" id="uf94bk_218">93%</span>!)</p></li><li class="list__item" id="uf94bk_214"><p id="uf94bk_219">3 requ&ecirc;tes SQL seulement</p></li><li class="list__item" id="uf94bk_215"><p id="uf94bk_220">20% du temps dans SQL, 80% dans la s&eacute;rialisation</p></li></ul><div class="code-block" data-lang="none">
+# Timeline Blackfire après optimisation
+├── Controller::list (180ms)
+    ├── ProductRepository::findAllWithRelations (80ms, 3 requêtes)
+    └── foreach loop (100ms) ← Pas de requête supplémentaire !
+</div></section></section><section class="chapter"><h3 id="recommandations-automatiques-de-blackfire" data-toc="recommandations-automatiques-de-blackfire">Recommandations automatiques de Blackfire</h3><p id="uf94bk_221">Blackfire ne se contente pas de mesurer, il recommande :</p><div class="code-block" data-lang="none">
+┌─────────────────────────────────────────────────┐
+│ RECOMMENDATIONS BLACKFIRE                       │
+├─────────────────────────────────────────────────┤
+│ ✓ N+1 Query detected (resolved)                │
+│ ! You are not using OPcache                    │
+│ ! JSON serialization could be cached           │
+│ ! Consider using API Platform for REST APIs    │
+└─────────────────────────────────────────────────┘
+</div><aside class="prompt" data-type="tip" data-title="" id="uf94bk_223"><p id="uf94bk_225"><span class="control" id="uf94bk_226">Conseil de pro</span>: Blackfire peut d&eacute;tecter automatiquement plus de 30 types de probl&egrave;mes de performance et vous sugg&eacute;rer des solutions.</p></aside></section></section><section class="chapter"><h2 id="7-3-xdebug-profiling-en-d-veloppement" data-toc="7-3-xdebug-profiling-en-d-veloppement">7.3 Xdebug : profiling en d&eacute;veloppement</h2><section class="chapter"><h3 id="xdebug-vs-blackfire-quand-utiliser-quoi" data-toc="xdebug-vs-blackfire-quand-utiliser-quoi">Xdebug vs Blackfire : quand utiliser quoi ?</h3><p id="uf94bk_232">Imaginez Blackfire comme un scanner m&eacute;dical haute technologie, pr&eacute;cis mais co&ucirc;teux. Xdebug, c'est votre st&eacute;thoscope : simple, gratuit, toujours disponible, mais moins sophistiqu&eacute;.</p><div class="table-wrapper"><table class="wide" id="uf94bk_233"><thead><tr class="ijRowHead" id="uf94bk_238"><th id="uf94bk_244"><p>Blackfire</p></th><th id="uf94bk_245"><p>Xdebug</p></th></tr></thead><tbody><tr id="uf94bk_239"><td id="uf94bk_246"><p>Production-safe</p></td><td id="uf94bk_247"><p>Dev uniquement (trop lent)</p></td></tr><tr id="uf94bk_240"><td id="uf94bk_248"><p>Payant (plan gratuit limit&eacute;)</p></td><td id="uf94bk_249"><p>Gratuit</p></td></tr><tr id="uf94bk_241"><td id="uf94bk_250"><p>Interface web &eacute;l&eacute;gante</p></td><td id="uf94bk_251"><p>N&eacute;cessite des outils tiers</p></td></tr><tr id="uf94bk_242"><td id="uf94bk_252"><p>Recommandations automatiques</p></td><td id="uf94bk_253"><p>Donn&eacute;es brutes</p></td></tr><tr id="uf94bk_243"><td id="uf94bk_254"><p>Impact minimal</p></td><td id="uf94bk_255"><p>Impact lourd (10-50x plus lent)</p></td></tr></tbody></table></div><p id="uf94bk_234"><span class="control" id="uf94bk_256">Utilisez Xdebug quand :</span></p><ul class="list _bullet" id="uf94bk_235"><li class="list__item" id="uf94bk_257"><p id="uf94bk_260">Vous d&eacute;veloppez en local</p></li><li class="list__item" id="uf94bk_258"><p id="uf94bk_261">Vous voulez un profiling d&eacute;taill&eacute; et gratuit</p></li><li class="list__item" id="uf94bk_259"><p id="uf94bk_262">Vous debuggez ET profilez en m&ecirc;me temps</p></li></ul><p id="uf94bk_236"><span class="control" id="uf94bk_263">Utilisez Blackfire quand :</span></p><ul class="list _bullet" id="uf94bk_237"><li class="list__item" id="uf94bk_264"><p id="uf94bk_267">Vous voulez profiler la production</p></li><li class="list__item" id="uf94bk_265"><p id="uf94bk_268">Vous avez besoin de comparer des profils</p></li><li class="list__item" id="uf94bk_266"><p id="uf94bk_269">Vous voulez des recommandations automatiques</p></li></ul></section><section class="chapter"><h3 id="installation-et-configuration_1" data-toc="installation-et-configuration_1">Installation et configuration</h3><div class="code-block" data-lang="bash">
+# Installation de Xdebug (Ubuntu/Debian)
+sudo apt-get install php-xdebug
+
+# Vérifier l'installation
+php -v
+# Devrait afficher : with Xdebug v3.x.x
+</div><section class="chapter"><h4 id="configuration-pour-le-profiling" data-toc="configuration-pour-le-profiling">Configuration pour le profiling</h4><div class="code-block" data-lang="ini">
+; /etc/php/8.2/cli/conf.d/20-xdebug.ini
+; Configuration Xdebug pour le profiling
+
+zend_extension=xdebug.so
+
+; Mode profiling (séparé du mode debug)
+xdebug.mode=profile
+
+; Déclencher le profiling manuellement via un paramètre GET
+; Exemple : http://localhost?XDEBUG_PROFILE=1
+xdebug.start_with_request=trigger
+
+; Dossier où stocker les fichiers cachegrind
+xdebug.output_dir=/tmp/xdebug-profiles
+
+; Format du nom de fichier
+; cachegrind.out.timestamp.randomid
+xdebug.profiler_output_name=cachegrind.out.%t.%p
+</div><aside class="prompt" data-type="tip" data-title="" id="uf94bk_273"><p id="uf94bk_274"><span class="control" id="uf94bk_275">Astuce</span>: Ne jamais activer <code class="code" id="uf94bk_276">xdebug.mode=profile</code> avec <code class="code" id="uf94bk_277">start_with_request=yes</code> en production, &ccedil;a g&eacute;n&eacute;rerait des fichiers pour chaque requ&ecirc;te !</p></aside></section></section><section class="chapter"><h3 id="g-n-rer-des-profils" data-toc="g-n-rer-des-profils">G&eacute;n&eacute;rer des profils</h3><section class="chapter"><h4 id="via-le-navigateur" data-toc="via-le-navigateur">Via le navigateur</h4><div class="code-block" data-lang="bash">
+# Ajouter le paramètre XDEBUG_PROFILE à l'URL
+http://localhost:8000/products?XDEBUG_PROFILE=1
+
+# Ou utiliser un cookie (plus pratique)
+# Installer l'extension &quot;Xdebug Helper&quot; pour Chrome/Firefox
+</div></section><section class="chapter"><h4 id="via-la-cli" data-toc="via-la-cli">Via la CLI</h4><div class="code-block" data-lang="bash">
+# Profiler un script PHP
+php -d xdebug.mode=profile script.php
+
+# Profiler une commande Symfony
+XDEBUG_MODE=profile php bin/console app:process-data
+</div><p id="uf94bk_282">Les profils sont g&eacute;n&eacute;r&eacute;s dans <code class="code" id="uf94bk_283">/tmp/xdebug-profiles/</code>.</p></section></section><section class="chapter"><h3 id="analyser-avec-qcachegrind-kcachegrind" data-toc="analyser-avec-qcachegrind-kcachegrind">Analyser avec QCachegrind (KCachegrind)</h3><section class="chapter"><h4 id="installation" data-toc="installation">Installation</h4><div class="code-block" data-lang="bash">
+# Ubuntu/Debian
+sudo apt-get install qcachegrind
+
+# macOS
+brew install qcachegrind
+
+# Windows
+# Télécharger depuis :
+# https://sourceforge.net/projects/qcachegrindwin/
+</div></section><section class="chapter"><h4 id="lecture-d-un-profil" data-toc="lecture-d-un-profil">Lecture d'un profil</h4><div class="code-block" data-lang="bash">
+# Ouvrir le fichier de profil
+qcachegrind /tmp/xdebug-profiles/cachegrind.out.1234567890
+</div><p id="uf94bk_288"><span class="control" id="uf94bk_293">L'interface QCachegrind se divise en zones :</span></p><div class="code-block" data-lang="none">
+┌────────────────────────────────────────────────┐
+│ Fonctions les plus coûteuses (Self Time)       │
+│ ┌──────────────┬──────────┬────────┐           │
+│ │ Fonction     │ Self     │ Total  │           │
+│ ├──────────────┼──────────┼────────┤           │
+│ │ SQL::execute │ 800ms    │ 850ms  │ ← CLIC    │
+│ │ json_encode  │ 200ms    │ 200ms  │           │
+│ │ render       │ 100ms    │ 350ms  │           │
+│ └──────────────┴──────────┴────────┘           │
+├────────────────────────────────────────────────┤
+│ Call Graph (graphe d'appels)                   │ 
+│                                                │
+│    Controller::action                          │
+│         ↓                                      │
+│    Repository::find                            │
+│         ↓                                      │
+│    SQL::execute ← 80% du temps ici !           │
+│                                                │
+└────────────────────────────────────────────────┘
+</div><p id="uf94bk_290"><span class="control" id="uf94bk_294">Termes cl&eacute;s :</span></p><ul class="list _bullet" id="uf94bk_291"><li class="list__item" id="uf94bk_295"><p id="uf94bk_298"><span class="control" id="uf94bk_299">Self Time</span>: Temps pass&eacute; <span class="control" id="uf94bk_300">dans</span> la fonction elle-m&ecirc;me</p></li><li class="list__item" id="uf94bk_296"><p id="uf94bk_301"><span class="control" id="uf94bk_302">Inclusive Time</span>: Temps total incluant les appels imbriqu&eacute;s</p></li><li class="list__item" id="uf94bk_297"><p id="uf94bk_303"><span class="control" id="uf94bk_304">Called</span>: Nombre de fois o&ugrave; la fonction est appel&eacute;e</p></li></ul><aside class="prompt" data-type="tip" data-title="" id="uf94bk_292"><p id="uf94bk_305"><span class="control" id="uf94bk_306">L'analogie de la cuisine</span>: Si &quot;faire un g&acirc;teau&quot; prend 60 min total (Inclusive), mais que vous passez seulement 20 min &agrave; m&eacute;langer les ingr&eacute;dients (Self), les 40 min restantes sont dans les fonctions appel&eacute;es (cuisson, attente).</p></aside></section></section><section class="chapter"><h3 id="exemple-pratique-d-tecter-une-fuite-de-performance" data-toc="exemple-pratique-d-tecter-une-fuite-de-performance">Exemple pratique : d&eacute;tecter une fuite de performance</h3><p id="uf94bk_307">Imaginez un script d'import qui devient de plus en plus lent au fil du temps.</p><div class="code-block" data-lang="php">
+// src/Command/ImportProductsCommand.php
+
+namespace App\Command;
+
+use App\Entity\Product;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+
+#[AsCommand(name: 'app:import-products')]
+class ImportProductsCommand extends Command
+{
+    public function __construct(
+        private EntityManagerInterface $entityManager
+    ) {
+        parent::__construct();
+    }
+    
+    protected function execute(
+        InputInterface $input,
+        OutputInterface $output
+    ): int {
+        $productsData = $this-&gt;loadProductsFromCsv(); // 10000 lignes
+        
+        foreach ($productsData as $data) {
+            $product = new Product();
+            $product-&gt;setName($data['name']);
+            $product-&gt;setPrice($data['price']);
+            
+            // PROBLÈME : Doctrine garde toutes les entités en mémoire
+            $this-&gt;entityManager-&gt;persist($product);
+        }
+        
+        // PROBLÈME : Flush de 10000 entités d'un coup
+        $this-&gt;entityManager-&gt;flush();
+        
+        return Command::SUCCESS;
+    }
+}
+</div><section class="chapter"><h4 id="profil-xdebug-r-v-le" data-toc="profil-xdebug-r-v-le">Profil Xdebug r&eacute;v&egrave;le</h4><div class="code-block" data-lang="none">
+Fonction                           Self Time    Calls
+─────────────────────────────────────────────────────
+EntityManager::flush()             5000ms       1
+  └─ UnitOfWork::commit()          4800ms       1
+      └─ Memory allocation         4500ms       -
+
+Total Memory: 512 MB (limite atteinte!)
+</div><aside class="prompt" data-type="tip" data-title="" id="uf94bk_313"><p id="uf94bk_314"><span class="control" id="uf94bk_315">Le probl&egrave;me</span>: Doctrine garde TOUTES les entit&eacute;s en m&eacute;moire avant le flush. Avec 10000 produits, on sature la RAM.</p></aside></section><section class="chapter"><h4 id="solution-batch-processing" data-toc="solution-batch-processing">Solution : batch processing</h4><div class="code-block" data-lang="php">
+protected function execute(
+    InputInterface $input,
+    OutputInterface $output
+): int {
+    $productsData = $this-&gt;loadProductsFromCsv();
+    $batchSize = 100; // Traiter par paquets de 100
+    $i = 0;
+    
+    foreach ($productsData as $data) {
+        $product = new Product();
+        $product-&gt;setName($data['name']);
+        $product-&gt;setPrice($data['price']);
+        
+        $this-&gt;entityManager-&gt;persist($product);
+        
+        // Flush tous les 100 produits
+        if (($i % $batchSize) === 0) {
+            $this-&gt;entityManager-&gt;flush();
+            // CRUCIAL : Libérer la mémoire
+            $this-&gt;entityManager-&gt;clear();
+        }
+        
+        $i++;
+    }
+    
+    // Flush final pour les derniers éléments
+    $this-&gt;entityManager-&gt;flush();
+    $this-&gt;entityManager-&gt;clear();
+    
+    return Command::SUCCESS;
+}
+</div></section><section class="chapter"><h4 id="nouveau-profil" data-toc="nouveau-profil">Nouveau profil</h4><div class="code-block" data-lang="none">
+Fonction                           Self Time    Calls
+─────────────────────────────────────────────────────
+EntityManager::flush()             800ms        100
+  └─ UnitOfWork::commit()          750ms        100
+
+Total Memory: 25 MB (stable tout le long!)
+</div><p id="uf94bk_318"><span class="control" id="uf94bk_320">Gain :</span> 84% de temps en moins, m&eacute;moire divis&eacute;e par 20 !</p></section></section></section><section class="chapter"><h2 id="7-4-symfony-debug-toolbar-et-profiler" data-toc="7-4-symfony-debug-toolbar-et-profiler">7.4 Symfony Debug Toolbar et Profiler</h2><section class="chapter"><h3 id="le-profiler-symfony-votre-tableau-de-bord-de-performance" data-toc="le-profiler-symfony-votre-tableau-de-bord-de-performance">Le Profiler Symfony : votre tableau de bord de performance</h3><p id="uf94bk_324">Imaginez le tableau de bord d'une voiture de Formule 1 : vitesse, tours/minute, temp&eacute;rature du moteur, pression des pneus... Tout en un coup d'&oelig;il. Le Symfony Profiler, c'est exactement &ccedil;a pour votre application.</p><p id="uf94bk_325">Le Profiler est <span class="control" id="uf94bk_327">activ&eacute; automatiquement en environnement dev</span> avec le framework Symfony. Il appara&icirc;t en bas de chaque page sous forme de barre d'outils.</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="311px" preserveAspectRatio="none" style="width:676px;height:311px;background:#FFFFFF;" version="1.1" viewBox="0 0 676 311" width="676px" zoomAndPan="magnify"><defs/><g><!--cluster Barre d'outils Debug--><g id="cluster_Barre d'outils Debug"><rect fill="none" height="233.44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="509" x="7" y="71.62"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="147" x="188" y="87.1552">Barre d'outils Debug</text></g><!--entity time--><g id="elem_time"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="109" x="271.5" y="114.86"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="89" x="281.5" y="138.3952">&#128336; Response</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="47" x="281.5" y="154.8834">180ms</text></g><!--entity db--><g id="elem_db"><rect fill="#F1F1F1" height="69.4648" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="84" x="416" y="106.62"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="41" x="426" y="130.1552">&#128452;&#65039; DB</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="64" x="426" y="146.6434">5 queries</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="38" x="426" y="163.1317">45ms</text></g><!--entity mem--><g id="elem_mem"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="98" x="23" y="114.86"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="78" x="33" y="138.3952">&#129504; Memory</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="42" x="33" y="154.8834">12 MB</text></g><!--entity email--><g id="elem_email"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="80" x="156" y="114.86"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="60" x="166" y="138.3952">&#128231; Email</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="42" x="166" y="154.8834">2 sent</text></g><!--entity cache--><g id="elem_cache"><rect fill="#F1F1F1" height="52.9766" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="85" x="29.5" y="236.08"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="65" x="39.5" y="259.6152">&#128293; Cache</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="47" x="39.5" y="276.1034">15 hits</text></g><g id="elem_GMN8"><path d="M374.5,6 L374.5,46.6211 A0,0 0 0 0 374.5,46.6211 L454,46.6211 L458,106.27 L462,46.6211 L541.5,46.6211 A0,0 0 0 0 541.5,46.6211 L541.5,16 L531.5,6 L374.5,6 A0,0 0 0 0 374.5,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M531.5,6 L531.5,16 L541.5,16 L531.5,6 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="128" x="380.5" y="23.5684">Cliquer pour voir les</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="146" x="380.5" y="38.8789">requ&#234;tes SQL d&#233;taill&#233;es</text></g><g id="elem_GMN11"><path d="M532.5,242.26 L532.5,282.8811 L669.5,282.8811 L669.5,252.26 L659.5,242.26 L532.5,242.26 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M659.5,242.26 L659.5,252.26 L669.5,252.26 L659.5,242.26 " fill="#FEFFDD" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="116" x="538.5" y="259.8284">Timeline compl&#232;te</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="81" x="538.5" y="275.1389">de la requ&#234;te</text></g><!--link time to GMN11--><g id="link_time_GMN11"><path d="M380.54,168.18 C386.42,170.88 392.32,173.56 398,176.08 C450.59,199.46 511.5,224.9 552.78,241.89 " fill="none" id="time-GMN11" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[PP2_JiCm48TtFyLFPM25YaZCQM6Y0t_6B4voj5PjNsexI0YniOC4Y14MLCeJiEU1w2CGfrM5b5ii_UwxxqxsSsKhwQH1Belvr75jon5hTjWxxKe8HqMGTge9WrGwHoZtkGvAUumfhwS3t0cqzGzRlxy-uO9ynTPJPW-F3umVG7e4PQWFlpty_ZnYd6OsmQ8cfyXdzYZPpfHvVsBvWGaPThUjV8X9se66J9zyNkB4IAKpEuGd6pgIOj9dNpunaiKiNfnWfi9cVn4ZSI-4vK08N86lDqUDj8hdekBQuOQLWoOledHHDz-1F2xFpr0sgz2kqysgRP8j4JrRMyuXi8d2xSzSjOzMbb2mgNJp5M9O4hJSMNUEFm00]--></g></svg></div></section><section class="chapter"><h3 id="les-panels-essentiels" data-toc="les-panels-essentiels">Les panels essentiels</h3><section class="chapter"><h4 id="1-panel-timeline" data-toc="1-panel-timeline">1. Panel Timeline</h4><p id="uf94bk_331">Le panel Timeline vous montre <span class="control" id="uf94bk_335">exactement</span> ce qui se passe pendant une requ&ecirc;te, milliseconde par milliseconde.</p><div class="code-block" data-lang="none">
+┌────────────────────────────────────────────────┐
+│ Timeline                                       │
+├────────────────────────────────────────────────┤
+│ 0ms    kernel.request ──────────┐ (30ms)       │
+│                                  ↓             │
+│ 30ms   security ───────┐ (20ms)                │
+│                         ↓                      │
+│ 50ms   controller ─────────────────────┐       │
+│                                         ↓      │
+│ 150ms  kernel.response ──┐ (10ms)              │
+│                           ↓                    │
+│ 160ms  FIN                                     │
+└────────────────────────────────────────────────┘
+</div><p id="uf94bk_333"><span class="control" id="uf94bk_336">Utilisez-le pour :</span></p><ul class="list _bullet" id="uf94bk_334"><li class="list__item" id="uf94bk_337"><p id="uf94bk_340">Identifier quel &eacute;v&eacute;nement Symfony prend du temps</p></li><li class="list__item" id="uf94bk_338"><p id="uf94bk_341">Voir si un listener est trop lent</p></li><li class="list__item" id="uf94bk_339"><p id="uf94bk_342">D&eacute;tecter des appels externes qui bloquent</p></li></ul></section><section class="chapter"><h4 id="2-panel-database" data-toc="2-panel-database">2. Panel Database</h4><p id="uf94bk_343">C'est LE panel le plus important pour l'optimisation backend.</p><p id="uf94bk_344"><span class="control" id="uf94bk_349">Il montre :</span></p><div class="code-block" data-lang="php">
+// Exemple de requêtes affichées dans le panel
+
+// Requête 1 : 2ms
+SELECT * FROM user WHERE id = ?
+
+// Requête 2 : 45ms ⚠️ SLOW !
+SELECT * FROM product 
+LEFT JOIN category ON product.category_id = category.id
+WHERE product.active = 1
+// Pas d'index sur 'active' !
+
+// Requête 3-102 : Problème N+1 détecté ! 🔴
+SELECT * FROM review WHERE product_id = ?
+SELECT * FROM review WHERE product_id = ?
+SELECT * FROM review WHERE product_id = ?
+// ... répété 100 fois
+</div><p id="uf94bk_346"><span class="control" id="uf94bk_350">Indicateurs cl&eacute;s :</span></p><ul class="list _bullet" id="uf94bk_347"><li class="list__item" id="uf94bk_351"><p id="uf94bk_355">Nombre total de requ&ecirc;tes (objectif : &lt; 10 par page)</p></li><li class="list__item" id="uf94bk_352"><p id="uf94bk_356">Temps total SQL (objectif : &lt; 50ms)</p></li><li class="list__item" id="uf94bk_353"><p id="uf94bk_357">Requ&ecirc;tes similaires r&eacute;p&eacute;t&eacute;es (N+1 !)</p></li><li class="list__item" id="uf94bk_354"><p id="uf94bk_358">Requ&ecirc;tes non index&eacute;es</p></li></ul><aside class="prompt" data-type="tip" data-title="" id="uf94bk_348"><p id="uf94bk_359"><span class="control" id="uf94bk_360">L'analogie de la biblioth&egrave;que</span>: Si vous cherchez un livre sans index (table des mati&egrave;res), vous devez lire tous les livres un par un. Avec un index, vous trouvez directement la page.</p></aside></section><section class="chapter"><h4 id="3-panel-performance" data-toc="3-panel-performance">3. Panel Performance</h4><div class="code-block" data-lang="none">
+┌────────────────────────────────────────┐
+│ Performance                            │
+├────────────────────────────────────────┤
+│ Response Time: 180ms                   │
+│ Controller: ProductController::list    │
+│                                        │
+│ Memory Usage: 12 MB                    │
+│ Peak Memory: 15 MB                     │
+│                                        │
+│ Opcache: ✓ Enabled                    │
+│ Realpath Cache: 4096 / 16K files      │
+└────────────────────────────────────────┘
+</div></section></section><section class="chapter"><h3 id="exemple-pratique-diagnostiquer-une-page-lente" data-toc="exemple-pratique-diagnostiquer-une-page-lente">Exemple pratique : diagnostiquer une page lente</h3><section class="chapter"><h4 id="sc-nario" data-toc="sc-nario">Sc&eacute;nario</h4><p id="uf94bk_369">Vous recevez ce ticket : <span class="emphasis" id="uf94bk_370">&quot;La page de d&eacute;tail produit est super lente, &ccedil;a prend 3 secondes &agrave; charger !&quot;</span></p></section><section class="chapter"><h4 id="tape-1-ouvrir-le-profiler" data-toc="tape-1-ouvrir-le-profiler">&Eacute;tape 1 : Ouvrir le Profiler</h4><div class="code-block" data-lang="bash">
+# Naviguer vers la page
+http://localhost:8000/product/42
+
+# Cliquer sur la barre de debug en bas
+# Ou accéder directement au profiler
+http://localhost:8000/_profiler/latest
+</div></section><section class="chapter"><h4 id="tape-2-analyser-la-timeline" data-toc="tape-2-analyser-la-timeline">&Eacute;tape 2 : Analyser la Timeline</h4><div class="code-block" data-lang="none">
+0ms     kernel.request (5ms)
+5ms     security.firewall (15ms)
+20ms    controller.action ────────────────────────────┐
+                                                       ↓
+                                                  (2950ms) ⚠️
+2970ms  kernel.response (30ms)
+3000ms  FIN
+</div><p id="uf94bk_373"><span class="control" id="uf94bk_374">Constat</span>: 98% du temps est dans le controller. Creusons plus.</p></section><section class="chapter"><h4 id="tape-3-panel-database" data-toc="tape-3-panel-database">&Eacute;tape 3 : Panel Database</h4><div class="code-block" data-lang="none">
+Queries: 156 ⚠️
+Time: 2.8 seconds ⚠️
+
+Requêtes similaires répétées :
+├─ SELECT * FROM review WHERE product_id = ? (100x)
+├─ SELECT * FROM product_image WHERE product_id = ? (50x)
+└─ SELECT * FROM category WHERE id = ? (5x)
+</div><p id="uf94bk_376"><span class="control" id="uf94bk_377">Diagnostic</span>: Probl&egrave;me N+1 massif !</p></section><section class="chapter"><h4 id="tape-4-examiner-le-code" data-toc="tape-4-examiner-le-code">&Eacute;tape 4 : Examiner le code</h4><div class="code-block" data-lang="php">
+// src/Controller/ProductController.php
+
+#[Route('/product/{id}', name: 'product_show')]
+public function show(Product $product): Response
+{
+    // $product est chargé automatiquement (1 requête)
+    
+    return $this-&gt;render('product/show.html.twig', [
+        'product' =&gt; $product,
+        // Dans Twig, on accède aux relations
+        // ce qui déclenche du lazy loading
+    ]);
+}
+</div><div class="code-block" data-lang="twig">
+{# templates/product/show.html.twig #}
+
+&lt;h1&gt;{{ product.name }}&lt;/h1&gt;
+&lt;p&gt;{{ product.category.name }}&lt;/p&gt; {# Lazy load #}
+
+&lt;h2&gt;Images&lt;/h2&gt;
+{% for image in product.images %} {# 50 requêtes SQL ! #}
+    &lt;img src=&quot;{{ image.url }}&quot; /&gt;
+{% endfor %}
+
+&lt;h2&gt;Avis ({{ product.reviews|length }})&lt;/h2&gt; {# 100 requêtes ! #}
+{% for review in product.reviews %}
+    &lt;div&gt;{{ review.comment }}&lt;/div&gt;
+{% endfor %}
+</div></section><section class="chapter"><h4 id="tape-5-corriger-avec-eager-loading" data-toc="tape-5-corriger-avec-eager-loading">&Eacute;tape 5 : Corriger avec eager loading</h4><div class="code-block" data-lang="php">
+// src/Repository/ProductRepository.php
+
+public function findOneWithRelations(int $id): ?Product
+{
+    return $this-&gt;createQueryBuilder('p')
+        -&gt;where('p.id = :id')
+        -&gt;setParameter('id', $id)
+        // Charger toutes les relations en une requête
+        -&gt;leftJoin('p.category', 'c')
+        -&gt;addSelect('c')
+        -&gt;leftJoin('p.images', 'i')
+        -&gt;addSelect('i')
+        -&gt;leftJoin('p.reviews', 'r')
+        -&gt;addSelect('r')
+        -&gt;getQuery()
+        -&gt;getOneOrNullResult();
+}
+</div><div class="code-block" data-lang="php">
+// src/Controller/ProductController.php (modifié)
+
+#[Route('/product/{id}', name: 'product_show')]
+public function show(
+    int $id,
+    ProductRepository $productRepository
+): Response {
+    $product = $productRepository-&gt;findOneWithRelations($id);
+    
+    if (!$product) {
+        throw $this-&gt;createNotFoundException();
+    }
+    
+    return $this-&gt;render('product/show.html.twig', [
+        'product' =&gt; $product,
+    ]);
+}
+</div></section><section class="chapter"><h4 id="tape-6-v-rifier-l-am-lioration" data-toc="tape-6-v-rifier-l-am-lioration">&Eacute;tape 6 : V&eacute;rifier l'am&eacute;lioration</h4><div class="code-block" data-lang="none">
+Nouveau profil :
+Queries: 1 ✓
+Time: 25ms ✓
+Response Time: 120ms ✓
+
+Gain : 96% !
+</div></section></section></section><section class="chapter"><h2 id="7-5-optimisation-backend-symfony" data-toc="7-5-optimisation-backend-symfony">7.5 Optimisation backend (Symfony)</h2><section class="chapter"><h3 id="les-leviers-d-optimisation-symfony" data-toc="les-leviers-d-optimisation-symfony">Les leviers d'optimisation Symfony</h3><p id="uf94bk_391">Imaginez que vous optimisez une cha&icirc;ne de production industrielle. Vous pouvez acc&eacute;l&eacute;rer chaque machine (le code), r&eacute;duire les allers-retours (les requ&ecirc;tes), mettre en cache les pi&egrave;ces fr&eacute;quentes (cache), et huiler les rouages ( OpCache). Appliquons cette m&eacute;thodologie &agrave; Symfony.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 559.12109375 1374.5625" height="1374.5625" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="559.12109375" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M223.008,62L223.008,66.167C223.008,70.333,223.008,78.667,223.049,84.958C223.091,91.25,223.174,95.5,223.245,99.083C223.315,102.667,223.372,105.584,223.401,107.042L223.429,108.501"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_Z_1" d="M174.855,214.707L148.834,228.899C122.812,243.091,70.769,271.475,44.748,302.499C18.727,333.523,18.727,367.188,18.727,400.852C18.727,434.516,18.727,468.18,18.727,495.678C18.727,523.177,18.727,544.51,18.727,563.844C18.727,583.177,18.727,600.51,18.727,624.971C18.727,649.432,18.727,681.021,18.727,714.609C18.727,748.198,18.727,783.786,18.727,812.247C18.727,840.708,18.727,862.042,18.727,881.375C18.727,900.708,18.727,918.042,18.727,945.391C18.727,972.74,18.727,1010.104,18.727,1049.469C18.727,1088.833,18.727,1130.198,18.727,1161.547C18.727,1192.896,18.727,1214.229,18.727,1233.563C18.727,1252.896,18.727,1270.229,26.231,1281.499C33.736,1292.77,48.746,1297.977,63.126,1302.966C77.506,1307.955,91.256,1312.725,98.131,1315.11L105.006,1317.495"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_2" d="M250.566,236.301L256.455,246.894C262.343,257.487,274.121,278.673,280.051,292.391C285.982,306.109,286.065,312.359,286.14,317.943C286.214,323.526,286.28,328.443,286.312,330.901L286.345,333.36"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_3" d="M249.069,428.015L231.643,440.32C214.216,452.624,179.362,477.234,161.935,492.622C144.508,508.01,144.508,514.177,144.508,519.677C144.508,525.177,144.508,530.01,144.508,532.427L144.508,534.844"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_E_4" d="M320.427,431.315L333.787,443.07C347.148,454.825,373.869,478.334,387.229,493.172C400.59,508.01,400.59,514.177,400.59,519.677C400.59,525.177,400.59,530.01,400.59,532.427L400.59,534.844"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_F_5" d="M144.508,592.844L144.508,597.01C144.508,601.177,144.508,609.51,152.851,619.283C161.195,629.055,177.881,640.267,194.015,651.107C210.148,661.947,225.728,672.415,233.518,677.649L241.308,682.883"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_6" d="M400.59,592.844L400.59,597.01C400.59,601.177,400.59,609.51,394.257,618.986C387.925,628.461,375.26,639.077,363.106,649.266C350.952,659.455,339.308,669.215,333.487,674.095L327.665,678.975"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_Z_7" d="M241.824,738.3L217.683,751.813C193.543,765.325,145.262,792.35,121.121,816.529C96.98,840.708,96.98,862.042,96.98,881.375C96.98,900.708,96.98,918.042,96.98,945.391C96.98,972.74,96.98,1010.104,96.98,1049.469C96.98,1088.833,96.98,1130.198,96.98,1161.547C96.98,1192.896,96.98,1214.229,96.98,1233.563C96.98,1252.896,96.98,1270.229,99.85,1280.979C102.72,1291.729,108.46,1295.896,113.66,1299.671C118.861,1303.446,123.521,1306.829,125.852,1308.521L128.182,1310.213"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_G_8" d="M314.412,754.862L321.598,765.614C328.785,776.366,343.158,797.871,350.345,811.706C357.531,825.542,357.531,831.708,357.531,837.208C357.531,842.708,357.531,847.542,357.531,849.958L357.531,852.375"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_G_H_9" d="M357.531,910.375L357.531,914.542C357.531,918.708,357.531,927.042,357.573,933.333C357.615,939.625,357.698,943.875,357.768,947.458C357.838,951.042,357.896,953.959,357.924,955.417L357.953,956.876"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_H_I_10" d="M315.713,1092.744L303.135,1105.88C290.557,1119.017,265.402,1145.29,252.824,1161.509C240.246,1177.729,240.246,1183.896,240.246,1189.396C240.246,1194.896,240.246,1199.729,240.246,1202.146L240.246,1204.563"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_H_J_11" d="M400.35,1092.744L412.761,1105.88C425.172,1119.017,449.994,1145.29,462.405,1161.509C474.816,1177.729,474.816,1183.896,474.816,1189.396C474.816,1194.896,474.816,1199.729,474.816,1202.146L474.816,1204.563"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_Z_12" d="M240.246,1262.563L240.246,1266.729C240.246,1270.896,240.246,1279.229,237.376,1285.479C234.506,1291.729,228.766,1295.896,223.566,1299.671C218.366,1303.446,213.705,1306.829,211.375,1308.521L209.044,1310.213"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_J_Z_13" d="M474.816,1262.563L474.816,1266.729C474.816,1270.896,474.816,1279.229,454.285,1286.882C433.754,1294.536,392.691,1301.509,352.286,1308.371C311.881,1315.233,272.133,1321.983,252.259,1325.358L232.385,1328.733"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(18.7265625, 819.375)" class="edgeLabel"><g transform="translate(-10.7265625, -12)" class="label"><foreignObject height="24" width="21.453125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Hit</p></span></div></foreignObject></g></g><g transform="translate(285.8984375, 299.859375)" class="edgeLabel"><g transform="translate(-14.484375, -12)" class="label"><foreignObject height="24" width="28.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Miss</p></span></div></foreignObject></g></g><g transform="translate(144.5078125, 501.84375)" class="edgeLabel"><g transform="translate(-22.4921875, -12)" class="label"><foreignObject height="24" width="44.984375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Activé</p></span></div></foreignObject></g></g><g transform="translate(400.58984375, 501.84375)" class="edgeLabel"><g transform="translate(-34.515625, -12)" class="label"><foreignObject height="24" width="69.03125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Désactivé</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(96.98046875, 1047.46875)" class="edgeLabel"><g transform="translate(-10.7265625, -12)" class="label"><foreignObject height="24" width="21.453125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Hit</p></span></div></foreignObject></g></g><g transform="translate(357.53125, 819.375)" class="edgeLabel"><g transform="translate(-14.484375, -12)" class="label"><foreignObject height="24" width="28.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Miss</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(240.24609375, 1171.5625)" class="edgeLabel"><g transform="translate(-10.7265625, -12)" class="label"><foreignObject height="24" width="21.453125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Hit</p></span></div></foreignObject></g></g><g transform="translate(474.81640625, 1171.5625)" class="edgeLabel"><g transform="translate(-14.484375, -12)" class="label"><foreignObject height="24" width="28.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Miss</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(223.0078125, 35)" id="flowchart-A-14798" class="node default"><rect height="54" width="161.921875" y="-27" x="-80.9609375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-50.9609375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="101.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Requête HTTP</p></span></div></foreignObject></g></g><g transform="translate(223.0078125, 187.4296875)" id="flowchart-B-14799" class="node default"><polygon style="fill:#90EE90 !important" transform="translate(-75.4296875,75.4296875)" class="label-container" points="75.4296875,0 150.859375,-75.4296875 75.4296875,-150.859375 0,-75.4296875"></polygon><g transform="translate(-48.4296875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="96.859375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Cache HTTP ?</p></span></div></foreignObject></g></g><g transform="translate(168.61328125, 1339.5625)" id="flowchart-Z-14801" class="node default"><rect height="54" width="119.65625" y="-27" x="-59.828125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-29.828125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="59.65625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Réponse</p></span></div></foreignObject></g></g><g transform="translate(285.8984375, 400.8515625)" id="flowchart-C-14803" class="node default"><polygon transform="translate(-63.9921875,63.9921875)" class="label-container" points="63.9921875,0 127.984375,-63.9921875 63.9921875,-127.984375 0,-63.9921875"></polygon><g transform="translate(-36.9921875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="73.984375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>OpCache ?</p></span></div></foreignObject></g></g><g transform="translate(144.5078125, 565.84375)" id="flowchart-D-14805" class="node default"><rect height="54" width="181.5625" y="-27" x="-90.78125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-60.78125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="121.5625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Code précompilé</p></span></div></foreignObject></g></g><g transform="translate(400.58984375, 565.84375)" id="flowchart-E-14807" class="node default"><rect height="54" width="177.203125" y="-27" x="-88.6015625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-58.6015625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="117.203125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Parsing PHP lent</p></span></div></foreignObject></g></g><g transform="translate(285.8984375, 712.609375)" id="flowchart-F-14809" class="node default"><polygon style="fill:#90EE90 !important" transform="translate(-69.765625,69.765625)" class="label-container" points="69.765625,0 139.53125,-69.765625 69.765625,-139.53125 0,-69.765625"></polygon><g transform="translate(-42.765625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="85.53125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Cache App ?</p></span></div></foreignObject></g></g><g transform="translate(357.53125, 883.375)" id="flowchart-G-14815" class="node default"><rect height="54" width="121.109375" y="-27" x="-60.5546875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-30.5546875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="61.109375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Doctrine</p></span></div></foreignObject></g></g><g transform="translate(357.53125, 1047.46875)" id="flowchart-H-14817" class="node default"><polygon style="fill:#90EE90 !important" transform="translate(-87.09375,87.09375)" class="label-container" points="87.09375,0 174.1875,-87.09375 87.09375,-174.1875 0,-87.09375"></polygon><g transform="translate(-60.09375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="120.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Cache Doctrine ?</p></span></div></foreignObject></g></g><g transform="translate(240.24609375, 1235.5625)" id="flowchart-I-14819" class="node default"><rect height="54" width="216.53125" y="-27" x="-108.265625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-78.265625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="156.53125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Résultats en mémoire</p></span></div></foreignObject></g></g><g transform="translate(474.81640625, 1235.5625)" id="flowchart-J-14821" class="node default"><rect height="54" width="152.609375" y="-27" x="-76.3046875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-46.3046875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="92.609375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Requête BDD</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h3 id="1-opcache-le-turbo-gratuit" data-toc="1-opcache-le-turbo-gratuit">1. OpCache : le turbo gratuit</h3><p id="uf94bk_393">OpCache est comme un cache de recettes d&eacute;j&agrave; pr&eacute;par&eacute;es. Au lieu de relire la recette (parser le code PHP) &agrave; chaque fois, vous l'avez d&eacute;j&agrave; en t&ecirc;te.</p><section class="chapter"><h4 id="configuration-opcache" data-toc="configuration-opcache">Configuration OpCache</h4><div class="code-block" data-lang="ini">
+; /etc/php/8.2/cli/php.ini et fpm/php.ini
+
+; Activer OpCache
+opcache.enable=1
+opcache.enable_cli=1
+
+; Mémoire allouée (128MB minimum)
+opcache.memory_consumption=128
+
+; Nombre de fichiers max (ajuster selon votre projet)
+opcache.max_accelerated_files=20000
+
+; Valider les timestamps en dev, désactiver en prod
+opcache.validate_timestamps=0  ; Production
+; opcache.validate_timestamps=1  ; Développement
+
+; Durée du cache (inutile si validate_timestamps=0)
+opcache.revalidate_freq=2
+
+; Optimisations supplémentaires
+opcache.fast_shutdown=1
+opcache.interned_strings_buffer=16
+</div><p id="uf94bk_396"><span class="control" id="uf94bk_398">Impact :</span> Gain de <span class="control" id="uf94bk_399">30-50%</span> sur le temps de r&eacute;ponse, <span class="control" id="uf94bk_400">SANS AUCUN CHANGEMENT DE CODE</span>.</p><aside class="prompt" data-type="tip" data-title="" id="uf94bk_397"><p id="uf94bk_401"><span class="control" id="uf94bk_402">V&eacute;rification</span>: <code class="code" id="uf94bk_403">php -i | grep opcache</code> ou via le Symfony Profiler (panel Performance)</p></aside></section></section><section class="chapter"><h3 id="2-optimisation-de-l-autoloader-composer" data-toc="2-optimisation-de-l-autoloader-composer">2. Optimisation de l'autoloader Composer</h3><div class="code-block" data-lang="bash">
+# En production, TOUJOURS générer l'autoloader optimisé
+composer install --no-dev --optimize-autoloader --classmap-authoritative
+
+# Dump optimisé de l'autoloader
+composer dump-autoload --optimize --classmap-authoritative
+</div><p id="uf94bk_405"><span class="control" id="uf94bk_408">Ce que &ccedil;a fait :</span></p><ul class="list _bullet" id="uf94bk_406"><li class="list__item" id="uf94bk_409"><p id="uf94bk_411"><span class="control" id="uf94bk_412">optimize</span>: Convertit PSR-4/PSR-0 en classmap</p></li><li class="list__item" id="uf94bk_410"><p id="uf94bk_413"><span class="control" id="uf94bk_414">classmap-authoritative</span>: Ne cherche pas sur le filesystem, plus rapide</p></li></ul><p id="uf94bk_407"><span class="control" id="uf94bk_415">Impact :</span> Gain de <span class="control" id="uf94bk_416">10-15%</span> sur le bootstrap de l'application.</p></section><section class="chapter"><h3 id="3-cache-application-avec-symfony-cache" data-toc="3-cache-application-avec-symfony-cache">3. Cache application avec Symfony Cache</h3><section class="chapter"><h4 id="cache-de-r-sultats-co-teux" data-toc="cache-de-r-sultats-co-teux">Cache de r&eacute;sultats co&ucirc;teux</h4><p id="uf94bk_419">Imaginez que vous calculez chaque jour la m&eacute;t&eacute;o pour demain. Pourquoi recalculer toutes les heures ? Stockez le r&eacute;sultat et r&eacute;utilisez-le.</p><div class="code-block" data-lang="php">
+// src/Service/StatisticsService.php
+
+namespace App\Service;
+
+use Psr\Cache\CacheItemPoolInterface;
+
+class StatisticsService
+{
+    public function __construct(
+        private CacheItemPoolInterface $cache,
+        private ProductRepository $productRepository
+    ) {}
+    
+    /**
+     * Calcul lourd : statistiques sur 1 million de produits
+     * Temps sans cache : 5 secondes
+     * Temps avec cache : 5ms
+     */
+    public function getProductStatistics(): array
+    {
+        // Clé de cache unique
+        $cacheKey = 'product_statistics';
+        
+        // Essayer de récupérer du cache
+        $cacheItem = $this-&gt;cache-&gt;getItem($cacheKey);
+        
+        // Si en cache, retourner directement
+        if ($cacheItem-&gt;isHit()) {
+            return $cacheItem-&gt;get();
+        }
+        
+        // Sinon, calculer (opération coûteuse)
+        $statistics = $this-&gt;calculateStatistics();
+        
+        // Mettre en cache pour 1 heure
+        $cacheItem-&gt;set($statistics);
+        $cacheItem-&gt;expiresAfter(3600);
+        $this-&gt;cache-&gt;save($cacheItem);
+        
+        return $statistics;
+    }
+    
+    private function calculateStatistics(): array
+    {
+        // Calculs lourds ici
+        $totalProducts = $this-&gt;productRepository-&gt;count([]);
+        $averagePrice = $this-&gt;productRepository-&gt;getAveragePrice();
+        // ... autres calculs
+        
+        return [
+            'total' =&gt; $totalProducts,
+            'average_price' =&gt; $averagePrice,
+            // ...
+        ];
+    }
+}
+</div></section><section class="chapter"><h4 id="configuration-du-cache" data-toc="configuration-du-cache">Configuration du cache</h4><div class="code-block" data-lang="yaml">
+# config/packages/cache.yaml
+
+framework:
+  cache:
+    # APCu pour le cache local (très rapide)
+    app: cache.adapter.apcu
+
+    # Redis pour cache partagé entre serveurs
+    # app: cache.adapter.redis
+    # default_redis_provider: redis://localhost
+
+    pools:
+      # Pool spécifique pour les statistiques
+      # Durée de vie plus longue
+      cache.statistics:
+        adapter: cache.app
+        default_lifetime: 3600
+</div></section></section><section class="chapter"><h3 id="4-cache-http-avec-headers" data-toc="4-cache-http-avec-headers">4. Cache HTTP avec headers</h3><div class="code-block" data-lang="php">
+// src/Controller/ProductController.php
+
+use Symfony\Component\HttpFoundation\Response;
+
+#[Route('/product/{id}', name: 'product_show')]
+public function show(Product $product): Response
+{
+    $response = $this-&gt;render('product/show.html.twig', [
+        'product' =&gt; $product,
+    ]);
+    
+    // Cache côté client (navigateur)
+    // et reverse proxy (Varnish, CDN)
+    $response-&gt;setSharedMaxAge(3600);  // 1h cache public
+    $response-&gt;setMaxAge(600);          // 10min cache navigateur
+    
+    // ETag pour validation
+    $response-&gt;setETag(
+        md5($product-&gt;getUpdatedAt()-&gt;format('c'))
+    );
+    
+    // Last-Modified pour validation
+    $response-&gt;setLastModified($product-&gt;getUpdatedAt());
+    
+    // Vérifier si le client a déjà la version actuelle
+    if ($response-&gt;isNotModified($this-&gt;get('request_stack')
+        -&gt;getCurrentRequest())) {
+        return $response; // Retourne 304 Not Modified
+    }
+    
+    return $response;
+}
+</div><p id="uf94bk_423"><span class="control" id="uf94bk_424">Impact :</span> Le serveur ne g&eacute;n&egrave;re m&ecirc;me pas la page si elle n'a pas chang&eacute;. Retour 304 en <span class="control" id="uf94bk_425">&lt; 5ms</span>.</p></section><section class="chapter"><h3 id="5-r-duction-du-nombre-de-bundles" data-toc="5-r-duction-du-nombre-de-bundles">5. R&eacute;duction du nombre de bundles</h3><p id="uf94bk_426">Chaque bundle Symfony a un co&ucirc;t de chargement. En production, d&eacute;sactivez les bundles de dev.</p><div class="code-block" data-lang="php">
+// config/bundles.php
+
+return [
+    // Bundles de production
+    Symfony\Bundle\FrameworkBundle\FrameworkBundle::class =&gt; ['all' =&gt; true],
+    Doctrine\Bundle\DoctrineBundle\DoctrineBundle::class =&gt; ['all' =&gt; true],
+    
+    // Bundles de dev uniquement
+    Symfony\Bundle\WebProfilerBundle\WebProfilerBundle::class =&gt; 
+        ['dev' =&gt; true, 'test' =&gt; true],
+    Symfony\Bundle\DebugBundle\DebugBundle::class =&gt; 
+        ['dev' =&gt; true],
+    Symfony\Bundle\MakerBundle\MakerBundle::class =&gt; 
+        ['dev' =&gt; true],
+];
+</div></section><section class="chapter"><h3 id="6-lazy-services" data-toc="6-lazy-services">6. Lazy Services</h3><div class="code-block" data-lang="yaml">
+# config/services.yaml
+
+services:
+  # Service lourd qui n'est pas toujours utilisé
+  App\Service\HeavyService:
+    lazy: true  # Instancié uniquement si appelé
+</div><p id="uf94bk_429"><span class="control" id="uf94bk_434">Avant lazy :</span></p><ul class="list _bullet" id="uf94bk_430"><li class="list__item" id="uf94bk_435"><p id="uf94bk_437">L'application instancie HeavyService &agrave; chaque requ&ecirc;te</p></li><li class="list__item" id="uf94bk_436"><p id="uf94bk_438">Co&ucirc;t : +50ms de bootstrap</p></li></ul><p id="uf94bk_431"><span class="control" id="uf94bk_439">Apr&egrave;s lazy :</span></p><ul class="list _bullet" id="uf94bk_432"><li class="list__item" id="uf94bk_440"><p id="uf94bk_442">HeavyService n'est instanci&eacute; que si on l'appelle</p></li><li class="list__item" id="uf94bk_441"><p id="uf94bk_443">Co&ucirc;t : 0ms si non utilis&eacute;</p></li></ul></section></section><section class="chapter"><h2 id="7-6-profiling-frontend-react" data-toc="7-6-profiling-frontend-react">7.6 Profiling frontend (React)</h2><section class="chapter"><h3 id="les-outils-de-profiling-react" data-toc="les-outils-de-profiling-react">Les outils de profiling React</h3><p id="uf94bk_446">Imaginez que vous construisez une voiture. Vous avez optimis&eacute; le moteur (backend), mais si les roues sont carr&eacute;es ( frontend), la voiture n'ira nulle part. Le frontend est AUSSI important.</p><section class="chapter"><h4 id="1-react-devtools-profiler" data-toc="1-react-devtools-profiler">1. React DevTools Profiler</h4><p id="uf94bk_450">React DevTools inclut un Profiler qui enregistre <span class="control" id="uf94bk_458">pourquoi</span> et <span class="control" id="uf94bk_459">quand</span> vos composants re-render.</p><p id="uf94bk_451"><span class="control" id="uf94bk_460">Installation :</span></p><div class="code-block" data-lang="bash">
+# Extension Chrome ou Firefox
+# Chercher &quot;React Developer Tools&quot;
+</div><p id="uf94bk_453"><span class="control" id="uf94bk_461">Utilisation :</span></p><div class="code-block" data-lang="jsx">
+// src/App.jsx - Activer le Profiler en dev
+
+import React, {Profiler} from 'react';
+
+function onRenderCallback(
+    id,              // &quot;ProductList&quot; - identifiant du Profiler
+    phase,           // &quot;mount&quot; ou &quot;update&quot;
+    actualDuration,  // Temps de rendu de ce composant
+    baseDuration,    // Temps de rendu estimé sans memo
+    startTime,       // Quand React a commencé à rendre
+    commitTime,      // Quand React a commit ce rendu
+    interactions     // Set des interactions en cours
+) {
+    console.log(`${id} rendered in ${actualDuration}ms`);
+}
+
+function App() {
+    return (
+        &lt;Profiler id=&quot;ProductList&quot; onRender={onRenderCallback}&gt;
+            &lt;ProductList/&gt;
+        &lt;/Profiler&gt;
+    );
+}
+</div><p id="uf94bk_455"><span class="control" id="uf94bk_462">Lecture du Profiler :</span></p><div class="code-block" data-lang="none">
+┌────────────────────────────────────────────┐
+│ Flamegraph React Profiler                  │
+├────────────────────────────────────────────┤
+│ App (2ms)                                  │
+│  └─ ProductList (150ms) ⚠️                  │
+│      ├─ ProductCard (5ms) × 100            │
+│      │    └─ ProductImage (2ms)            │
+│      └─ Pagination (3ms)                   │
+└────────────────────────────────────────────┘
+</div><aside class="prompt" data-type="tip" data-title="" id="uf94bk_457"><p id="uf94bk_463"><span class="control" id="uf94bk_464">Interpr&eacute;tation</span>: ProductList prend 150ms &agrave; render. C'est normal si on affiche 100 produits pour la premi&egrave;re fois ( mount), mais si c'est un re-render sans changement de donn&eacute;es, c'est un probl&egrave;me !</p></aside></section><section class="chapter"><h4 id="2-chrome-devtools-performance" data-toc="2-chrome-devtools-performance">2. Chrome DevTools Performance</h4><p id="uf94bk_465">L'outil Performance de Chrome est comme une cam&eacute;ra haute vitesse pour votre app. Il capture TOUT : JavaScript, layout, paint, etc.</p><p id="uf94bk_466"><span class="control" id="uf94bk_470">Workflow :</span></p><div class="code-block" data-lang="none">
+1. Ouvrir DevTools (F12)
+2. Onglet &quot;Performance&quot;
+3. Cliquer sur &quot;Record&quot; (cercle)
+4. Interagir avec l'app (cliquer, scroller)
+5. Stop
+6. Analyser le flamegraph
+</div><p id="uf94bk_468"><span class="control" id="uf94bk_471">M&eacute;triques cl&eacute;s :</span></p><ul class="list _bullet" id="uf94bk_469"><li class="list__item" id="uf94bk_472"><p id="uf94bk_475"><span class="control" id="uf94bk_476">FPS</span>: Frames per second (objectif : 60 FPS)</p></li><li class="list__item" id="uf94bk_473"><p id="uf94bk_477"><span class="control" id="uf94bk_478">CPU</span>: Temps JavaScript vs Rendering vs Idle</p></li><li class="list__item" id="uf94bk_474"><p id="uf94bk_479"><span class="control" id="uf94bk_480">Network</span>: Requ&ecirc;tes pendant l'interaction</p></li></ul></section><section class="chapter"><h4 id="3-lighthouse-et-core-web-vitals" data-toc="3-lighthouse-et-core-web-vitals">3. Lighthouse et Core Web Vitals</h4><p id="uf94bk_481">Lighthouse vous donne une note sur 100 et des recommandations.</p><div class="code-block" data-lang="bash">
+# Via Chrome DevTools
+# Onglet &quot;Lighthouse&quot; &gt; &quot;Analyze page load&quot;
+
+# Ou via CLI
+npm install -g lighthouse
+lighthouse https://votre-app.com --view
+</div><p id="uf94bk_483"><span class="control" id="uf94bk_485">Core Web Vitals (m&eacute;triques Google) :</span></p><div class="code-block" data-lang="none">
+┌────────────────────────────────────────────┐
+│ LCP (Largest Contentful Paint)             │
+│ Temps avant affichage du contenu principal │
+│ Cible : &lt; 2.5s                             │
+├────────────────────────────────────────────┤
+│ FID (First Input Delay)                    │
+│ Temps de réaction au premier clic          │
+│ Cible : &lt; 100ms                            │
+├────────────────────────────────────────────┤
+│ CLS (Cumulative Layout Shift)              │
+│ Stabilité visuelle (pas de &quot;saut&quot;)         │
+│ Cible : &lt; 0.1                              │
+└────────────────────────────────────────────┘
+</div></section></section><section class="chapter"><h3 id="exemple-pratique-profiler-une-liste-de-produits-lente" data-toc="exemple-pratique-profiler-une-liste-de-produits-lente">Exemple pratique : profiler une liste de produits lente</h3><section class="chapter"><h4 id="situation-initiale_1" data-toc="situation-initiale_1">Situation initiale</h4><div class="code-block" data-lang="jsx">
+// src/components/ProductList.jsx
+
+import React, {useState, useEffect} from 'react';
+
+function ProductList() {
+    const [products, setProducts] = useState([]);
+    const [filter, setFilter] = useState('');
+
+    useEffect(() =&gt; {
+        fetch('/api/products')
+            .then(res =&gt; res.json())
+            .then(setProducts);
+    }, []);
+
+    // PROBLÈME : Filtrage recalculé à chaque render !
+    const filteredProducts = products.filter(product =&gt;
+        product.name.toLowerCase().includes(filter.toLowerCase())
+    );
+
+    return (
+        &lt;div&gt;
+            &lt;input
+                value={filter}
+                onChange={e =&gt; setFilter(e.target.value)}
+                placeholder=&quot;Rechercher...&quot;
+            /&gt;
+
+            {/* PROBLÈME : 1000 composants rendus ! */}
+            {filteredProducts.map(product =&gt; (
+                &lt;ProductCard key={product.id} product={product}/&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+
+function ProductCard({product}) {
+    // PROBLÈME : Composant re-render même si product n'a pas changé
+    console.log('Rendering product:', product.id);
+
+    return (
+        &lt;div className=&quot;product-card&quot;&gt;
+            &lt;img src={product.imageUrl} alt={product.name}/&gt;
+            &lt;h3&gt;{product.name}&lt;/h3&gt;
+            &lt;p&gt;{product.price} €&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+</div></section><section class="chapter"><h4 id="analyse-react-profiler" data-toc="analyse-react-profiler">Analyse React Profiler</h4><div class="code-block" data-lang="none">
+Profiler Results:
+└─ ProductList update (850ms) ⚠️
+    └─ ProductCard × 1000 (0.8ms chacun)
+    
+Pourquoi ? Chaque frappe clavier re-render TOUT !
+</div></section><section class="chapter"><h4 id="solution-1-usememo-pour-le-filtrage" data-toc="solution-1-usememo-pour-le-filtrage">Solution 1 : useMemo pour le filtrage</h4><div class="code-block" data-lang="jsx">
+import React, {useState, useEffect, useMemo} from 'react';
+
+function ProductList() {
+    const [products, setProducts] = useState([]);
+    const [filter, setFilter] = useState('');
+
+    useEffect(() =&gt; {
+        fetch('/api/products')
+            .then(res =&gt; res.json())
+            .then(setProducts);
+    }, []);
+
+    // useMemo : ne recalcule que si products ou filter changent
+    const filteredProducts = useMemo(() =&gt; {
+        console.log('Filtering products...');
+        return products.filter(product =&gt;
+            product.name.toLowerCase().includes(filter.toLowerCase())
+        );
+    }, [products, filter]); // Dépendances
+
+    return (
+        &lt;div&gt;
+            &lt;input
+                value={filter}
+                onChange={e =&gt; setFilter(e.target.value)}
+                placeholder=&quot;Rechercher...&quot;
+            /&gt;
+
+            {filteredProducts.map(product =&gt; (
+                &lt;ProductCard key={product.id} product={product}/&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</div><p id="uf94bk_495"><span class="control" id="uf94bk_496">Impact :</span> Le filtrage n'est recalcul&eacute; que quand n&eacute;cessaire, pas &agrave; chaque render.</p></section><section class="chapter"><h4 id="solution-2-react-memo-pour-productcard" data-toc="solution-2-react-memo-pour-productcard">Solution 2 : React.memo pour ProductCard</h4><div class="code-block" data-lang="jsx">
+import React from 'react';
+
+// React.memo empêche le re-render si les props n'ont pas changé
+const ProductCard = React.memo(function ProductCard({product}) {
+    console.log('Rendering product:', product.id);
+
+    return (
+        &lt;div className=&quot;product-card&quot;&gt;
+            &lt;img src={product.imageUrl} alt={product.name}/&gt;
+            &lt;h3&gt;{product.name}&lt;/h3&gt;
+            &lt;p&gt;{product.price} €&lt;/p&gt;
+        &lt;/div&gt;
+    );
+});
+
+export default ProductCard;
+</div><p id="uf94bk_498"><span class="control" id="uf94bk_499">Impact :</span> Si <code class="code" id="uf94bk_500">product</code> n'a pas chang&eacute;, le composant ne re-render pas.</p></section><section class="chapter"><h4 id="solution-3-virtualisation-avec-react-window" data-toc="solution-3-virtualisation-avec-react-window">Solution 3 : Virtualisation avec react-window</h4><p id="uf94bk_501">Pour 1000 produits, on ne devrait rendre que ce qui est <span class="control" id="uf94bk_505">visible &agrave; l'&eacute;cran</span>.</p><div class="code-block" data-lang="bash">
+npm install react-window
+</div><div class="code-block" data-lang="jsx">
+import {FixedSizeList as List} from 'react-window';
+
+function ProductList() {
+    const [products, setProducts] = useState([]);
+    const [filter, setFilter] = useState('');
+
+    useEffect(() =&gt; {
+        fetch('/api/products')
+            .then(res =&gt; res.json())
+            .then(setProducts);
+    }, []);
+
+    const filteredProducts = useMemo(() =&gt; {
+        return products.filter(product =&gt;
+            product.name.toLowerCase().includes(filter.toLowerCase())
+        );
+    }, [products, filter]);
+
+    // Fonction de rendu pour chaque élément
+    const Row = ({index, style}) =&gt; (
+        &lt;div style={style}&gt;
+            &lt;ProductCard product={filteredProducts[index]}/&gt;
+        &lt;/div&gt;
+    );
+
+    return (
+        &lt;div&gt;
+            &lt;input
+                value={filter}
+                onChange={e =&gt; setFilter(e.target.value)}
+                placeholder=&quot;Rechercher...&quot;
+            /&gt;
+
+            {/* Ne rend que les éléments visibles + buffer */}
+            &lt;List
+                height={600}        // Hauteur du conteneur
+                itemCount={filteredProducts.length}
+                itemSize={100}      // Hauteur de chaque produit
+                width=&quot;100%&quot;
+            &gt;
+                {Row}
+            &lt;/List&gt;
+        &lt;/div&gt;
+    );
+}
+</div><p id="uf94bk_504"><span class="control" id="uf94bk_506">Impact :</span> Au lieu de rendre 1000 composants, on en rend ~10 (ceux visibles). Gain de <span class="control" id="uf94bk_507">95%</span> en temps de rendu !</p></section><section class="chapter"><h4 id="r-sultats-apr-s-optimisation" data-toc="r-sultats-apr-s-optimisation">R&eacute;sultats apr&egrave;s optimisation</h4><div class="code-block" data-lang="none">
+AVANT :
+- Premier render : 850ms
+- Frappe clavier : 850ms (re-render complet)
+- Scroll : laggy (calcul de 1000 positions)
+
+APRÈS :
+- Premier render : 45ms
+- Frappe clavier : 12ms (useMemo + memo)
+- Scroll : fluide 60 FPS (virtualisation)
+</div></section></section></section><section class="chapter"><h2 id="7-7-optimisation-frontend-avanc-e" data-toc="7-7-optimisation-frontend-avanc-e">7.7 Optimisation frontend avanc&eacute;e</h2><section class="chapter"><h3 id="1-code-splitting-et-lazy-loading" data-toc="1-code-splitting-et-lazy-loading">1. Code Splitting et Lazy Loading</h3><p id="uf94bk_513">Imaginez une biblioth&egrave;que o&ugrave; vous devez porter TOUS les livres pour lire un seul chapitre. Absurde, non ? Le code splitting, c'est charger uniquement ce dont vous avez besoin.</p><section class="chapter"><h4 id="route-based-splitting" data-toc="route-based-splitting">Route-based splitting</h4><div class="code-block" data-lang="jsx">
+// src/App.jsx
+
+import React, {Suspense, lazy} from 'react';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
+
+// Composants chargés immédiatement (essentiels)
+import Header from './components/Header';
+import Footer from './components/Footer';
+
+// Composants chargés à la demande (lazy)
+const HomePage = lazy(() =&gt; import('./pages/HomePage'));
+const ProductPage = lazy(() =&gt; import('./pages/ProductPage'));
+const AdminPage = lazy(() =&gt; import('./pages/AdminPage'));
+
+function App() {
+    return (
+        &lt;BrowserRouter&gt;
+            &lt;Header/&gt;
+
+            {/* Suspense affiche un loader pendant le chargement */}
+            &lt;Suspense fallback={&lt;div&gt;Chargement...&lt;/div&gt;}&gt;
+                &lt;Routes&gt;
+                    &lt;Route path=&quot;/&quot; element={&lt;HomePage/&gt;}/&gt;
+                    &lt;Route path=&quot;/product/:id&quot; element={&lt;ProductPage/&gt;}/&gt;
+                    {/* AdminPage n'est chargé que si on visite /admin */}
+                    &lt;Route path=&quot;/admin&quot; element={&lt;AdminPage/&gt;}/&gt;
+                &lt;/Routes&gt;
+            &lt;/Suspense&gt;
+
+            &lt;Footer/&gt;
+        &lt;/BrowserRouter&gt;
+    );
+}
+</div><p id="uf94bk_516"><span class="control" id="uf94bk_518">Impact :</span></p><div class="code-block" data-lang="none">
+AVANT :
+Bundle : app.js (2.5 MB)
+Temps de chargement initial : 8s
+
+APRÈS :
+Bundles :
+├─ main.js (300 KB) - Chargé immédiatement
+├─ HomePage.chunk.js (150 KB) - Chargé si besoin
+├─ ProductPage.chunk.js (200 KB) - Chargé si besoin
+└─ AdminPage.chunk.js (1.8 MB) - Chargé si besoin
+
+Temps de chargement initial : 1.2s (gain de 85%)
+</div></section></section><section class="chapter"><h3 id="2-optimisation-des-images" data-toc="2-optimisation-des-images">2. Optimisation des images</h3><div class="code-block" data-lang="jsx">
+// src/components/ProductImage.jsx
+
+function ProductImage({src, alt}) {
+    return (
+        &lt;picture&gt;
+            {/* Format WebP moderne (50% plus léger) */}
+            &lt;source
+                srcSet={`${src}.webp`}
+                type=&quot;image/webp&quot;
+            /&gt;
+
+            {/* Fallback JPEG */}
+            &lt;img
+                src={`${src}.jpg`}
+                alt={alt}
+                // Lazy loading natif du navigateur
+                loading=&quot;lazy&quot;
+                // Réserve l'espace pour éviter CLS
+                width=&quot;400&quot;
+                height=&quot;300&quot;
+            /&gt;
+        &lt;/picture&gt;
+    );
+}
+</div></section><section class="chapter"><h3 id="3-service-worker-et-mise-en-cache" data-toc="3-service-worker-et-mise-en-cache">3. Service Worker et mise en cache</h3><div class="code-block" data-lang="javascript">
+// public/service-worker.js
+
+const CACHE_NAME = 'app-v1';
+const CACHE_URLS = [
+    '/',
+    '/static/css/main.css',
+    '/static/js/main.js',
+    '/logo.png'
+];
+
+// Installation : mise en cache des ressources statiques
+self.addEventListener('install', event =&gt; {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache =&gt; cache.addAll(CACHE_URLS))
+    );
+});
+
+// Interception des requêtes : cache-first strategy
+self.addEventListener('fetch', event =&gt; {
+    event.respondWith(
+        caches.match(event.request)
+            .then(response =&gt; {
+                // Retourner du cache si disponible
+                if (response) {
+                    return response;
+                }
+
+                // Sinon, fetch depuis le réseau
+                return fetch(event.request);
+            })
+    );
+});
+</div><p id="uf94bk_521"><span class="control" id="uf94bk_523">Impact :</span> Visites suivantes = chargement instantan&eacute; depuis le cache.</p></section></section><section class="chapter"><h2 id="7-8-optimisation-de-la-base-de-donn-es" data-toc="7-8-optimisation-de-la-base-de-donn-es">7.8 Optimisation de la base de donn&eacute;es</h2><section class="chapter"><h3 id="le-probl-me-n-1-en-profondeur" data-toc="le-probl-me-n-1-en-profondeur">Le probl&egrave;me N+1 en profondeur</h3><p id="uf94bk_527">Le probl&egrave;me N+1 est LE probl&egrave;me de performance le plus fr&eacute;quent. Imaginez que vous faites vos courses : vous achetez le pain, vous rentrez chez vous. Puis vous repartez pour le lait. Puis pour les &oelig;ufs. Absurde, non ?</p><section class="chapter"><h4 id="exemple-de-probl-me-n-1" data-toc="exemple-de-probl-me-n-1">Exemple de probl&egrave;me N+1</h4><div class="code-block" data-lang="php">
+// 1 requête pour récupérer les commandes
+$orders = $entityManager-&gt;getRepository(Order::class)-&gt;findAll();
+
+foreach ($orders as $order) {
+    // N requêtes supplémentaires (1 par commande)
+    echo $order-&gt;getCustomer()-&gt;getName();
+    echo $order-&gt;getCustomer()-&gt;getEmail();
+}
+
+// Résultat : 1 + N requêtes
+// Pour 100 commandes = 101 requêtes SQL !
+</div></section><section class="chapter"><h4 id="solution-joins-et-select" data-toc="solution-joins-et-select">Solution : JOINs et SELECT</h4><div class="code-block" data-lang="php">
+// src/Repository/OrderRepository.php
+
+public function findAllWithCustomer(): array
+{
+    return $this-&gt;createQueryBuilder('o')
+        // JOIN pour charger le client en même temps
+        -&gt;leftJoin('o.customer', 'c')
+        -&gt;addSelect('c')
+        -&gt;getQuery()
+        -&gt;getResult();
+}
+
+// Résultat : 1 seule requête SQL !
+</div></section></section><section class="chapter"><h3 id="indexation-la-cl-de-la-vitesse" data-toc="indexation-la-cl-de-la-vitesse">Indexation : la cl&eacute; de la vitesse</h3><p id="uf94bk_532">Un index, c'est comme l'index d'un livre. Sans lui, vous devez lire toutes les pages pour trouver un mot. Avec, vous allez directement &agrave; la bonne page.</p><section class="chapter"><h4 id="quand-cr-er-un-index" data-toc="quand-cr-er-un-index">Quand cr&eacute;er un index ?</h4><div class="code-block" data-lang="php">
+// src/Entity/Product.php
+
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+#[ORM\Table(name: 'product')]
+// Index sur 'sku' car recherché fréquemment
+#[ORM\Index(name: 'idx_sku', columns: ['sku'])]
+// Index composite sur category + active
+#[ORM\Index(name: 'idx_category_active', columns: ['category_id', 'active'])]
+class Product
+{
+    #[ORM\Column(type: 'string', length: 50, unique: true)]
+    private string $sku;
+    
+    #[ORM\Column(type: 'boolean')]
+    private bool $active;
+    
+    #[ORM\ManyToOne(targetEntity: Category::class)]
+    private Category $category;
+}
+</div><p id="uf94bk_536"><span class="control" id="uf94bk_538">R&egrave;gles pour les index :</span></p><ol class="list _decimal" id="uf94bk_537" type="1"><li class="list__item" id="uf94bk_539"><p id="uf94bk_542">Colonnes utilis&eacute;es dans <code class="code" id="uf94bk_543">WHERE</code>, <code class="code" id="uf94bk_544">ORDER BY</code>, <code class="code" id="uf94bk_545">JOIN</code></p></li><li class="list__item" id="uf94bk_540"><p id="uf94bk_546">Colonnes avec forte cardinalit&eacute; (beaucoup de valeurs uniques)</p></li><li class="list__item" id="uf94bk_541"><p id="uf94bk_547">Pas trop d'index (ralentit les INSERT/UPDATE)</p></li></ol></section><section class="chapter"><h4 id="explain-analyser-les-requ-tes" data-toc="explain-analyser-les-requ-tes">EXPLAIN : analyser les requ&ecirc;tes</h4><div class="code-block" data-lang="sql">
+-- Analyser une requête lente
+EXPLAIN
+SELECT *
+FROM product
+WHERE category_id = 5
+  AND active = true;
+
+-- Résultat SANS index :
+┌──────┬────────┬─────────┬──────────┐
+│ type
+│
+rows
+│ key
+│ Extra
+│
+├──────┼────────┼─────────┼──────────┤
+│ ALL
+│ 100000
+│ NULL
+│ Using
+│
+│      │        │         │ where
+│
+└──────┴────────┴─────────┴──────────┘
+SCAN COMPLET ! Très lent.
+
+-- Résultat AVEC index idx_category_active :
+┌────────┬──────┬──────────────────────┬──────────┐
+│ type
+│ rows
+│ key
+│ Extra
+│
+├────────┼──────┼──────────────────────┼──────────┤
+│ ref
+│ 42
+│ idx_category_active
+│          │
+└────────┴──────┴──────────────────────┴──────────┘
+Index utilisé ! Rapide.
+</div></section></section><section class="chapter"><h3 id="pagination-efficace" data-toc="pagination-efficace">Pagination efficace</h3><div class="code-block" data-lang="php">
+// src/Repository/ProductRepository.php
+
+public function findPaginated(int $page, int $limit = 20): array
+{
+    return $this-&gt;createQueryBuilder('p')
+        -&gt;setFirstResult(($page - 1) * $limit)  // Offset
+        -&gt;setMaxResults($limit)                  // Limit
+        -&gt;getQuery()
+        -&gt;getResult();
+}
+</div><aside class="prompt" data-type="tip" data-title="" id="uf94bk_550"><p id="uf94bk_552"><span class="control" id="uf94bk_553">Attention aux grands offsets</span>: <code class="code" id="uf94bk_554">OFFSET 100000</code> est lent car PostgreSQL doit lire 100000 lignes pour les ignorer. Pour de la pagination profonde, utilisez la pagination par curseur.</p></aside></section></section><section class="chapter"><h2 id="7-9-monitoring-continu-des-performances" data-toc="7-9-monitoring-continu-des-performances">7.9 Monitoring continu des performances</h2><section class="chapter"><h3 id="pourquoi-le-monitoring-continu" data-toc="pourquoi-le-monitoring-continu">Pourquoi le monitoring continu ?</h3><p id="uf94bk_559">Imaginez un m&eacute;decin qui ne vous ausculte qu'une fois par an. Entre-temps, vous pourriez d&eacute;velopper une maladie grave sans le savoir. Le monitoring continu, c'est avoir un m&eacute;decin qui surveille votre sant&eacute; en permanence.</p><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 1376.5 246.97702026367188" height="246.97702026367188" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="1376.5" id="mermaid"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mermaid_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mermaid_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M121.046,128.977L129.935,123.311C138.823,117.646,156.599,106.315,167.57,100.65C178.542,94.984,182.708,94.984,186.208,94.984C189.708,94.984,192.542,94.984,193.958,94.984L195.375,94.984"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M394.016,94.984L398.182,94.984C402.349,94.984,410.682,94.984,416.932,94.984C423.182,94.984,427.349,94.984,430.849,94.984C434.349,94.984,437.182,94.984,438.599,94.984L440.016,94.984"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M558.594,94.984L562.76,94.984C566.927,94.984,575.26,94.984,581.552,95.026C587.844,95.068,592.094,95.151,595.677,95.221C599.261,95.292,602.178,95.349,603.636,95.377L605.095,95.406"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M757.622,70.044L768.248,65.534C778.873,61.024,800.124,52.004,814.996,47.494C829.867,42.984,838.359,42.984,846.185,42.984C854.01,42.984,861.169,42.984,864.749,42.984L868.328,42.984"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_F_4" d="M757.622,120.925L768.248,125.268C778.873,129.611,800.124,138.298,813.984,142.641C827.844,146.984,834.313,146.984,840.115,146.984C845.917,146.984,851.052,146.984,853.62,146.984L856.188,146.984"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_G_5" d="M964.516,146.984L968.682,146.984C972.849,146.984,981.182,146.984,987.432,146.984C993.682,146.984,997.849,146.984,1001.349,146.984C1004.849,146.984,1007.682,146.984,1009.099,146.984L1010.516,146.984"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_G_H_6" d="M1166.641,146.984L1170.807,146.984C1174.974,146.984,1183.307,146.984,1192.161,149.817C1201.016,152.65,1210.391,158.315,1219.195,163.636C1228,168.956,1236.233,173.932,1240.35,176.42L1244.467,178.908"></path><path marker-end="url(#mermaid_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_H_A_7" d="M1216.641,231.298L1212.474,232.578C1208.307,233.857,1199.974,236.417,1178.964,237.697C1157.953,238.977,1124.266,238.977,1090.578,238.977C1056.891,238.977,1023.203,238.977,993.499,238.977C963.794,238.977,938.073,238.977,910.049,238.977C882.026,238.977,851.701,238.977,815.572,238.977C779.443,238.977,737.51,238.977,697.88,238.977C658.25,238.977,620.922,238.977,588.543,238.977C556.164,238.977,528.734,238.977,501.305,238.977C473.875,238.977,446.445,238.977,412.344,238.977C378.242,238.977,337.469,238.977,296.695,238.977C255.922,238.977,215.148,238.977,189.382,234.31C163.615,229.643,152.855,220.31,142.598,211.413C132.342,202.517,122.589,194.057,117.713,189.827L112.836,185.598"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(821.375, 42.984375)" class="edgeLabel"><g transform="translate(-13.8125, -12)" class="label"><foreignObject height="24" width="27.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Non</p></span></div></foreignObject></g></g><g transform="translate(821.375, 146.984375)" class="edgeLabel"><g transform="translate(-12.0859375, -12)" class="label"><foreignObject height="24" width="24.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Oui</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(78.6875, 155.9765625)" id="flowchart-A-14863" class="node default"><rect height="54" width="141.375" y="-27" x="-70.6875" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-40.6875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="81.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Application</p></span></div></foreignObject></g></g><g transform="translate(296.6953125, 94.984375)" id="flowchart-B-14864" class="node default"><rect height="54" width="194.640625" y="-27" x="-97.3203125" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-67.3203125, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="134.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Collecte Métriques</p></span></div></foreignObject></g></g><g transform="translate(501.3046875, 94.984375)" id="flowchart-C-14866" class="node default"><rect height="54" width="114.578125" y="-27" x="-57.2890625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-27.2890625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="54.578125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Analyse</p></span></div></foreignObject></g></g><g transform="translate(695.578125, 94.984375)" id="flowchart-D-14868" class="node default"><polygon style="fill:#FFE1E1 !important" transform="translate(-86.984375,86.984375)" class="label-container" points="86.984375,0 173.96875,-86.984375 86.984375,-173.96875 0,-86.984375"></polygon><g transform="translate(-59.984375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="119.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Seuils dépassés ?</p></span></div></foreignObject></g></g><g transform="translate(912.3515625, 42.984375)" id="flowchart-E-14870" class="node default"><rect height="54" width="80.046875" y="-27" x="-40.0234375" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-10.0234375, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="20.046875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>OK</p></span></div></foreignObject></g></g><g transform="translate(912.3515625, 146.984375)" id="flowchart-F-14872" class="node default"><rect height="54" width="104.328125" y="-27" x="-52.1640625" data-et="node" data-id="abc" style="fill:#FF6B6B !important" class="basic label-container"></rect><g transform="translate(-22.1640625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="44.328125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Alerte</p></span></div></foreignObject></g></g><g transform="translate(1090.578125, 146.984375)" id="flowchart-G-14874" class="node default"><rect height="54" width="152.125" y="-27" x="-76.0625" data-et="node" data-id="abc" style="" class="basic label-container"></rect><g transform="translate(-46.0625, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="92.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Investigation</p></span></div></foreignObject></g></g><g transform="translate(1292.5703125, 207.9765625)" id="flowchart-H-14876" class="node default"><rect height="54" width="151.859375" y="-27" x="-75.9296875" data-et="node" data-id="abc" style="fill:#90EE90 !important" class="basic label-container"></rect><g transform="translate(-45.9296875, -12)" style="" class="label"><rect></rect><foreignObject height="24" width="91.859375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Optimisation</p></span></div></foreignObject></g></g></g></g></g></svg></section><section class="chapter"><h3 id="budgets-de-performance" data-toc="budgets-de-performance">Budgets de performance</h3><p id="uf94bk_561">D&eacute;finissez des seuils &agrave; ne pas d&eacute;passer :</p><div class="code-block" data-lang="yaml">
+# performance-budget.yml
+
+budgets:
+  # Page d'accueil
+  homepage:
+    firstContentfulPaint: 1.5s
+    largestContentfulPaint: 2.5s
+    totalBundleSize: 300KB
+    maxRequests: 50
+
+  # Page produit
+  product:
+    firstContentfulPaint: 1.0s
+    largestContentfulPaint: 2.0s
+    apiResponseTime: 200ms
+    databaseQueries: 10
+</div></section><section class="chapter"><h3 id="tests-de-performance-automatis-s" data-toc="tests-de-performance-automatis-s">Tests de performance automatis&eacute;s</h3><div class="code-block" data-lang="javascript">
+// tests/performance/homepage.spec.js
+
+const {test, expect} = require('@playwright/test');
+
+test('homepage performance', async ({page}) =&gt; {
+    // Naviguer vers la page
+    const response = await page.goto('https://your-app.com');
+
+    // Vérifier le temps de réponse serveur
+    expect(response.status()).toBe(200);
+    const timing = await page.evaluate(() =&gt;
+        performance.timing.responseEnd - performance.timing.requestStart
+    );
+    expect(timing).toBeLessThan(500); // &lt; 500ms
+
+    // Vérifier les Core Web Vitals
+    const metrics = await page.evaluate(() =&gt; ({
+        lcp: performance.getEntriesByType('largest-contentful-paint')[0]
+            ?.renderTime,
+        fid: performance.getEntriesByType('first-input')[0]?.processingStart,
+    }));
+
+    expect(metrics.lcp).toBeLessThan(2500); // &lt; 2.5s
+});
+</div></section><section class="chapter"><h3 id="alerting-sur-d-gradations" data-toc="alerting-sur-d-gradations">Alerting sur d&eacute;gradations</h3><div class="code-block" data-lang="yaml">
+# config/monitoring/alerts.yml
+
+alerts:
+  - name: &quot;Response time too high&quot;
+    condition: avg_response_time &gt; 500ms
+    duration: 5min
+    notification:
+      - slack: '#tech-alerts'
+      - email: 'team@example.com'
+
+  - name: &quot;Database queries spike&quot;
+    condition: avg_queries_per_request &gt; 20
+    duration: 10min
+    notification:
+      - slack: '#database-alerts'
+</div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><section class="chapter"><h3 id="ce-que-vous-avez-appris" data-toc="ce-que-vous-avez-appris">Ce que vous avez appris</h3><p id="uf94bk_567">Dans ce module, vous avez d&eacute;couvert l'art du profiling et de l'optimisation, une comp&eacute;tence essentielle pour tout d&eacute;veloppeur professionnel. Vous &ecirc;tes maintenant capables de :</p><ol class="list _decimal" id="uf94bk_568" type="1"><li class="list__item" id="uf94bk_571"><p id="uf94bk_576"><span class="control" id="uf94bk_577">Profiler scientifiquement</span>: Mesurer avant d'optimiser, comparer avant/apr&egrave;s</p></li><li class="list__item" id="uf94bk_572"><p id="uf94bk_578"><span class="control" id="uf94bk_579">Utiliser les bons outils</span>: Blackfire pour la prod, Xdebug pour le dev, Chrome DevTools pour le front</p></li><li class="list__item" id="uf94bk_573"><p id="uf94bk_580"><span class="control" id="uf94bk_581">Identifier les goulots</span>: Probl&egrave;mes N+1, manque d'index, re-renders inutiles</p></li><li class="list__item" id="uf94bk_574"><p id="uf94bk_582"><span class="control" id="uf94bk_583">Optimiser m&eacute;thodiquement</span>: Backend, frontend, base de donn&eacute;es</p></li><li class="list__item" id="uf94bk_575"><p id="uf94bk_584"><span class="control" id="uf94bk_585">Monitorer en continu</span>: Ne pas optimiser une fois, mais surveiller toujours</p></li></ol><aside class="prompt" data-type="tip" data-title="" id="uf94bk_569"><p id="uf94bk_586"><span class="control" id="uf94bk_587">Rappelez-vous</span>: <span class="emphasis" id="uf94bk_588">&quot;Premature optimization is the root of all evil&quot;</span> - Donald Knuth. Mais l'optimisation <span class="control" id="uf94bk_589">inform&eacute;e par des donn&eacute;es</span> est la cl&eacute; du succ&egrave;s.</p></aside></section></section><section class="chapter"><h2 id="questions-techniques-pour-l-examen-cda" data-toc="questions-techniques-pour-l-examen-cda">Questions techniques pour l'examen CDA</h2><section class="chapter"><h3 id="question-1" data-toc="question-1">Question 1</h3><p id="uf94bk_605"><span class="control" id="uf94bk_609">Quelle est la diff&eacute;rence entre Blackfire et Xdebug pour le profiling ?</span></p><p id="uf94bk_606"><span class="control" id="uf94bk_610">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Blackfire et Xdebug sont tous deux des outils de profiling PHP, mais avec des cas d'usage diff&eacute;rents :</p><ul class="list _bullet" id="uf94bk_607"><li class="list__item" id="uf94bk_611"><p id="uf94bk_613"><span class="control" id="uf94bk_614">Blackfire</span> est con&ccedil;u pour la production : il a un impact minimal sur les performances (overhead &lt;1%), fonctionne via un agent externe, et offre une interface web avec recommandations automatiques. C'est un outil SaaS avec un mod&egrave;le freemium.</p></li><li class="list__item" id="uf94bk_612"><p id="uf94bk_615"><span class="control" id="uf94bk_616">Xdebug</span> est con&ccedil;u pour le d&eacute;veloppement : il ralentit significativement l'application (overhead 10-50x), g&eacute;n&egrave;re des fichiers cachegrind locaux, et n&eacute;cessite des outils tiers pour la visualisation (QCachegrind). C'est gratuit et open-source.</p></li></ul><p id="uf94bk_608">En production, on utilise Blackfire. En d&eacute;veloppement local, Xdebug suffit.</p></section><section class="chapter"><h3 id="question-2" data-toc="question-2">Question 2</h3><p id="uf94bk_617"><span class="control" id="uf94bk_622">Qu'est-ce qu'un probl&egrave;me N+1 et comment le d&eacute;tecter ?</span></p><p id="uf94bk_618"><span class="control" id="uf94bk_623">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Le probl&egrave;me N+1 survient quand on ex&eacute;cute 1 requ&ecirc;te pour r&eacute;cup&eacute;rer N entit&eacute;s, puis N requ&ecirc;tes suppl&eacute;mentaires pour r&eacute;cup&eacute;rer leurs relations. Par exemple, r&eacute;cup&eacute;rer 100 commandes puis une requ&ecirc;te par commande pour obtenir le client associ&eacute; = 101 requ&ecirc;tes au total.</p><p id="uf94bk_619"><span class="control" id="uf94bk_624">D&eacute;tection :</span></p><ul class="list _bullet" id="uf94bk_620"><li class="list__item" id="uf94bk_625"><p id="uf94bk_628">Symfony Profiler : panel Database montre des requ&ecirc;tes identiques r&eacute;p&eacute;t&eacute;es</p></li><li class="list__item" id="uf94bk_626"><p id="uf94bk_629">Blackfire : d&eacute;tecte automatiquement et alerte &quot;N+1 Query detected&quot;</p></li><li class="list__item" id="uf94bk_627"><p id="uf94bk_630">Logs SQL : activer <code class="code" id="uf94bk_631">doctrine.dbal.logging</code> et observer les requ&ecirc;tes</p></li></ul><p id="uf94bk_621"><span class="control" id="uf94bk_632">Solution :</span> Utiliser <code class="code" id="uf94bk_633">JOIN</code> et <code class="code" id="uf94bk_634">addSelect()</code> dans QueryBuilder pour faire du eager loading.</p></section><section class="chapter"><h3 id="question-3" data-toc="question-3">Question 3</h3><p id="uf94bk_635"><span class="control" id="uf94bk_640">Expliquez le fonctionnement d'OpCache et son impact sur les performances.</span></p><p id="uf94bk_636"><span class="control" id="uf94bk_641">R&eacute;ponse sugg&eacute;r&eacute;e :</span> OpCache est un syst&egrave;me de cache de bytecode PHP int&eacute;gr&eacute; depuis PHP 5.5. Quand PHP ex&eacute;cute un fichier :</p><ol class="list _decimal" id="uf94bk_637" type="1"><li class="list__item" id="uf94bk_642"><p id="uf94bk_644">Sans OpCache : parser le code PHP &rarr; compiler en bytecode &rarr; ex&eacute;cuter (r&eacute;p&eacute;t&eacute; &agrave; chaque requ&ecirc;te)</p></li><li class="list__item" id="uf94bk_643"><p id="uf94bk_645">Avec OpCache : parser &rarr; compiler &rarr; <span class="control" id="uf94bk_646">stocker en m&eacute;moire</span> &rarr; ex&eacute;cuter (parsing et compilation faits une seule fois)</p></li></ol><p id="uf94bk_638"><span class="control" id="uf94bk_647">Impact :</span> Gain de 30-50% sur le temps de r&eacute;ponse car on saute les phases de parsing et compilation. En production, toujours activer OpCache avec <code class="code" id="uf94bk_648">opcache.validate_timestamps=0</code> pour &eacute;viter m&ecirc;me la v&eacute;rification des fichiers modifi&eacute;s.</p><p id="uf94bk_639"><span class="control" id="uf94bk_649">Configuration cl&eacute; :</span> <code class="code" id="uf94bk_650">opcache.memory_consumption</code> (128MB minimum) et <code class="code" id="uf94bk_651">opcache.max_accelerated_files</code> (adapter au projet).</p></section><section class="chapter"><h3 id="question-4" data-toc="question-4">Question 4</h3><p id="uf94bk_652"><span class="control" id="uf94bk_656">Quels sont les trois Core Web Vitals et que mesurent-ils ?</span></p><p id="uf94bk_653"><span class="control" id="uf94bk_657">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Les Core Web Vitals sont trois m&eacute;triques d&eacute;finies par Google pour mesurer l'exp&eacute;rience utilisateur :</p><ol class="list _decimal" id="uf94bk_654" type="1"><li class="list__item" id="uf94bk_658"><p id="uf94bk_661"><span class="control" id="uf94bk_662">LCP (Largest Contentful Paint)</span>: Temps avant affichage du plus grand &eacute;l&eacute;ment de contenu visible (image, bloc de texte). Cible : &lt; 2.5s. Mesure la <span class="control" id="uf94bk_663">vitesse de chargement per&ccedil;ue</span>.</p></li><li class="list__item" id="uf94bk_659"><p id="uf94bk_664"><span class="control" id="uf94bk_665">FID (First Input Delay)</span>: D&eacute;lai entre la premi&egrave;re interaction utilisateur (clic, tap) et la r&eacute;ponse du navigateur. Cible : &lt; 100ms. Mesure l' <span class="control" id="uf94bk_666">interactivit&eacute;</span>.</p></li><li class="list__item" id="uf94bk_660"><p id="uf94bk_667"><span class="control" id="uf94bk_668">CLS (Cumulative Layout Shift)</span>: Mesure les d&eacute;calages visuels inattendus (ex: bouton qui bouge quand une image se charge). Cible : &lt; 0.1. Mesure la <span class="control" id="uf94bk_669">stabilit&eacute; visuelle</span>.</p></li></ol><p id="uf94bk_655">Ces m&eacute;triques impactent le r&eacute;f&eacute;rencement Google (SEO) et doivent &ecirc;tre optimis&eacute;es.</p></section><section class="chapter"><h3 id="question-5" data-toc="question-5">Question 5</h3><p id="uf94bk_670"><span class="control" id="uf94bk_678">Comment optimiser une requ&ecirc;te Doctrine qui fait un SCAN complet de table ?</span></p><p id="uf94bk_671"><span class="control" id="uf94bk_679">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Un SCAN complet signifie que PostgreSQL/MySQL lit toutes les lignes de la table au lieu d'utiliser un index. Solutions :</p><ol class="list _decimal" id="uf94bk_672" type="1"><li class="list__item" id="uf94bk_680"><p id="uf94bk_681"><span class="control" id="uf94bk_682">Cr&eacute;er un index</span> sur les colonnes du WHERE :</p></li></ol><div class="code-block" data-lang="php">
+#[ORM\Index(name: 'idx_category_active', columns: ['category_id', 'active'])]
+</div><ol class="list _decimal" id="uf94bk_674" type="1" start="2"><li class="list__item" id="uf94bk_683"><p id="uf94bk_684"><span class="control" id="uf94bk_685">V&eacute;rifier avec EXPLAIN</span>:</p></li></ol><div class="code-block" data-lang="sql">
+EXPLAIN
+SELECT *
+FROM product
+WHERE category_id = 5;
+</div><p id="uf94bk_676">Si <code class="code" id="uf94bk_686">type = ALL</code>, il manque un index.</p><ol class="list _decimal" id="uf94bk_677" type="1" start="3"><li class="list__item" id="uf94bk_687"><p id="uf94bk_689"><span class="control" id="uf94bk_690">Index composite</span> pour plusieurs colonnes fr&eacute;quemment filtr&eacute;es ensemble.</p></li><li class="list__item" id="uf94bk_688"><p id="uf94bk_691"><span class="control" id="uf94bk_692">&Eacute;viter les fonctions dans WHERE</span>: <code class="code" id="uf94bk_693">WHERE LOWER(name) = 'test'</code> ne peut pas utiliser d'index. Stocker les valeurs en lowercase directement.</p></li></ol></section><section class="chapter"><h3 id="question-6" data-toc="question-6">Question 6</h3><p id="uf94bk_694"><span class="control" id="uf94bk_704">Qu'est-ce que React.memo et quand l'utiliser ?</span></p><p id="uf94bk_695"><span class="control" id="uf94bk_705">R&eacute;ponse sugg&eacute;r&eacute;e :</span> <code class="code" id="uf94bk_706">React.memo</code> est un Higher-Order Component qui emp&ecirc;che le re-render d'un composant si ses props n'ont pas chang&eacute;. C'est une optimisation de performance.</p><p id="uf94bk_696"><span class="control" id="uf94bk_707">Sans memo :</span></p><div class="code-block" data-lang="jsx">
+function ProductCard({product}) {
+    return &lt;div&gt;{product.name}&lt;/div&gt;;
+}
+
+// Re-render à chaque fois que le parent re-render
+</div><p id="uf94bk_698"><span class="control" id="uf94bk_708">Avec memo :</span></p><div class="code-block" data-lang="jsx">
+const ProductCard = React.memo(function ProductCard({product}) {
+    return &lt;div&gt;{product.name}&lt;/div&gt;;
+});
+// Re-render UNIQUEMENT si product change (shallow comparison)
+</div><p id="uf94bk_700"><span class="control" id="uf94bk_709">Quand l'utiliser :</span></p><ul class="list _bullet" id="uf94bk_701"><li class="list__item" id="uf94bk_710"><p id="uf94bk_713">Composants &quot;lourds&quot; &agrave; render</p></li><li class="list__item" id="uf94bk_711"><p id="uf94bk_714">Composants avec beaucoup d'instances (ex: liste de 100 cartes)</p></li><li class="list__item" id="uf94bk_712"><p id="uf94bk_715">Props qui changent rarement</p></li></ul><p id="uf94bk_702"><span class="control" id="uf94bk_716">Quand ne PAS l'utiliser :</span></p><ul class="list _bullet" id="uf94bk_703"><li class="list__item" id="uf94bk_717"><p id="uf94bk_720">Composants l&eacute;gers (overhead de memo &gt; b&eacute;n&eacute;fice)</p></li><li class="list__item" id="uf94bk_718"><p id="uf94bk_721">Props qui changent &agrave; chaque render</p></li><li class="list__item" id="uf94bk_719"><p id="uf94bk_722">Optimisation pr&eacute;matur&eacute;e (mesurer d'abord !)</p></li></ul></section><section class="chapter"><h3 id="question-7" data-toc="question-7">Question 7</h3><p id="uf94bk_723"><span class="control" id="uf94bk_733">Expliquez la diff&eacute;rence entre useMemo et useCallback.</span></p><p id="uf94bk_724"><span class="control" id="uf94bk_734">R&eacute;ponse sugg&eacute;r&eacute;e :</span> <code class="code" id="uf94bk_735">useMemo</code> et <code class="code" id="uf94bk_736">useCallback</code> sont des hooks d'optimisation React qui memo&iuml;zent des valeurs, mais avec des cas d'usage diff&eacute;rents :</p><p id="uf94bk_725"><span class="control" id="uf94bk_737">useMemo :</span> Memo&iuml;ze le <span class="control" id="uf94bk_738">r&eacute;sultat</span> d'un calcul co&ucirc;teux</p><div class="code-block" data-lang="jsx">
+const expensiveValue = useMemo(() =&gt; {
+    return products.filter(p =&gt; p.price &gt; 100);
+}, [products]); // Recalcule uniquement si products change
+</div><p id="uf94bk_727"><span class="control" id="uf94bk_739">useCallback :</span> Memo&iuml;ze une <span class="control" id="uf94bk_740">fonction</span> pour &eacute;viter de la recr&eacute;er</p><div class="code-block" data-lang="jsx">
+const handleClick = useCallback(() =&gt; {
+    console.log(selectedProduct);
+}, [selectedProduct]); // Nouvelle fonction uniquement si selectedProduct change
+</div><p id="uf94bk_729"><span class="control" id="uf94bk_741">Diff&eacute;rence cl&eacute; :</span></p><ul class="list _bullet" id="uf94bk_730"><li class="list__item" id="uf94bk_742"><p id="uf94bk_744"><code class="code" id="uf94bk_745">useMemo(() =&gt; fn)</code> retourne le r&eacute;sultat de <code class="code" id="uf94bk_746">fn</code></p></li><li class="list__item" id="uf94bk_743"><p id="uf94bk_747"><code class="code" id="uf94bk_748">useCallback(fn)</code> retourne <code class="code" id="uf94bk_749">fn</code> elle-m&ecirc;me</p></li></ul><p id="uf94bk_731"><span class="control" id="uf94bk_750">Usage typique :</span></p><ul class="list _bullet" id="uf94bk_732"><li class="list__item" id="uf94bk_751"><p id="uf94bk_753"><code class="code" id="uf94bk_754">useMemo</code>: calculs lourds, filtrage, tri</p></li><li class="list__item" id="uf94bk_752"><p id="uf94bk_755"><code class="code" id="uf94bk_756">useCallback</code>: fonctions pass&eacute;es en props &agrave; des composants m&eacute;mo&iuml;z&eacute;s</p></li></ul></section><section class="chapter"><h3 id="question-8" data-toc="question-8">Question 8</h3><p id="uf94bk_757"><span class="control" id="uf94bk_766">Qu'est-ce que le code splitting et comment l'impl&eacute;menter avec React.lazy ?</span></p><p id="uf94bk_758"><span class="control" id="uf94bk_767">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Le code splitting est la technique de diviser le bundle JavaScript en plusieurs fichiers (chunks) charg&eacute;s &agrave; la demande, au lieu d'un gros fichier monolithique.</p><p id="uf94bk_759"><span class="control" id="uf94bk_768">Sans code splitting :</span></p><div class="code-block" data-lang="none">
+Bundle : app.js (2.5 MB) → chargé entièrement au démarrage
+Temps de chargement initial : 8s
+</div><p id="uf94bk_761"><span class="control" id="uf94bk_769">Avec code splitting :</span></p><div class="code-block" data-lang="jsx">
+import {lazy, Suspense} from 'react';
+
+// Chargé à la demande
+const AdminPage = lazy(() =&gt; import('./AdminPage'));
+
+function App() {
+    return (
+        &lt;Suspense fallback={&lt;div&gt;Loading...&lt;/div&gt;}&gt;
+            &lt;AdminPage/&gt;
+        &lt;/Suspense&gt;
+    );
+}
+</div><p id="uf94bk_763"><span class="control" id="uf94bk_770">R&eacute;sultat :</span></p><div class="code-block" data-lang="none">
+Bundles :
+- main.js (300 KB) → chargé au démarrage
+- AdminPage.chunk.js (1.8 MB) → chargé uniquement si accès à /admin
+Temps de chargement initial : 1.2s
+</div><p id="uf94bk_765"><span class="control" id="uf94bk_771">Cas d'usage :</span> Routes, modals, composants conditionnels rarement affich&eacute;s.</p></section><section class="chapter"><h3 id="question-9" data-toc="question-9">Question 9</h3><p id="uf94bk_772"><span class="control" id="uf94bk_779">Comment fonctionne la mise en cache HTTP avec les headers Cache-Control ?</span></p><p id="uf94bk_773"><span class="control" id="uf94bk_780">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Le header <code class="code" id="uf94bk_781">Cache-Control</code> contr&ocirc;le la mise en cache d'une ressource HTTP. Il d&eacute;finit qui peut mettre en cache ( navigateur, proxy, CDN) et pour combien de temps.</p><p id="uf94bk_774"><span class="control" id="uf94bk_782">Directives principales :</span></p><div class="code-block" data-lang="php">
+// Cache privé (navigateur seulement)
+$response-&gt;headers-&gt;set('Cache-Control', 'private, max-age=3600');
+// max-age=3600 : cache pendant 1h
+
+// Cache public (navigateurs + CDN)
+$response-&gt;headers-&gt;set('Cache-Control', 'public, max-age=86400');
+// max-age=86400 : cache pendant 24h
+
+// Pas de cache
+$response-&gt;headers-&gt;set('Cache-Control', 'no-store');
+
+// Validation obligatoire
+$response-&gt;headers-&gt;set('Cache-Control', 'no-cache'); // Demande au serveur si la ressource est à jour
+</div><p id="uf94bk_776"><span class="control" id="uf94bk_783">Avec ETag pour validation :</span></p><div class="code-block" data-lang="php">
+$etag = md5($content);
+$response-&gt;setETag($etag);
+$response-&gt;setPublic();
+
+if ($response-&gt;isNotModified($request)) {
+    return $response; // 304 Not Modified, pas de contenu renvoyé
+}
+</div><p id="uf94bk_778"><span class="control" id="uf94bk_784">B&eacute;n&eacute;fice :</span> R&eacute;duire la bande passante, acc&eacute;l&eacute;rer le chargement, diminuer la charge serveur.</p></section><section class="chapter"><h3 id="question-10" data-toc="question-10">Question 10</h3><p id="uf94bk_785"><span class="control" id="uf94bk_797">Qu'est-ce qu'un index composite et quand est-il plus efficace qu'un index simple ?</span></p><p id="uf94bk_786"><span class="control" id="uf94bk_798">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Un index composite (ou multi-colonnes) indexe plusieurs colonnes ensemble. Il est plus efficace qu'un index simple quand on filtre ou trie fr&eacute;quemment sur plusieurs colonnes simultan&eacute;ment.</p><p id="uf94bk_787"><span class="control" id="uf94bk_799">Exemple :</span></p><div class="code-block" data-lang="php">
+#[ORM\Index(name: 'idx_category_active', columns: ['category_id', 'active'])]
+</div><p id="uf94bk_789"><span class="control" id="uf94bk_800">Requ&ecirc;te optimis&eacute;e :</span></p><div class="code-block" data-lang="sql">
+SELECT *
+FROM product
+WHERE category_id = 5
+  AND active = true;
+-- Utilise idx_category_active efficacement
+</div><p id="uf94bk_791"><span class="control" id="uf94bk_801">R&egrave;gle de la &quot;leftmost prefix&quot; :</span> Un index composite (A, B, C) peut servir pour :</p><ul class="list _bullet" id="uf94bk_792"><li class="list__item" id="uf94bk_802"><p id="uf94bk_805">WHERE A</p></li><li class="list__item" id="uf94bk_803"><p id="uf94bk_806">WHERE A AND B</p></li><li class="list__item" id="uf94bk_804"><p id="uf94bk_807">WHERE A AND B AND C</p></li></ul><p id="uf94bk_793">Mais PAS pour :</p><ul class="list _bullet" id="uf94bk_794"><li class="list__item" id="uf94bk_808"><p id="uf94bk_810">WHERE B (saute A)</p></li><li class="list__item" id="uf94bk_809"><p id="uf94bk_811">WHERE C (saute A et B)</p></li></ul><p id="uf94bk_795"><span class="control" id="uf94bk_812">Quand l'utiliser :</span></p><ul class="list _bullet" id="uf94bk_796"><li class="list__item" id="uf94bk_813"><p id="uf94bk_816">Colonnes souvent filtr&eacute;es ensemble dans WHERE</p></li><li class="list__item" id="uf94bk_814"><p id="uf94bk_817">Ordre important : colonne la plus s&eacute;lective en premier</p></li><li class="list__item" id="uf94bk_815"><p id="uf94bk_818">&Eacute;viter trop d'index (ralentit INSERT/UPDATE)</p></li></ul></section><section class="chapter"><h3 id="question-11" data-toc="question-11">Question 11</h3><p id="uf94bk_819"><span class="control" id="uf94bk_827">Expliquez le principe de virtualisation des listes avec react-window.</span></p><p id="uf94bk_820"><span class="control" id="uf94bk_828">R&eacute;ponse sugg&eacute;r&eacute;e :</span> La virtualisation (ou &quot;windowing&quot;) consiste &agrave; ne rendre que les &eacute;l&eacute;ments <span class="control" id="uf94bk_829">visibles &agrave; l'&eacute;cran</span> dans une longue liste, au lieu de rendre tous les &eacute;l&eacute;ments.</p><p id="uf94bk_821"><span class="control" id="uf94bk_830">Sans virtualisation :</span></p><div class="code-block" data-lang="jsx">
+{
+    products.map(p =&gt; &lt;ProductCard product={p}/&gt;)
+}
+// 10 000 composants rendus = lag !
+</div><p id="uf94bk_823"><span class="control" id="uf94bk_831">Avec react-window :</span></p><div class="code-block" data-lang="jsx">
+import {FixedSizeList} from 'react-window';
+
+&lt;FixedSizeList
+    height={600}          // Hauteur du conteneur visible
+    itemCount={10000}     // Nombre total d'éléments
+    itemSize={100}        // Hauteur de chaque élément
+&gt;
+    {({index, style}) =&gt; (
+        &lt;div style={style}&gt;
+            &lt;ProductCard product={products[index]}/&gt;
+        &lt;/div&gt;
+    )}
+&lt;/FixedSizeList&gt;
+// Rend uniquement ~10 composants (ceux visibles + buffer)
+</div><p id="uf94bk_825"><span class="control" id="uf94bk_832">B&eacute;n&eacute;fice :</span> Passage de 10 000 DOM nodes &agrave; ~10, scroll fluide 60 FPS, temps de rendu divis&eacute; par 100.</p><p id="uf94bk_826"><span class="control" id="uf94bk_833">Cas d'usage :</span> Listes longues (&gt; 100 &eacute;l&eacute;ments), tableaux, feeds infinis.</p></section><section class="chapter"><h3 id="question-12" data-toc="question-12">Question 12</h3><p id="uf94bk_834"><span class="control" id="uf94bk_844">Comment d&eacute;tecter et corriger une fuite m&eacute;moire dans une application Symfony ?</span></p><p id="uf94bk_835"><span class="control" id="uf94bk_845">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Une fuite m&eacute;moire survient quand l'application alloue de la m&eacute;moire sans la lib&eacute;rer, causant une croissance continue de la consommation.</p><p id="uf94bk_836"><span class="control" id="uf94bk_846">D&eacute;tection :</span></p><ol class="list _decimal" id="uf94bk_837" type="1"><li class="list__item" id="uf94bk_847"><p id="uf94bk_851">Observer l'usage m&eacute;moire croissant avec le temps</p></li><li class="list__item" id="uf94bk_848"><p id="uf94bk_852">Profiler avec Blackfire : v&eacute;rifier &quot;Memory&quot; dans le rapport</p></li><li class="list__item" id="uf94bk_849"><p id="uf94bk_853">Xdebug : analyser les allocations m&eacute;moire</p></li><li class="list__item" id="uf94bk_850"><p id="uf94bk_854">Monitoring : graphe m&eacute;moire en production</p></li></ol><p id="uf94bk_838"><span class="control" id="uf94bk_855">Causes courantes en Symfony :</span></p><p id="uf94bk_839"><span class="control" id="uf94bk_856">1. Doctrine garde les entit&eacute;s en m&eacute;moire :</span></p><div class="code-block" data-lang="php">
+// ❌ FUITE dans un import de 100 000 produits
+foreach ($data as $item) {
+    $product = new Product();
+    $em-&gt;persist($product);
+}
+$em-&gt;flush(); // Toutes les entités en mémoire !
+
+// ✅ SOLUTION : batch + clear
+foreach ($data as $i =&gt; $item) {
+    $product = new Product();
+    $em-&gt;persist($product);
+    
+    if ($i % 100 === 0) {
+        $em-&gt;flush();
+        $em-&gt;clear(); // Libère la mémoire
+    }
+}
+</div><p id="uf94bk_841"><span class="control" id="uf94bk_857">2. Event listeners qui accumulent des donn&eacute;es :</span></p><div class="code-block" data-lang="php">
+// ❌ FUITE : listener qui stocke tous les événements
+class AuditListener {
+    private array $events = []; // Grandit indéfiniment !
+    
+    public function onKernelRequest(RequestEvent $event) {
+        $this-&gt;events[] = $event; // Jamais vidé
+    }
+}
+</div><p id="uf94bk_843"><span class="control" id="uf94bk_858">Solution :</span> Limiter la taille des collections, flush r&eacute;guli&egrave;rement vers DB/log.</p></section><section class="chapter"><h3 id="question-13" data-toc="question-13">Question 13</h3><p id="uf94bk_859"><span class="control" id="uf94bk_869">Quelle est la diff&eacute;rence entre un index B-Tree et un index Hash en base de donn&eacute;es ?</span></p><p id="uf94bk_860"><span class="control" id="uf94bk_870">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Les index B-Tree et Hash sont deux structures de donn&eacute;es pour indexer, mais avec des cas d'usage diff&eacute;rents :</p><p id="uf94bk_861"><span class="control" id="uf94bk_871">Index B-Tree (par d&eacute;faut) :</span></p><ul class="list _bullet" id="uf94bk_862"><li class="list__item" id="uf94bk_872"><p id="uf94bk_876">Structure arborescente tri&eacute;e</p></li><li class="list__item" id="uf94bk_873"><p id="uf94bk_877">Supporte : <code class="code" id="uf94bk_878">=</code>, <code class="code" id="uf94bk_879">&lt;</code>, <code class="code" id="uf94bk_880">&gt;</code>, <code class="code" id="uf94bk_881">&lt;=</code>, <code class="code" id="uf94bk_882">&gt;=</code>, <code class="code" id="uf94bk_883">BETWEEN</code>, <code class="code" id="uf94bk_884">LIKE 'prefix%'</code></p></li><li class="list__item" id="uf94bk_874"><p id="uf94bk_885">Utilisable pour <code class="code" id="uf94bk_886">ORDER BY</code></p></li><li class="list__item" id="uf94bk_875"><p id="uf94bk_887">Exemple : index sur <code class="code" id="uf94bk_888">created_at</code> pour trier par date</p></li></ul><p id="uf94bk_863"><span class="control" id="uf94bk_889">Index Hash :</span></p><ul class="list _bullet" id="uf94bk_864"><li class="list__item" id="uf94bk_890"><p id="uf94bk_895">Table de hachage</p></li><li class="list__item" id="uf94bk_891"><p id="uf94bk_896">Supporte UNIQUEMENT : <code class="code" id="uf94bk_897">=</code></p></li><li class="list__item" id="uf94bk_892"><p id="uf94bk_898">Tr&egrave;s rapide pour &eacute;galit&eacute; exacte</p></li><li class="list__item" id="uf94bk_893"><p id="uf94bk_899">Ne supporte PAS : <code class="code" id="uf94bk_900">&lt;</code>, <code class="code" id="uf94bk_901">&gt;</code>, <code class="code" id="uf94bk_902">LIKE</code>, <code class="code" id="uf94bk_903">ORDER BY</code></p></li><li class="list__item" id="uf94bk_894"><p id="uf94bk_904">Exemple : index sur UUID</p></li></ul><p id="uf94bk_865"><span class="control" id="uf94bk_905">En pratique :</span></p><ul class="list _bullet" id="uf94bk_866"><li class="list__item" id="uf94bk_906"><p id="uf94bk_909">PostgreSQL/MySQL utilisent B-Tree par d&eacute;faut (plus polyvalent)</p></li><li class="list__item" id="uf94bk_907"><p id="uf94bk_910">Hash est rare car B-Tree est suffisant dans 99% des cas</p></li><li class="list__item" id="uf94bk_908"><p id="uf94bk_911">Utiliser Hash uniquement pour &eacute;galit&eacute; stricte sur grandes tables</p></li></ul><p id="uf94bk_867"><span class="control" id="uf94bk_912">PostgreSQL :</span></p><div class="code-block" data-lang="sql">
+CREATE INDEX idx_email_hash ON users USING HASH (email);
+-- Utile si on fait UNIQUEMENT SELECT WHERE email = 'exact@match.com'
+</div></section><section class="chapter"><h3 id="question-14" data-toc="question-14">Question 14</h3><p id="uf94bk_913"><span class="control" id="uf94bk_924">Qu'est-ce qu'un Service Worker et comment peut-il am&eacute;liorer les performances ?</span></p><p id="uf94bk_914"><span class="control" id="uf94bk_925">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Un Service Worker est un script JavaScript qui s'ex&eacute;cute en arri&egrave;re-plan, ind&eacute;pendamment de la page web, et agit comme un proxy entre l'application et le r&eacute;seau.</p><p id="uf94bk_915"><span class="control" id="uf94bk_926">Cas d'usage pour les performances :</span></p><p id="uf94bk_916"><span class="control" id="uf94bk_927">1. Mise en cache des ressources statiques :</span></p><div class="code-block" data-lang="javascript">
+self.addEventListener('install', event =&gt; {
+    event.waitUntil(
+        caches.open('v1').then(cache =&gt; {
+            return cache.addAll([
+                '/css/main.css',
+                '/js/app.js',
+                '/images/logo.png'
+            ]);
+        })
+    );
+});
+</div><p id="uf94bk_918"><span class="control" id="uf94bk_928">2. Strat&eacute;gie cache-first :</span></p><div class="code-block" data-lang="javascript">
+self.addEventListener('fetch', event =&gt; {
+    event.respondWith(
+        caches.match(event.request)
+            .then(response =&gt; response || fetch(event.request))
+    );
+});
+// Charge du cache si disponible, sinon réseau
+</div><p id="uf94bk_920"><span class="control" id="uf94bk_929">B&eacute;n&eacute;fices :</span></p><ul class="list _bullet" id="uf94bk_921"><li class="list__item" id="uf94bk_930"><p id="uf94bk_933">Chargement instantan&eacute; des visites suivantes (depuis cache)</p></li><li class="list__item" id="uf94bk_931"><p id="uf94bk_934">Fonctionne offline</p></li><li class="list__item" id="uf94bk_932"><p id="uf94bk_935">R&eacute;duit la bande passante</p></li></ul><p id="uf94bk_922"><span class="control" id="uf94bk_936">Limitations :</span></p><ul class="list _bullet" id="uf94bk_923"><li class="list__item" id="uf94bk_937"><p id="uf94bk_939">N&eacute;cessite HTTPS (sauf localhost)</p></li><li class="list__item" id="uf94bk_938"><p id="uf94bk_940">Gestion du cache manuelle (invalidation)</p></li></ul></section><section class="chapter"><h3 id="question-15" data-toc="question-15">Question 15</h3><p id="uf94bk_941"><span class="control" id="uf94bk_954">Comment diagnostiquer et optimiser un temps de &quot;Time To First Byte&quot; (TTFB) &eacute;lev&eacute; ?</span></p><p id="uf94bk_942"><span class="control" id="uf94bk_955">R&eacute;ponse sugg&eacute;r&eacute;e :</span> Le TTFB (Time To First Byte) est le temps entre la requ&ecirc;te HTTP et la r&eacute;ception du premier octet de r&eacute;ponse. Il mesure la <span class="control" id="uf94bk_956">performance serveur</span>.</p><p id="uf94bk_943"><span class="control" id="uf94bk_957">TTFB &eacute;lev&eacute; (&gt; 600ms) indique :</span></p><ul class="list _bullet" id="uf94bk_944"><li class="list__item" id="uf94bk_958"><p id="uf94bk_962">Serveur surcharg&eacute; (CPU, RAM)</p></li><li class="list__item" id="uf94bk_959"><p id="uf94bk_963">Code backend lent</p></li><li class="list__item" id="uf94bk_960"><p id="uf94bk_964">Requ&ecirc;tes base de donn&eacute;es lentes</p></li><li class="list__item" id="uf94bk_961"><p id="uf94bk_965">Latence r&eacute;seau</p></li></ul><p id="uf94bk_945"><span class="control" id="uf94bk_966">Diagnostic :</span></p><p id="uf94bk_946"><span class="control" id="uf94bk_967">1. Identifier la cause avec le Symfony Profiler :</span></p><div class="code-block" data-lang="none">
+Timeline :
+├─ kernel.request (5ms)
+├─ security (10ms)
+├─ controller (500ms) ← Problème ici !
+└─ kernel.response (5ms)
+TTFB : 520ms
+</div><p id="uf94bk_948"><span class="control" id="uf94bk_968">2. Profiler avec Blackfire :</span> Identifier les fonctions lentes</p><p id="uf94bk_949"><span class="control" id="uf94bk_969">3. Panel Database :</span> V&eacute;rifier les requ&ecirc;tes SQL</p><p id="uf94bk_950"><span class="control" id="uf94bk_970">Solutions courantes :</span></p><div class="code-block" data-lang="php">
+// ❌ LENT : Requête non optimisée
+$products = $repository-&gt;findAll(); // 50ms
+foreach ($products as $p) {
+    $p-&gt;getCategory()-&gt;getName(); // +1ms × 1000 = 1000ms
+}
+// TTFB : 1050ms
+
+// ✅ RAPIDE : Eager loading
+$products = $repository-&gt;findAllWithCategory(); // 80ms
+// TTFB : 80ms
+</div><p id="uf94bk_952"><span class="control" id="uf94bk_971">Optimisations serveur :</span></p><ul class="list _bullet" id="uf94bk_953"><li class="list__item" id="uf94bk_972"><p id="uf94bk_976">OpCache activ&eacute;</p></li><li class="list__item" id="uf94bk_973"><p id="uf94bk_977">Caching des r&eacute;sultats co&ucirc;teux</p></li><li class="list__item" id="uf94bk_974"><p id="uf94bk_978">Mise &agrave; niveau du serveur (plus de RAM/CPU)</p></li><li class="list__item" id="uf94bk_975"><p id="uf94bk_979">CDN pour les assets statiques</p></li></ul></section></section><div class="last-modified">06 mars 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-06.html" class="navigation-links__prev">Temps R&eacute;el avec WebSockets et SSE</a><a href="module-08.html" class="navigation-links__next">Logging et Monitoring en Production</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.25.3-b857/app.js"></script></body></html>
